@@ -1,0 +1,74 @@
+schema_version: 1
+works:
+  go-124-release-notes:
+    work_id: go-124-release-notes
+    title: Go 1.24 Release Notes
+    authors:
+      - The Go Authors
+    year: 2025
+    url: https://go.dev/doc/go1.24
+  go-modules-ref:
+    work_id: go-modules-ref
+    title: Go Modules Reference
+    authors:
+      - The Go Authors
+    url: https://go.dev/ref/mod
+  golangci-lint-v2-docs:
+    work_id: golangci-lint-v2-docs
+    title: golangci-lint v2 Configuration Documentation
+    authors:
+      - golangci-lint contributors
+    url: https://golangci-lint.run/docs/configuration/file/
+  govulncheck-docs:
+    work_id: govulncheck-docs
+    title: Go Vulnerability Management (govulncheck)
+    authors:
+      - The Go Authors
+    url: https://go.dev/doc/security/vuln/
+  nixpkgs-go-manual:
+    work_id: nixpkgs-go-manual
+    title: Nixpkgs Manual - Go Packaging (buildGoModule)
+    authors:
+      - NixOS contributors
+    url: https://nixos.org/manual/nixpkgs/stable/#sec-language-go
+sources:
+  go-124-notes:
+    witness:
+      witness_id: w-go-124-notes
+      kind: web_doc
+      work_id: go-124-release-notes
+      url: https://go.dev/doc/go1.24
+      title: Go 1.24 Release Notes
+      visibility: public
+  go-modules-ref:
+    witness:
+      witness_id: w-go-modules-ref
+      kind: web_doc
+      work_id: go-modules-ref
+      url: https://go.dev/ref/mod
+      title: Go Modules Reference
+      visibility: public
+  golangci-lint-v2:
+    witness:
+      witness_id: w-golangci-lint-v2
+      kind: web_doc
+      work_id: golangci-lint-v2-docs
+      url: https://golangci-lint.run/docs/configuration/file/
+      title: golangci-lint v2 Configuration
+      visibility: public
+  govulncheck-docs:
+    witness:
+      witness_id: w-govulncheck-docs
+      kind: web_doc
+      work_id: govulncheck-docs
+      url: https://go.dev/doc/security/vuln/
+      title: Go Vulnerability Management
+      visibility: public
+  nixpkgs-go-manual:
+    witness:
+      witness_id: w-nixpkgs-go-manual
+      kind: web_doc
+      work_id: nixpkgs-go-manual
+      url: https://nixos.org/manual/nixpkgs/stable/#sec-language-go
+      title: Nixpkgs Go Manual
+      visibility: public

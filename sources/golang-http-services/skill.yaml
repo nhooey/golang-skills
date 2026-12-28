@@ -1,0 +1,290 @@
+schema_version: 1
+frontmatter:
+  name: golang-http-services
+  description: Load when building Go HTTP servers, clients, handlers, slog logging, or SQL/filesystem boundaries; not for profiling.
+  tags:
+    - golang
+    - http
+    - logging
+    - security
+  applies_to:
+    - "**/*.go"
+profile_defs:
+  legacy:
+    description: Detailed HTTP and service boundary rules for older models
+    default_mode: full
+  small:
+    description: Compact HTTP service cues for smaller models
+    default_mode: cue
+  frontier:
+    description: Lean frontier Go HTTP and boundary invariants
+    default_mode: full
+hook_triggers:
+  - golangci-lint
+id: golang-http-services
+title: Go HTTP services and I/O boundaries
+nodes:
+  - kind: section
+    id: sec-root
+    title: Go HTTP services and I/O boundaries
+    body: Hardened `net/http` servers and clients, structured `log/slog` observability, parameterized `database/sql`, and `os.Root` filesystem jailing.
+    children:
+      - kind: section
+        id: sec-http-server
+        title: HTTP servers and graceful shutdown
+        children:
+          - kind: combine
+            id: list-http-server
+            separator: "\n"
+            children:
+              - kind: bibliographic
+                id: http-server-timeouts
+                work_id: go-http-pkg
+                witness_id: w-go-http-pkg
+                origin: derived
+                body: |-
+                  - **Always configure explicit `http.Server` timeouts:** Construct an `&http.Server{}` with `ReadHeaderTimeout`, `ReadTimeout`, `WriteTimeout`, and `IdleTimeout` instead of calling package-level `http.ListenAndServe` (which leaves connections unbounded against Slowloris attacks).
+                    Use `http.NewServeMux()` with Go 1.22+ method and wildcard patterns (`"GET /items/{id}"`, `r.PathValue("id")`) before adding a third-party router.
+                cue: "- **Explicit `http.Server` timeouts and `ServeMux`:** Set `ReadHeaderTimeout`, `ReadTimeout`, `WriteTimeout`, and `IdleTimeout` on `&http.Server{}` (never bare `http.ListenAndServe`), and use stdlib `ServeMux` method/wildcard routes."
+                profile_modes:
+                  legacy: full
+                  small: cue
+                  frontier: full
+                citations:
+                  - source_id: go-http-pkg
+                    mode: cite
+                    notes: Server timeouts and enhanced ServeMux pattern routing.
+                rejected_alternatives:
+                  - option: Package-level http.ListenAndServe with default zero timeouts
+                    reasons:
+                      - audience: maintainer
+                        text: Default zero timeouts expose services to Slowloris header stalls and file-descriptor exhaustion.
+                    witness_ids:
+                      - w-go-http-pkg
+              - kind: bibliographic
+                id: max-bytes-and-shutdown
+                work_id: go-http-pkg
+                witness_id: w-go-http-pkg
+                origin: derived
+                body: |-
+                  - **Bound request bodies and drain on shutdown:** Wrap `r.Body` with `http.MaxBytesReader(w, r.Body, limit)` before decoding untrusted payloads to prevent memory exhaustion.
+                    Trap `SIGINT` and `SIGTERM` via `signal.NotifyContext`, treat `errors.Is(err, http.ErrServerClosed)` as clean stop, and drain in-flight requests with `srv.Shutdown(shutdownCtx)` under a bounded deadline.
+                cue: "- **Body bounds and graceful shutdown:** Wrap `r.Body` in `http.MaxBytesReader`, trap signals with `signal.NotifyContext`, and drain with deadline-bound `srv.Shutdown(ctx)`."
+                profile_modes:
+                  legacy: full
+                  small: cue
+                  frontier: full
+                citations:
+                  - source_id: go-http-pkg
+                    mode: cite
+                    notes: MaxBytesReader request limits and Server.Shutdown drain lifecycle.
+              - kind: prose
+                id: absorbed-http-headers-before-write
+                origin: original
+                model_absorbed: true
+                body: "- **Baseline HTTP header order:** Set HTTP response headers on `w.Header()` before calling `w.WriteHeader` or `w.Write`."
+                reasons:
+                  - audience: maintainer
+                    text: Basic net/http header ordering is absorbed by frontier models.
+              - kind: prose
+                id: rejected-default-http-listen
+                origin: original
+                disposition: rejected
+                body: Start production HTTP servers with `http.ListenAndServe(":8080", nil)` using `http.DefaultServeMux`.
+                reasons:
+                  - audience: maintainer
+                    text: Rejected because DefaultServeMux is mutable global state (potentially exposing imported pprof routes) and ListenAndServe sets zero timeouts.
+      - kind: section
+        id: sec-http-client-and-slog
+        title: HTTP clients and structured logging
+        children:
+          - kind: combine
+            id: list-http-client-and-slog
+            separator: "\n"
+            children:
+              - kind: bibliographic
+                id: http-client-hygiene
+                work_id: go-http-pkg
+                witness_id: w-go-http-pkg
+                origin: derived
+                body: |-
+                  - **Configure dedicated `http.Client` instances and drain bodies:** Never use `http.DefaultClient` (zero timeout) in services; reuse a configured `*http.Client` with explicit `Timeout` or transport timeouts, build requests with `http.NewRequestWithContext`, and `defer resp.Body.Close()` after draining unread bytes (`io.Copy(io.Discard, io.LimitReader(resp.Body, ...))`) so HTTP/1.1 keep-alive connections return to the pool.
+                cue: "- **Dedicated `http.Client` and body draining:** Reuse a configured `*http.Client` with timeouts, use `http.NewRequestWithContext`, and drain + close `resp.Body`."
+                profile_modes:
+                  legacy: full
+                  small: cue
+                  frontier: full
+                citations:
+                  - source_id: go-http-pkg
+                    mode: cite
+                    notes: Transport connection reuse requires draining and closing response bodies.
+              - kind: bibliographic
+                id: structured-slog
+                work_id: go-slog-pkg
+                witness_id: w-go-slog-pkg
+                origin: derived
+                body: |-
+                  - **Emit structured `log/slog` attributes:** Use `log/slog` with explicit handlers (`slog.NewJSONHandler` in services), pass request context via `InfoContext`/`ErrorContext`, prefer typed attributes (`slog.String`, `slog.Int`, `slog.Any`) on hot paths, and never log credentials, tokens, or raw secrets.
+                    Inject `*slog.Logger` rather than mutating global logger state inside libraries.
+                cue: "- **Structured `log/slog`:** Inject `*slog.Logger`, use `*Context` methods with typed attributes, and keep secrets out of logs."
+                profile_modes:
+                  legacy: full
+                  small: cue
+                  frontier: cue
+                citations:
+                  - source_id: go-slog-pkg
+                    mode: cite
+                    notes: Structured logging handlers and typed slog.Attr constructors.
+      - kind: section
+        id: sec-security-boundaries
+        title: Filesystem and SQL security boundaries
+        children:
+          - kind: combine
+            id: list-security-boundaries
+            separator: "\n"
+            children:
+              - kind: bibliographic
+                id: os-root-filesystem-jail
+                work_id: go-124-release-notes
+                witness_id: w-go-124-notes
+                origin: derived
+                body: "- **Jail untrusted file paths with `os.OpenRoot` / `os.Root` (Go 1.24+):** Scope user-supplied relative paths through an `*os.Root` instead of manual `filepath.Clean` + `strings.HasPrefix` checks so `..` segments and symlinks cannot escape the directory tree."
+                cue: "- **Prevent path traversal with `os.Root` (Go 1.24+):** Open untrusted paths via `os.OpenRoot` rather than manual `filepath.Clean` prefix checks."
+                profile_modes:
+                  legacy: full
+                  small: cue
+                  frontier: full
+                citations:
+                  - source_id: go-124-notes
+                    mode: cite
+                    notes: os.Root directory-scoped filesystem operations introduced in Go 1.24.
+              - kind: bibliographic
+                id: parameterized-sql-and-rows
+                work_id: go-sql-pkg
+                witness_id: w-go-sql-pkg
+                origin: derived
+                body: |-
+                  - **Parameterize every SQL query and check `rows.Err()`:** Always pass dynamic values via driver placeholders (`$1`, `?`) using `*Context` methods (`QueryContext`, `ExecContext`), never string formatting.
+                    Always `defer rows.Close()` immediately after checking the query error and check `rows.Err()` after the `rows.Next()` loop finishes.
+                cue: "- **Safe `database/sql`:** Always use placeholder parameters with `*Context` methods, `defer rows.Close()`, and check `rows.Err()` after iteration."
+                profile_modes:
+                  legacy: full
+                  small: cue
+                  frontier: full
+                citations:
+                  - source_id: go-sql-pkg
+                    mode: cite
+                    notes: Parameterized queries and mandatory rows.Close / rows.Err checks.
+              - kind: prose
+                id: rejected-sql-sprintf
+                origin: original
+                disposition: rejected
+                body: Interpolate user-supplied inputs into SQL statements with `fmt.Sprintf`.
+                reasons:
+                  - audience: maintainer
+                    text: Rejected because string interpolation into SQL queries introduces SQL injection vulnerabilities.
+      - kind: section
+        id: sec-linters
+        title: Linter-enforced invariants
+        children:
+          - kind: combine
+            id: list-linters
+            separator: "\n"
+            children:
+              - kind: linter_rule
+                id: lint-bodyclose
+                target: golangci-lint
+                rule: bodyclose
+                cost_class: fast
+                scope: project
+                autofixable: false
+                tags:
+                  - http
+                  - resources
+                skill_projection: omit
+                traces_to:
+                  - http-client-hygiene
+                reasons:
+                  - audience: agent
+                    text: Close every `http.Response.Body` to prevent file-descriptor and connection leaks.
+                  - audience: maintainer
+                    text: Enforced mechanically via golangci-lint bodyclose.
+                fragment:
+                  enable:
+                    - bodyclose
+              - kind: linter_rule
+                id: lint-sqlclosecheck
+                target: golangci-lint
+                rule: sqlclosecheck
+                cost_class: fast
+                scope: project
+                autofixable: false
+                tags:
+                  - sql
+                  - resources
+                skill_projection: omit
+                traces_to:
+                  - parameterized-sql-and-rows
+                reasons:
+                  - audience: agent
+                    text: Close `sql.Rows` and `sql.Stmt` handles to avoid database connection pool exhaustion.
+                  - audience: maintainer
+                    text: Enforced mechanically via golangci-lint sqlclosecheck.
+                fragment:
+                  enable:
+                    - sqlclosecheck
+              - kind: linter_rule
+                id: lint-rowserrcheck
+                target: golangci-lint
+                rule: rowserrcheck
+                cost_class: fast
+                scope: project
+                autofixable: false
+                tags:
+                  - sql
+                  - correctness
+                skill_projection: omit
+                traces_to:
+                  - parameterized-sql-and-rows
+                reasons:
+                  - audience: agent
+                    text: Check `rows.Err()` after iterating `sql.Rows` so mid-stream scan/network failures are not swallowed.
+                  - audience: maintainer
+                    text: Enforced mechanically via golangci-lint rowserrcheck.
+                fragment:
+                  enable:
+                    - rowserrcheck
+              - kind: linter_rule
+                id: lint-gosec
+                target: golangci-lint
+                rule: gosec
+                cost_class: medium
+                scope: project
+                autofixable: false
+                tags:
+                  - security
+                skill_projection: agent_reason
+                reasons:
+                  - audience: agent
+                    text: "**Guard security boundaries statically:** Avoid weak crypto primitives, hardcoded secrets, unvalidated file/exec inputs, and missing TLS or HTTP timeouts."
+                  - audience: maintainer
+                    text: Enforced mechanically via golangci-lint gosec.
+                fragment:
+                  enable:
+                    - gosec
+      - kind: section
+        id: sec-related
+        title: Related skills
+        children:
+          - kind: combine
+            id: list-related
+            separator: "\n"
+            children:
+              - kind: prose
+                id: related-skills-list
+                origin: original
+                body: |-
+                  - `golang-hygiene`: pure core separation, error wrapping, and consumer-side interfaces around I/O shells.
+                  - `golang-concurrency`: context cancellation causes, `errgroup`, and goroutine exit ownership.
+                  - `golang-testing`: testing HTTP handlers with `httptest` and narrow storage fakes.
+                  - `golang-tooling`: `govulncheck` call-graph scanning and `golangci-lint` v2 configuration.

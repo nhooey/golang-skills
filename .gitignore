@@ -1,4 +1,17 @@
+# Nix build outputs
 /result
 /result-*
+/skills/*/result
+/skills/*/result-*
+
+# Git worktrees
+/.worktrees/
+
+# Project-scope skill installs reconciled from `.agents/skills.yaml`;
+# preferences files beside them remain tracked when present.
+/.agents/skills/*
+!/.agents/skills/*.preferences.md
+/.claude/skills/
+
 /.direnv/
-/.agents/skills/
+/.envrc.local

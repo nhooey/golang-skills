@@ -1,0 +1,89 @@
+schema_version: 1
+works:
+  go-diagnostics:
+    work_id: go-diagnostics
+    title: Go Diagnostics Documentation
+    authors:
+      - The Go Authors
+    url: https://go.dev/doc/diagnostics
+  go-gc-guide:
+    work_id: go-gc-guide
+    title: A Guide to the Go Garbage Collector
+    authors:
+      - The Go Authors
+    url: https://go.dev/doc/gc-guide
+  go-benchstat:
+    work_id: go-benchstat
+    title: benchstat documentation
+    authors:
+      - The Go Authors
+    url: https://pkg.go.dev/golang.org/x/perf/cmd/benchstat
+  uber-go-style:
+    work_id: uber-go-style
+    title: Uber Go Style Guide
+    authors:
+      - Uber Technologies
+    url: https://github.com/uber-go/guide/blob/master/style.md
+  go-124-release-notes:
+    work_id: go-124-release-notes
+    title: Go 1.24 Release Notes
+    authors:
+      - The Go Authors
+    year: 2025
+    url: https://go.dev/doc/go1.24
+  go-126-release-notes:
+    work_id: go-126-release-notes
+    title: Go 1.26 Release Notes
+    authors:
+      - The Go Authors
+    year: 2026
+    url: https://go.dev/doc/go1.26
+sources:
+  go-diagnostics:
+    witness:
+      witness_id: w-go-diagnostics
+      kind: web_doc
+      work_id: go-diagnostics
+      url: https://go.dev/doc/diagnostics
+      title: Go Diagnostics
+      visibility: public
+  go-gc-guide:
+    witness:
+      witness_id: w-go-gc-guide
+      kind: web_doc
+      work_id: go-gc-guide
+      url: https://go.dev/doc/gc-guide
+      title: A Guide to the Go Garbage Collector
+      visibility: public
+  go-benchstat:
+    witness:
+      witness_id: w-go-benchstat
+      kind: web_doc
+      work_id: go-benchstat
+      url: https://pkg.go.dev/golang.org/x/perf/cmd/benchstat
+      title: benchstat documentation
+      visibility: public
+  uber-go-style:
+    witness:
+      witness_id: w-uber-go-style
+      kind: web_doc
+      work_id: uber-go-style
+      url: https://github.com/uber-go/guide/blob/master/style.md
+      title: Uber Go Style Guide
+      visibility: public
+  go-124-notes:
+    witness:
+      witness_id: w-go-124-notes
+      kind: web_doc
+      work_id: go-124-release-notes
+      url: https://go.dev/doc/go1.24
+      title: Go 1.24 Release Notes
+      visibility: public
+  go-126-notes:
+    witness:
+      witness_id: w-go-126-notes
+      kind: web_doc
+      work_id: go-126-release-notes
+      url: https://go.dev/doc/go1.26
+      title: Go 1.26 Release Notes
+      visibility: public

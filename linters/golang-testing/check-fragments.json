@@ -1,0 +1,52 @@
+{
+  "fragments" : [ {
+    "autofixable" : false,
+    "cost_class" : "fast",
+    "fragment" : {
+      "enable" : [ "thelper" ]
+    },
+    "id" : "lint-thelper",
+    "rule" : "thelper",
+    "scope" : "file",
+    "skill_projection" : "omit",
+    "tags" : [ "testing" ],
+    "target" : "golangci-lint",
+    "traces_to" : [ "modern-testing-helpers" ]
+  }, {
+    "autofixable" : false,
+    "cost_class" : "fast",
+    "fragment" : {
+      "enable" : [ "tparallel" ]
+    },
+    "id" : "lint-tparallel",
+    "rule" : "tparallel",
+    "scope" : "file",
+    "skill_projection" : "agent_reason",
+    "tags" : [ "testing" ],
+    "target" : "golangci-lint"
+  }, {
+    "autofixable" : true,
+    "cost_class" : "fast",
+    "fragment" : {
+      "enable" : [ "usetesting" ],
+      "settings" : {
+        "usetesting" : {
+          "context-background" : true,
+          "context-todo" : true,
+          "os-chdir" : true,
+          "os-setenv" : true,
+          "os-temp-dir" : true
+        }
+      }
+    },
+    "id" : "lint-usetesting",
+    "rule" : "usetesting",
+    "scope" : "file",
+    "skill_projection" : "omit",
+    "tags" : [ "testing" ],
+    "target" : "golangci-lint",
+    "traces_to" : [ "modern-testing-helpers" ]
+  } ],
+  "schema_version" : 1,
+  "skill_name" : "golang-testing"
+}

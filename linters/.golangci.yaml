@@ -1,0 +1,65 @@
+formatters:
+  enable:
+    - gofmt
+    - goimports
+  settings:
+    gofmt:
+      simplify: true
+linters:
+  default: standard
+  enable:
+    - bodyclose
+    - containedctx
+    - contextcheck
+    - copyloopvar
+    - errcheck
+    - errorlint
+    - exhaustive
+    - fatcontext
+    - gocritic
+    - gosec
+    - govet
+    - intrange
+    - makezero
+    - modernize
+    - nilerr
+    - nilnil
+    - noctx
+    - nolintlint
+    - perfsprint
+    - prealloc
+    - revive
+    - rowserrcheck
+    - sqlclosecheck
+    - staticcheck
+    - thelper
+    - tparallel
+    - usetesting
+  exclusions:
+    presets:
+      - common-false-positives
+      - std-error-handling
+  settings:
+    errcheck:
+      check-blank: true
+      check-type-assertions: true
+    exhaustive:
+      default-signifies-exhaustive: true
+    govet:
+      disable:
+        - fieldalignment
+      enable-all: true
+    nolintlint:
+      require-explanation: true
+      require-specific: true
+    prealloc:
+      for-loops: false
+      range-loops: true
+      simple: true
+    usetesting:
+      context-background: true
+      context-todo: true
+      os-chdir: true
+      os-setenv: true
+      os-temp-dir: true
+version: '2'

@@ -1,0 +1,717 @@
+author_clusters:
+  sources:
+    - count: 2
+      dispositions:
+        included: 2
+      included_ids:
+        - benchmark-b-loop
+        - modern-testing-helpers
+      item_count: 2
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_id: go-124-notes
+      superseded_ids: []
+      witness:
+        kind: web_doc
+        title: Go 1.24 Release Notes
+        url: https://go.dev/doc/go1.24
+        visibility: public
+        witness_id: w-go-124-notes
+        work_id: go-124-release-notes
+      witness_id: w-go-124-notes
+      work_id: go-124-release-notes
+    - count: 2
+      dispositions:
+        included: 2
+      included_ids:
+        - failure-messages-and-race
+        - test-core-and-fakes
+      item_count: 2
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_id: google-go-decisions
+      superseded_ids: []
+      witness:
+        kind: web_doc
+        title: Go Style Decisions
+        url: https://google.github.io/styleguide/go/decisions
+        visibility: public
+        witness_id: w-google-go-decisions
+        work_id: google-go-style
+      witness_id: w-google-go-decisions
+      work_id: google-go-style
+    - count: 1
+      dispositions:
+        included: 1
+      included_ids:
+        - synctest-bubbles
+      item_count: 1
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_id: go-125-notes
+      superseded_ids: []
+      witness:
+        kind: web_doc
+        title: Go 1.25 Release Notes
+        url: https://go.dev/doc/go1.25
+        visibility: public
+        witness_id: w-go-125-notes
+        work_id: go-125-release-notes
+      witness_id: w-go-125-notes
+      work_id: go-125-release-notes
+    - count: 1
+      dispositions:
+        included: 1
+      included_ids:
+        - modern-testing-helpers
+      item_count: 1
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_id: go-126-notes
+      superseded_ids: []
+      witness:
+        kind: web_doc
+        title: Go 1.26 Release Notes
+        url: https://go.dev/doc/go1.26
+        visibility: public
+        witness_id: w-go-126-notes
+        work_id: go-126-release-notes
+      witness_id: w-go-126-notes
+      work_id: go-126-release-notes
+    - count: 1
+      dispositions:
+        included: 1
+      included_ids:
+        - native-fuzz-invariants
+      item_count: 1
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_id: go-fuzzing-doc
+      superseded_ids: []
+      witness:
+        kind: web_doc
+        title: Go Fuzzing
+        url: https://go.dev/security/fuzz/
+        visibility: public
+        witness_id: w-go-fuzzing-doc
+        work_id: go-fuzzing-doc
+      witness_id: w-go-fuzzing-doc
+      work_id: go-fuzzing-doc
+    - count: 1
+      dispositions:
+        included: 1
+      included_ids:
+        - synctest-bubbles
+      item_count: 1
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_id: go-synctest-pkg
+      superseded_ids: []
+      witness:
+        kind: web_doc
+        title: testing/synctest package documentation
+        url: https://pkg.go.dev/testing/synctest
+        visibility: public
+        witness_id: w-go-synctest-pkg
+        work_id: go-synctest-pkg
+      witness_id: w-go-synctest-pkg
+      work_id: go-synctest-pkg
+  works:
+    - count: 2
+      dispositions:
+        included: 2
+      included_ids:
+        - benchmark-b-loop
+        - modern-testing-helpers
+      item_count: 2
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_ids:
+        - go-124-notes
+      superseded_ids: []
+      witness_ids:
+        - w-go-124-notes
+      work:
+        authors:
+          - The Go Authors
+        title: Go 1.24 Release Notes
+        url: https://go.dev/doc/go1.24
+        work_id: go-124-release-notes
+        year: 2025
+      work_id: go-124-release-notes
+    - count: 2
+      dispositions:
+        included: 1
+        rejected: 1
+      included_ids:
+        - synctest-bubbles
+      item_count: 2
+      omitted_ids: []
+      rejected_alternative_count: 1
+      rejected_ids:
+        - synctest-bubbles#rejected-alt-0
+      source_ids:
+        - go-synctest-pkg
+      superseded_ids: []
+      witness_ids:
+        - w-go-synctest-pkg
+      work:
+        authors:
+          - The Go Authors
+        title: Go standard library testing/synctest package documentation
+        url: https://pkg.go.dev/testing/synctest
+        work_id: go-synctest-pkg
+        year: 2025
+      work_id: go-synctest-pkg
+    - count: 2
+      dispositions:
+        included: 2
+      included_ids:
+        - failure-messages-and-race
+        - test-core-and-fakes
+      item_count: 2
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_ids:
+        - google-go-decisions
+      superseded_ids: []
+      witness_ids:
+        - w-google-go-decisions
+      work:
+        authors:
+          - Google
+        title: Google Go Style Guide
+        url: https://google.github.io/styleguide/go/guide
+        work_id: google-go-style
+      work_id: google-go-style
+    - count: 1
+      dispositions:
+        included: 1
+      included_ids:
+        - synctest-bubbles
+      item_count: 1
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_ids:
+        - go-125-notes
+      superseded_ids: []
+      witness_ids:
+        - w-go-125-notes
+      work:
+        authors:
+          - The Go Authors
+        title: Go 1.25 Release Notes
+        url: https://go.dev/doc/go1.25
+        work_id: go-125-release-notes
+        year: 2025
+      work_id: go-125-release-notes
+    - count: 1
+      dispositions:
+        included: 1
+      included_ids:
+        - modern-testing-helpers
+      item_count: 1
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_ids:
+        - go-126-notes
+      superseded_ids: []
+      witness_ids:
+        - w-go-126-notes
+      work:
+        authors:
+          - The Go Authors
+        title: Go 1.26 Release Notes
+        url: https://go.dev/doc/go1.26
+        work_id: go-126-release-notes
+        year: 2026
+      work_id: go-126-release-notes
+    - count: 1
+      dispositions:
+        included: 1
+      included_ids:
+        - native-fuzz-invariants
+      item_count: 1
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_ids:
+        - go-fuzzing-doc
+      superseded_ids: []
+      witness_ids:
+        - w-go-fuzzing-doc
+      work:
+        authors:
+          - The Go Authors
+        title: Go Fuzzing Documentation
+        url: https://go.dev/security/fuzz/
+        work_id: go-fuzzing-doc
+      work_id: go-fuzzing-doc
+first_party_frontier:
+  counts:
+    derived: 8
+    original: 3
+    untraced: 10
+  derived:
+    - benchmark-b-loop
+    - failure-messages-and-race
+    - lint-thelper
+    - lint-usetesting
+    - modern-testing-helpers
+    - native-fuzz-invariants
+    - synctest-bubbles
+    - test-core-and-fakes
+  original:
+    - absorbed-table-driven-basics
+    - rejected-sleep-sync
+    - related-skills-list
+  untraced:
+    - lint-tparallel
+    - list-concurrency-fuzz-bench
+    - list-linters
+    - list-related
+    - list-structure
+    - sec-concurrency-fuzz-bench
+    - sec-linters
+    - sec-related
+    - sec-root
+    - sec-structure
+ledgers: []
+nodes:
+  - agent_reasons: []
+    citation_reasons: []
+    classifier_reason:
+      audience: maintainer
+      text: Omitted from profile "frontier" because concept is marked model_absorbed.
+    declared_disposition: included
+    disposition: omitted
+    id: absorbed-table-driven-basics
+    kind: prose
+    maintainer_reasons:
+      - audience: maintainer
+        text: Basic table-driven test syntax is absorbed by frontier models.
+      - audience: maintainer
+        text: Omitted from profile "frontier" because concept is marked model_absorbed.
+    non_included_citations: []
+    origin: original
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    citations:
+      - mode: cite
+        notes: testing.B.Loop prevents dead-code elimination and excludes setup time.
+        source_id: go-124-notes
+        witness:
+          kind: web_doc
+          title: Go 1.24 Release Notes
+          url: https://go.dev/doc/go1.24
+          visibility: public
+          witness_id: w-go-124-notes
+          work_id: go-124-release-notes
+    declared_disposition: included
+    disposition: included
+    id: benchmark-b-loop
+    kind: bibliographic
+    maintainer_reasons: []
+    non_included_citations: []
+    origin: derived
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    citations:
+      - mode: cite
+        notes: Got-before-want failure messages and t.Error vs t.Fatal.
+        source_id: google-go-decisions
+        witness:
+          kind: web_doc
+          title: Go Style Decisions
+          url: https://google.github.io/styleguide/go/decisions
+          visibility: public
+          witness_id: w-google-go-decisions
+          work_id: google-go-style
+    declared_disposition: included
+    disposition: included
+    id: failure-messages-and-race
+    kind: bibliographic
+    maintainer_reasons: []
+    non_included_citations: []
+    origin: derived
+    rejected_alternatives: []
+  - agent_reasons:
+      - audience: agent
+        text: Call `t.Helper()` at the start of every test helper function taking `*testing.T`, `*testing.B`, or `*testing.F`.
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: lint-thelper
+    kind: linter_rule
+    maintainer_reasons:
+      - audience: maintainer
+        text: Enforced mechanically via golangci-lint thelper.
+    non_included_citations: []
+    omitted_by_renderer: true
+    rejected_alternatives: []
+    traces_to:
+      - modern-testing-helpers
+  - agent_reasons:
+      - audience: agent
+        text: '**Match `t.Parallel()` consistently across parent and subtests:** Calling `t.Parallel()` on only one level causes subtle setup/teardown ordering bugs.'
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: lint-tparallel
+    kind: linter_rule
+    maintainer_reasons:
+      - audience: maintainer
+        text: Enforced mechanically via golangci-lint tparallel.
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons:
+      - audience: agent
+        text: Use `t.Context()`, `t.TempDir()`, `t.Setenv()`, and `t.Chdir()` instead of process-global `os.*` or `context.Background()` calls in tests.
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: lint-usetesting
+    kind: linter_rule
+    maintainer_reasons:
+      - audience: maintainer
+        text: Enforced mechanically via golangci-lint usetesting.
+    non_included_citations: []
+    omitted_by_renderer: true
+    rejected_alternatives: []
+    traces_to:
+      - modern-testing-helpers
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: list-concurrency-fuzz-bench
+    kind: combine
+    maintainer_reasons: []
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: list-linters
+    kind: combine
+    maintainer_reasons: []
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: list-related
+    kind: combine
+    maintainer_reasons: []
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: list-structure
+    kind: combine
+    maintainer_reasons: []
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    citations:
+      - mode: cite
+        notes: t.Context() and t.Chdir() added in Go 1.24.
+        source_id: go-124-notes
+        witness:
+          kind: web_doc
+          title: Go 1.24 Release Notes
+          url: https://go.dev/doc/go1.24
+          visibility: public
+          witness_id: w-go-124-notes
+          work_id: go-124-release-notes
+      - mode: cite
+        notes: t.ArtifactDir() and go test -artifacts added in Go 1.26.
+        source_id: go-126-notes
+        witness:
+          kind: web_doc
+          title: Go 1.26 Release Notes
+          url: https://go.dev/doc/go1.26
+          visibility: public
+          witness_id: w-go-126-notes
+          work_id: go-126-release-notes
+    declared_disposition: included
+    disposition: included
+    id: modern-testing-helpers
+    kind: bibliographic
+    maintainer_reasons: []
+    non_included_citations: []
+    origin: derived
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    citations:
+      - mode: cite
+        notes: Go native fuzz target structure and seed corpus guidance.
+        source_id: go-fuzzing-doc
+        witness:
+          kind: web_doc
+          title: Go Fuzzing
+          url: https://go.dev/security/fuzz/
+          visibility: public
+          witness_id: w-go-fuzzing-doc
+          work_id: go-fuzzing-doc
+    declared_disposition: included
+    disposition: included
+    id: native-fuzz-invariants
+    kind: bibliographic
+    maintainer_reasons: []
+    non_included_citations: []
+    origin: derived
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: rejected
+    disposition: rejected
+    id: rejected-sleep-sync
+    kind: prose
+    maintainer_reasons:
+      - audience: maintainer
+        text: Rejected because fixed sleeps flake on busy machines and slow down test suites; use synctest.Test or explicit channels/WaitGroups.
+    non_included_citations: []
+    origin: original
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: related-skills-list
+    kind: prose
+    maintainer_reasons: []
+    non_included_citations: []
+    origin: original
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: sec-concurrency-fuzz-bench
+    kind: section
+    maintainer_reasons: []
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: sec-linters
+    kind: section
+    maintainer_reasons: []
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: sec-related
+    kind: section
+    maintainer_reasons: []
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: sec-root
+    kind: section
+    maintainer_reasons: []
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: sec-structure
+    kind: section
+    maintainer_reasons: []
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    citations:
+      - mode: cite
+        notes: testing/synctest bubble clock and durable blocking rules.
+        source_id: go-synctest-pkg
+        witness:
+          kind: web_doc
+          title: testing/synctest package documentation
+          url: https://pkg.go.dev/testing/synctest
+          visibility: public
+          witness_id: w-go-synctest-pkg
+          work_id: go-synctest-pkg
+      - mode: cite
+        notes: testing/synctest graduated to the standard library in Go 1.25.
+        source_id: go-125-notes
+        witness:
+          kind: web_doc
+          title: Go 1.25 Release Notes
+          url: https://go.dev/doc/go1.25
+          visibility: public
+          witness_id: w-go-125-notes
+          work_id: go-125-release-notes
+    declared_disposition: included
+    disposition: included
+    id: synctest-bubbles
+    kind: bibliographic
+    maintainer_reasons: []
+    non_included_citations: []
+    origin: derived
+    rejected_alternatives:
+      - agent_reasons: []
+        index: 0
+        maintainer_reasons:
+          - audience: maintainer
+            text: Wall-clock sleeps make CI slow and flaky under load; synctest advances fake time deterministically.
+        node_id: synctest-bubbles
+        option: Wall-clock time.Sleep retries in concurrent unit tests
+        reasons:
+          - audience: maintainer
+            text: Wall-clock sleeps make CI slow and flaky under load; synctest advances fake time deterministically.
+        witness_ids:
+          - w-go-synctest-pkg
+  - agent_reasons: []
+    citation_reasons: []
+    citations:
+      - mode: cite
+        notes: Prefer real implementations or small fakes over brittle interaction mocks.
+        source_id: google-go-decisions
+        witness:
+          kind: web_doc
+          title: Go Style Decisions
+          url: https://google.github.io/styleguide/go/decisions
+          visibility: public
+          witness_id: w-google-go-decisions
+          work_id: google-go-style
+    declared_disposition: included
+    disposition: included
+    id: test-core-and-fakes
+    kind: bibliographic
+    maintainer_reasons: []
+    non_included_citations: []
+    origin: derived
+    rejected_alternatives: []
+schema_version: 1
+synthesis: []
+traces_to:
+  - from: lint-thelper
+    to: modern-testing-helpers
+  - from: lint-usetesting
+    to: modern-testing-helpers
+witnesses:
+  w-go-124-notes:
+    kind: web_doc
+    title: Go 1.24 Release Notes
+    url: https://go.dev/doc/go1.24
+    visibility: public
+    witness_id: w-go-124-notes
+    work_id: go-124-release-notes
+  w-go-125-notes:
+    kind: web_doc
+    title: Go 1.25 Release Notes
+    url: https://go.dev/doc/go1.25
+    visibility: public
+    witness_id: w-go-125-notes
+    work_id: go-125-release-notes
+  w-go-126-notes:
+    kind: web_doc
+    title: Go 1.26 Release Notes
+    url: https://go.dev/doc/go1.26
+    visibility: public
+    witness_id: w-go-126-notes
+    work_id: go-126-release-notes
+  w-go-fuzzing-doc:
+    kind: web_doc
+    title: Go Fuzzing
+    url: https://go.dev/security/fuzz/
+    visibility: public
+    witness_id: w-go-fuzzing-doc
+    work_id: go-fuzzing-doc
+  w-go-synctest-pkg:
+    kind: web_doc
+    title: testing/synctest package documentation
+    url: https://pkg.go.dev/testing/synctest
+    visibility: public
+    witness_id: w-go-synctest-pkg
+    work_id: go-synctest-pkg
+  w-go-testing-pkg:
+    kind: web_doc
+    title: testing package documentation
+    url: https://pkg.go.dev/testing
+    visibility: public
+    witness_id: w-go-testing-pkg
+    work_id: go-testing-pkg
+  w-google-go-decisions:
+    kind: web_doc
+    title: Go Style Decisions
+    url: https://google.github.io/styleguide/go/decisions
+    visibility: public
+    witness_id: w-google-go-decisions
+    work_id: google-go-style
+works:
+  go-124-release-notes:
+    authors:
+      - The Go Authors
+    title: Go 1.24 Release Notes
+    url: https://go.dev/doc/go1.24
+    work_id: go-124-release-notes
+    year: 2025
+  go-125-release-notes:
+    authors:
+      - The Go Authors
+    title: Go 1.25 Release Notes
+    url: https://go.dev/doc/go1.25
+    work_id: go-125-release-notes
+    year: 2025
+  go-126-release-notes:
+    authors:
+      - The Go Authors
+    title: Go 1.26 Release Notes
+    url: https://go.dev/doc/go1.26
+    work_id: go-126-release-notes
+    year: 2026
+  go-fuzzing-doc:
+    authors:
+      - The Go Authors
+    title: Go Fuzzing Documentation
+    url: https://go.dev/security/fuzz/
+    work_id: go-fuzzing-doc
+  go-synctest-pkg:
+    authors:
+      - The Go Authors
+    title: Go standard library testing/synctest package documentation
+    url: https://pkg.go.dev/testing/synctest
+    work_id: go-synctest-pkg
+    year: 2025
+  go-testing-pkg:
+    authors:
+      - The Go Authors
+    title: Go standard library testing package documentation
+    url: https://pkg.go.dev/testing
+    work_id: go-testing-pkg
+  google-go-style:
+    authors:
+      - Google
+    title: Google Go Style Guide
+    url: https://google.github.io/styleguide/go/guide
+    work_id: google-go-style

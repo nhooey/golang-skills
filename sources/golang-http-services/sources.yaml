@@ -1,0 +1,74 @@
+schema_version: 1
+works:
+  go-http-pkg:
+    work_id: go-http-pkg
+    title: Go standard library net/http package documentation
+    authors:
+      - The Go Authors
+    url: https://pkg.go.dev/net/http
+  go-slog-pkg:
+    work_id: go-slog-pkg
+    title: Go standard library log/slog package documentation
+    authors:
+      - The Go Authors
+    url: https://pkg.go.dev/log/slog
+  go-sql-pkg:
+    work_id: go-sql-pkg
+    title: Go standard library database/sql package documentation
+    authors:
+      - The Go Authors
+    url: https://pkg.go.dev/database/sql
+  go-124-release-notes:
+    work_id: go-124-release-notes
+    title: Go 1.24 Release Notes
+    authors:
+      - The Go Authors
+    year: 2025
+    url: https://go.dev/doc/go1.24
+  go-security-best-practices:
+    work_id: go-security-best-practices
+    title: Go Security Documentation
+    authors:
+      - The Go Authors
+    url: https://go.dev/security/
+sources:
+  go-http-pkg:
+    witness:
+      witness_id: w-go-http-pkg
+      kind: web_doc
+      work_id: go-http-pkg
+      url: https://pkg.go.dev/net/http
+      title: net/http package documentation
+      visibility: public
+  go-slog-pkg:
+    witness:
+      witness_id: w-go-slog-pkg
+      kind: web_doc
+      work_id: go-slog-pkg
+      url: https://pkg.go.dev/log/slog
+      title: log/slog package documentation
+      visibility: public
+  go-sql-pkg:
+    witness:
+      witness_id: w-go-sql-pkg
+      kind: web_doc
+      work_id: go-sql-pkg
+      url: https://pkg.go.dev/database/sql
+      title: database/sql package documentation
+      visibility: public
+  go-124-notes:
+    witness:
+      witness_id: w-go-124-notes
+      kind: web_doc
+      work_id: go-124-release-notes
+      url: https://go.dev/doc/go1.24
+      title: Go 1.24 Release Notes
+      visibility: public
+  go-security:
+    witness:
+      witness_id: w-go-security
+      kind: web_doc
+      work_id: go-security-best-practices
+      url: https://go.dev/security/
+      title: Go Security Documentation
+      visibility: public

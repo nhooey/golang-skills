@@ -1,0 +1,88 @@
+schema_version: 1
+works:
+  effective-go:
+    work_id: effective-go
+    title: Effective Go
+    authors:
+      - The Go Authors
+    url: https://go.dev/doc/effective_go
+  google-go-style:
+    work_id: google-go-style
+    title: Google Go Style Guide
+    authors:
+      - Google
+    url: https://google.github.io/styleguide/go/guide
+  uber-go-style:
+    work_id: uber-go-style
+    title: Uber Go Style Guide
+    authors:
+      - Uber Technologies
+    url: https://github.com/uber-go/guide/blob/master/style.md
+  go-context-pkg:
+    work_id: go-context-pkg
+    title: Go standard library context package documentation
+    authors:
+      - The Go Authors
+    url: https://pkg.go.dev/context
+  go-errgroup-pkg:
+    work_id: go-errgroup-pkg
+    title: golang.org/x/sync/errgroup package documentation
+    authors:
+      - The Go Authors
+    url: https://pkg.go.dev/golang.org/x/sync/errgroup
+  go-125-release-notes:
+    work_id: go-125-release-notes
+    title: Go 1.25 Release Notes
+    authors:
+      - The Go Authors
+    year: 2025
+    url: https://go.dev/doc/go1.25
+sources:
+  effective-go:
+    witness:
+      witness_id: w-effective-go
+      kind: web_doc
+      work_id: effective-go
+      url: https://go.dev/doc/effective_go
+      title: Effective Go
+      visibility: public
+  google-go-decisions:
+    witness:
+      witness_id: w-google-go-decisions
+      kind: web_doc
+      work_id: google-go-style
+      url: https://google.github.io/styleguide/go/decisions
+      title: Go Style Decisions
+      visibility: public
+  uber-go-style:
+    witness:
+      witness_id: w-uber-go-style
+      kind: web_doc
+      work_id: uber-go-style
+      url: https://github.com/uber-go/guide/blob/master/style.md
+      title: Uber Go Style Guide
+      visibility: public
+  go-context-pkg:
+    witness:
+      witness_id: w-go-context-pkg
+      kind: web_doc
+      work_id: go-context-pkg
+      url: https://pkg.go.dev/context
+      title: context package documentation
+      visibility: public
+  go-errgroup-pkg:
+    witness:
+      witness_id: w-go-errgroup-pkg
+      kind: web_doc
+      work_id: go-errgroup-pkg
+      url: https://pkg.go.dev/golang.org/x/sync/errgroup
+      title: errgroup package documentation
+      visibility: public
+  go-125-notes:
+    witness:
+      witness_id: w-go-125-notes
+      kind: web_doc
+      work_id: go-125-release-notes
+      url: https://go.dev/doc/go1.25
+      title: Go 1.25 Release Notes
+      visibility: public

@@ -1,0 +1,105 @@
+schema_version: 1
+works:
+  go-testing-pkg:
+    work_id: go-testing-pkg
+    title: Go standard library testing package documentation
+    authors:
+      - The Go Authors
+    url: https://pkg.go.dev/testing
+  go-synctest-pkg:
+    work_id: go-synctest-pkg
+    title: Go standard library testing/synctest package documentation
+    authors:
+      - The Go Authors
+    year: 2025
+    url: https://pkg.go.dev/testing/synctest
+  go-fuzzing-doc:
+    work_id: go-fuzzing-doc
+    title: Go Fuzzing Documentation
+    authors:
+      - The Go Authors
+    url: https://go.dev/security/fuzz/
+  google-go-style:
+    work_id: google-go-style
+    title: Google Go Style Guide
+    authors:
+      - Google
+    url: https://google.github.io/styleguide/go/guide
+  go-124-release-notes:
+    work_id: go-124-release-notes
+    title: Go 1.24 Release Notes
+    authors:
+      - The Go Authors
+    year: 2025
+    url: https://go.dev/doc/go1.24
+  go-125-release-notes:
+    work_id: go-125-release-notes
+    title: Go 1.25 Release Notes
+    authors:
+      - The Go Authors
+    year: 2025
+    url: https://go.dev/doc/go1.25
+  go-126-release-notes:
+    work_id: go-126-release-notes
+    title: Go 1.26 Release Notes
+    authors:
+      - The Go Authors
+    year: 2026
+    url: https://go.dev/doc/go1.26
+sources:
+  go-testing-pkg:
+    witness:
+      witness_id: w-go-testing-pkg
+      kind: web_doc
+      work_id: go-testing-pkg
+      url: https://pkg.go.dev/testing
+      title: testing package documentation
+      visibility: public
+  go-synctest-pkg:
+    witness:
+      witness_id: w-go-synctest-pkg
+      kind: web_doc
+      work_id: go-synctest-pkg
+      url: https://pkg.go.dev/testing/synctest
+      title: testing/synctest package documentation
+      visibility: public
+  go-fuzzing-doc:
+    witness:
+      witness_id: w-go-fuzzing-doc
+      kind: web_doc
+      work_id: go-fuzzing-doc
+      url: https://go.dev/security/fuzz/
+      title: Go Fuzzing
+      visibility: public
+  google-go-decisions:
+    witness:
+      witness_id: w-google-go-decisions
+      kind: web_doc
+      work_id: google-go-style
+      url: https://google.github.io/styleguide/go/decisions
+      title: Go Style Decisions
+      visibility: public
+  go-124-notes:
+    witness:
+      witness_id: w-go-124-notes
+      kind: web_doc
+      work_id: go-124-release-notes
+      url: https://go.dev/doc/go1.24
+      title: Go 1.24 Release Notes
+      visibility: public
+  go-125-notes:
+    witness:
+      witness_id: w-go-125-notes
+      kind: web_doc
+      work_id: go-125-release-notes
+      url: https://go.dev/doc/go1.25
+      title: Go 1.25 Release Notes
+      visibility: public
+  go-126-notes:
+    witness:
+      witness_id: w-go-126-notes
+      kind: web_doc
+      work_id: go-126-release-notes
+      url: https://go.dev/doc/go1.26
+      title: Go 1.26 Release Notes
+      visibility: public

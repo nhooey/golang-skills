@@ -1,0 +1,310 @@
+schema_version: 1
+frontmatter:
+  name: golang-concurrency
+  description: Load when writing Go goroutines, channels, contexts, mutexes, or errgroup workflows; not for HTTP or tests.
+  tags:
+    - golang
+    - concurrency
+    - context
+    - synchronization
+  applies_to:
+    - "**/*.go"
+profile_defs:
+  legacy:
+    description: Detailed concurrency rules for older models
+    default_mode: full
+  small:
+    description: Compact concurrency cues for smaller models
+    default_mode: cue
+  frontier:
+    description: Lean frontier concurrency invariants
+    default_mode: full
+hook_triggers:
+  - golangci-lint
+id: golang-concurrency
+title: Go concurrency
+nodes:
+  - kind: section
+    id: sec-root
+    title: Go concurrency
+    body: Structured goroutine ownership, explicit cancellation causes, bounded concurrency, and race-free synchronization in Go.
+    children:
+      - kind: section
+        id: sec-lifecycles
+        title: Goroutine lifecycles and structured fan-out
+        children:
+          - kind: combine
+            id: list-lifecycles
+            separator: "\n"
+            children:
+              - kind: bibliographic
+                id: own-goroutine-exit
+                work_id: uber-go-style
+                witness_id: w-uber-go-style
+                origin: derived
+                body: |-
+                  - **Never fire and forget a goroutine:** Know how and when every goroutine exits, and make callers responsible for concurrency rather than spawning hidden background goroutines inside synchronous library APIs.
+                    Wait for spawned goroutines to finish before returning from the owning function or closing shared resources.
+                cue: "- **Own every goroutine exit:** Keep library APIs synchronous, give every goroutine a cancellation path, and wait for exit before returning."
+                profile_modes:
+                  legacy: full
+                  small: cue
+                  frontier: full
+                citations:
+                  - source_id: uber-go-style
+                    mode: cite
+                    notes: No fire-and-forget goroutines and leave concurrency to the caller.
+                  - source_id: google-go-decisions
+                    mode: cite
+                    notes: Goroutine lifetimes must be explicit.
+              - kind: bibliographic
+                id: errgroup-bounded-fanout
+                work_id: go-errgroup-pkg
+                witness_id: w-go-errgroup-pkg
+                origin: derived
+                body: |-
+                  - **Bound fan-out with `errgroup.WithContext` and `SetLimit`:** Use `g, gctx := errgroup.WithContext(ctx)` plus `g.SetLimit(n)` for fallible concurrent work so the first error cancels siblings and goroutine count stays bounded.
+                    Inspect `context.Cause(gctx)` inside workers to log or react to the triggering error instead of generic `context.Canceled`, and never reuse `gctx` after `g.Wait()` returns because `Wait` cancels it.
+                cue: "- **Bounded `errgroup`:** Use `errgroup.WithContext` + `SetLimit`, read `context.Cause(gctx)` in workers, and never reuse `gctx` after `g.Wait()`."
+                profile_modes:
+                  legacy: full
+                  small: cue
+                  frontier: full
+                citations:
+                  - source_id: go-errgroup-pkg
+                    mode: cite
+                    notes: errgroup WithContext cancellation semantics and SetLimit semaphore.
+                rejected_alternatives:
+                  - option: Unbounded go func() loop over user-controlled input slices
+                    reasons:
+                      - audience: maintainer
+                        text: Unbounded fan-out causes OOM, socket exhaustion, and thundering-herd failures under load.
+                    witness_ids:
+                      - w-go-errgroup-pkg
+              - kind: bibliographic
+                id: waitgroup-go
+                work_id: go-125-release-notes
+                witness_id: w-go-125-notes
+                origin: derived
+                body: "- **Prefer `wg.Go(fn)` for non-fallible waits (Go 1.25+):** Use `sync.WaitGroup.Go` instead of manual `wg.Add(1)` / `defer wg.Done()` pairs to eliminate counter-mismatch bugs."
+                cue: "- **Use `wg.Go(fn)` (Go 1.25+):** Replace manual `wg.Add(1)` / `defer wg.Done()` pairs with `sync.WaitGroup.Go`."
+                profile_modes:
+                  legacy: full
+                  small: cue
+                  frontier: full
+                citations:
+                  - source_id: go-125-notes
+                    mode: cite
+                    notes: sync.WaitGroup.Go method introduced in Go 1.25.
+              - kind: prose
+                id: rejected-unbounded-goroutines
+                origin: original
+                disposition: rejected
+                body: Spawn an unbounded goroutine per request item without a semaphore or cancellation check.
+                reasons:
+                  - audience: maintainer
+                    text: Rejected because unbounded goroutines exhaust memory and leak when downstream calls stall.
+      - kind: section
+        id: sec-context
+        title: Context propagation and cancellation
+        children:
+          - kind: combine
+            id: list-context
+            separator: "\n"
+            children:
+              - kind: bibliographic
+                id: context-cause-and-afterfunc
+                work_id: go-context-pkg
+                witness_id: w-go-context-pkg
+                origin: derived
+                body: |-
+                  - **Use `context.WithCancelCause` and `context.AfterFunc`:** Attach structured failure reasons via `context.WithCancelCause` / `WithTimeoutCause` so callers inspect `context.Cause(ctx)` instead of losing root causes.
+                    Use `stop := context.AfterFunc(ctx, cleanup); defer stop()` to unblock resources on cancellation instead of spawning a helper goroutine waiting on `<-ctx.Done()`.
+                cue: "- **Cancellation causes and `AfterFunc`:** Propagate causes with `WithCancelCause` / `context.Cause`, and replace cleanup goroutines with `stop := context.AfterFunc(ctx, fn); defer stop()`."
+                profile_modes:
+                  legacy: full
+                  small: cue
+                  frontier: full
+                citations:
+                  - source_id: go-context-pkg
+                    mode: cite
+                    notes: WithCancelCause, Cause, and AfterFunc lifecycle guarantees.
+              - kind: bibliographic
+                id: context-first-arg-no-values
+                work_id: google-go-style
+                witness_id: w-google-go-decisions
+                origin: derived
+                body: "- **Keep `context.Context` explicit and value-lean:** Pass `ctx` as the first parameter (`ctx context.Context`), always `defer cancel()` immediately after creating a cancellable context, and restrict `context.Value` to request-scoped telemetry or auth tokens keyed by unexported empty-struct types."
+                cue: "- **Context placement and keys:** Pass `ctx` first, `defer cancel()` immediately, and use unexported struct keys only for request-scoped metadata."
+                profile_modes:
+                  legacy: full
+                  small: cue
+                  frontier: cue
+                citations:
+                  - source_id: google-go-decisions
+                    mode: cite
+                    notes: Contexts belong in function parameters, not structs.
+      - kind: section
+        id: sec-sync
+        title: Channels, mutexes, and data races
+        children:
+          - kind: combine
+            id: list-sync
+            separator: "\n"
+            children:
+              - kind: bibliographic
+                id: channels-vs-mutexes
+                work_id: uber-go-style
+                witness_id: w-uber-go-style
+                origin: derived
+                body: |-
+                  - **Choose channels for ownership transfer, mutexes for state:** Guard shared in-memory state with a zero-value `sync.Mutex` or `sync.RWMutex` (never embed a mutex in an exported struct and never copy a value containing one).
+                    Size channels to zero (unbuffered) or one unless a measured bound justifies more, close channels only from the single sender, and always include `<-ctx.Done()` in blocking sends and receives.
+                cue: "- **Channels vs. mutexes:** Guard state with unexported zero-value mutexes; size channels 0 or 1, close only from the sender, and select on `<-ctx.Done()`."
+                profile_modes:
+                  legacy: full
+                  small: cue
+                  frontier: full
+                citations:
+                  - source_id: uber-go-style
+                    mode: cite
+                    notes: Zero-value mutexes, channel size is one or none, and avoiding embedded mutexes.
+                  - source_id: effective-go
+                    mode: cite
+                    notes: Share memory by communicating when transferring ownership.
+              - kind: prose
+                id: absorbed-race-detector
+                origin: original
+                model_absorbed: true
+                body: "- **Baseline race detection:** Run `go test -race ./...` to catch unsynchronized concurrent reads and writes."
+                reasons:
+                  - audience: maintainer
+                    text: Basic race-detector invocation is absorbed by frontier models.
+      - kind: section
+        id: sec-linters
+        title: Linter-enforced invariants
+        children:
+          - kind: combine
+            id: list-linters
+            separator: "\n"
+            children:
+              - kind: linter_rule
+                id: lint-contextcheck
+                target: golangci-lint
+                rule: contextcheck
+                cost_class: medium
+                scope: project
+                autofixable: false
+                tags:
+                  - concurrency
+                  - context
+                skill_projection: agent_reason
+                reasons:
+                  - audience: agent
+                    text: "**Never break the context chain:** Derive child contexts from the incoming `ctx` instead of calling `context.Background()` inside request-scoped functions (use `context.WithoutCancel(ctx)` when intentionally detaching)."
+                  - audience: maintainer
+                    text: Enforced mechanically via golangci-lint contextcheck.
+                fragment:
+                  enable:
+                    - contextcheck
+              - kind: linter_rule
+                id: lint-containedctx
+                target: golangci-lint
+                rule: containedctx
+                cost_class: fast
+                scope: file
+                autofixable: false
+                tags:
+                  - concurrency
+                  - context
+                skill_projection: omit
+                traces_to:
+                  - context-first-arg-no-values
+                reasons:
+                  - audience: agent
+                    text: Pass `context.Context` explicitly to methods instead of storing it in struct fields.
+                  - audience: maintainer
+                    text: Enforced mechanically via golangci-lint containedctx.
+                fragment:
+                  enable:
+                    - containedctx
+              - kind: linter_rule
+                id: lint-fatcontext
+                target: golangci-lint
+                rule: fatcontext
+                cost_class: fast
+                scope: file
+                autofixable: false
+                tags:
+                  - concurrency
+                  - context
+                skill_projection: agent_reason
+                reasons:
+                  - audience: agent
+                    text: "**Do not reassign `ctx = context.WithValue(ctx, ...)` inside loops:** Allocate per-iteration derived contexts in a local variable so the parent chain does not grow unboundedly."
+                  - audience: maintainer
+                    text: Enforced mechanically via golangci-lint fatcontext.
+                fragment:
+                  enable:
+                    - fatcontext
+              - kind: linter_rule
+                id: lint-noctx
+                target: golangci-lint
+                rule: noctx
+                cost_class: fast
+                scope: project
+                autofixable: false
+                tags:
+                  - concurrency
+                  - context
+                skill_projection: omit
+                reasons:
+                  - audience: agent
+                    text: Use context-aware constructors (`http.NewRequestWithContext`, `exec.CommandContext`, `net.Dialer.DialContext`) so I/O honors cancellation.
+                  - audience: maintainer
+                    text: Enforced mechanically via golangci-lint noctx.
+                fragment:
+                  enable:
+                    - noctx
+              - kind: linter_rule
+                id: lint-govet-copylocks
+                target: golangci-lint
+                rule: govet
+                cost_class: fast
+                scope: project
+                autofixable: false
+                tags:
+                  - concurrency
+                  - correctness
+                skill_projection: omit
+                traces_to:
+                  - channels-vs-mutexes
+                reasons:
+                  - audience: agent
+                    text: Enable full `go vet` analyzers (including `copylocks`, `lostcancel`, and `waitgroup`) to catch synchronization bugs statically.
+                  - audience: maintainer
+                    text: Enforced via golangci-lint govet with enable-all minus fieldalignment.
+                fragment:
+                  enable:
+                    - govet
+                  settings:
+                    govet:
+                      disable:
+                        - fieldalignment
+                      enable-all: true
+      - kind: section
+        id: sec-related
+        title: Related skills
+        children:
+          - kind: combine
+            id: list-related
+            separator: "\n"
+            children:
+              - kind: prose
+                id: related-skills-list
+                origin: original
+                body: |-
+                  - `golang-hygiene`: pure core boundaries, interfaces, error wrapping, and zero values.
+                  - `golang-testing`: deterministic concurrency testing with `testing/synctest` and `-race`.
+                  - `golang-http-services`: graceful HTTP shutdown, request context propagation, and client timeouts.
+                  - `golang-performance`: mutex/block profiling with `pprof` and contention analysis.

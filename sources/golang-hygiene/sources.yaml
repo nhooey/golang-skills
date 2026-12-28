@@ -1,0 +1,97 @@
+schema_version: 1
+works:
+  effective-go:
+    work_id: effective-go
+    title: Effective Go
+    authors:
+      - The Go Authors
+    url: https://go.dev/doc/effective_go
+  google-go-style:
+    work_id: google-go-style
+    title: Google Go Style Guide
+    authors:
+      - Google
+    url: https://google.github.io/styleguide/go/guide
+  uber-go-style:
+    work_id: uber-go-style
+    title: Uber Go Style Guide
+    authors:
+      - Uber Technologies
+    url: https://github.com/uber-go/guide/blob/master/style.md
+  go-code-review-comments:
+    work_id: go-code-review-comments
+    title: Go Code Review Comments
+    authors:
+      - The Go Authors
+    url: https://go.dev/wiki/CodeReviewComments
+  go-124-release-notes:
+    work_id: go-124-release-notes
+    title: Go 1.24 Release Notes
+    authors:
+      - The Go Authors
+    year: 2025
+    url: https://go.dev/doc/go1.24
+  go-126-release-notes:
+    work_id: go-126-release-notes
+    title: Go 1.26 Release Notes
+    authors:
+      - The Go Authors
+    year: 2026
+    url: https://go.dev/doc/go1.26
+sources:
+  effective-go:
+    witness:
+      witness_id: w-effective-go
+      kind: web_doc
+      work_id: effective-go
+      url: https://go.dev/doc/effective_go
+      title: Effective Go
+      visibility: public
+  google-go-decisions:
+    witness:
+      witness_id: w-google-go-decisions
+      kind: web_doc
+      work_id: google-go-style
+      url: https://google.github.io/styleguide/go/decisions
+      title: Go Style Decisions
+      visibility: public
+  google-go-best-practices:
+    witness:
+      witness_id: w-google-go-best-practices
+      kind: web_doc
+      work_id: google-go-style
+      url: https://google.github.io/styleguide/go/best-practices
+      title: Go Style Best Practices
+      visibility: public
+  uber-go-style:
+    witness:
+      witness_id: w-uber-go-style
+      kind: web_doc
+      work_id: uber-go-style
+      url: https://github.com/uber-go/guide/blob/master/style.md
+      title: Uber Go Style Guide
+      visibility: public
+  go-code-review-comments:
+    witness:
+      witness_id: w-go-code-review-comments
+      kind: web_doc
+      work_id: go-code-review-comments
+      url: https://go.dev/wiki/CodeReviewComments
+      title: Go Code Review Comments
+      visibility: public
+  go-124-notes:
+    witness:
+      witness_id: w-go-124-notes
+      kind: web_doc
+      work_id: go-124-release-notes
+      url: https://go.dev/doc/go1.24
+      title: Go 1.24 Release Notes
+      visibility: public
+  go-126-notes:
+    witness:
+      witness_id: w-go-126-notes
+      kind: web_doc
+      work_id: go-126-release-notes
+      url: https://go.dev/doc/go1.26
+      title: Go 1.26 Release Notes
+      visibility: public

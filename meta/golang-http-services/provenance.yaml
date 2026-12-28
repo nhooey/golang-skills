@@ -1,0 +1,635 @@
+author_clusters:
+  sources:
+    - count: 3
+      dispositions:
+        included: 3
+      included_ids:
+        - http-client-hygiene
+        - http-server-timeouts
+        - max-bytes-and-shutdown
+      item_count: 3
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_id: go-http-pkg
+      superseded_ids: []
+      witness:
+        kind: web_doc
+        title: net/http package documentation
+        url: https://pkg.go.dev/net/http
+        visibility: public
+        witness_id: w-go-http-pkg
+        work_id: go-http-pkg
+      witness_id: w-go-http-pkg
+      work_id: go-http-pkg
+    - count: 1
+      dispositions:
+        included: 1
+      included_ids:
+        - os-root-filesystem-jail
+      item_count: 1
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_id: go-124-notes
+      superseded_ids: []
+      witness:
+        kind: web_doc
+        title: Go 1.24 Release Notes
+        url: https://go.dev/doc/go1.24
+        visibility: public
+        witness_id: w-go-124-notes
+        work_id: go-124-release-notes
+      witness_id: w-go-124-notes
+      work_id: go-124-release-notes
+    - count: 1
+      dispositions:
+        included: 1
+      included_ids:
+        - structured-slog
+      item_count: 1
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_id: go-slog-pkg
+      superseded_ids: []
+      witness:
+        kind: web_doc
+        title: log/slog package documentation
+        url: https://pkg.go.dev/log/slog
+        visibility: public
+        witness_id: w-go-slog-pkg
+        work_id: go-slog-pkg
+      witness_id: w-go-slog-pkg
+      work_id: go-slog-pkg
+    - count: 1
+      dispositions:
+        included: 1
+      included_ids:
+        - parameterized-sql-and-rows
+      item_count: 1
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_id: go-sql-pkg
+      superseded_ids: []
+      witness:
+        kind: web_doc
+        title: database/sql package documentation
+        url: https://pkg.go.dev/database/sql
+        visibility: public
+        witness_id: w-go-sql-pkg
+        work_id: go-sql-pkg
+      witness_id: w-go-sql-pkg
+      work_id: go-sql-pkg
+  works:
+    - count: 4
+      dispositions:
+        included: 3
+        rejected: 1
+      included_ids:
+        - http-client-hygiene
+        - http-server-timeouts
+        - max-bytes-and-shutdown
+      item_count: 4
+      omitted_ids: []
+      rejected_alternative_count: 1
+      rejected_ids:
+        - http-server-timeouts#rejected-alt-0
+      source_ids:
+        - go-http-pkg
+      superseded_ids: []
+      witness_ids:
+        - w-go-http-pkg
+      work:
+        authors:
+          - The Go Authors
+        title: Go standard library net/http package documentation
+        url: https://pkg.go.dev/net/http
+        work_id: go-http-pkg
+      work_id: go-http-pkg
+    - count: 1
+      dispositions:
+        included: 1
+      included_ids:
+        - os-root-filesystem-jail
+      item_count: 1
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_ids:
+        - go-124-notes
+      superseded_ids: []
+      witness_ids:
+        - w-go-124-notes
+      work:
+        authors:
+          - The Go Authors
+        title: Go 1.24 Release Notes
+        url: https://go.dev/doc/go1.24
+        work_id: go-124-release-notes
+        year: 2025
+      work_id: go-124-release-notes
+    - count: 1
+      dispositions:
+        included: 1
+      included_ids:
+        - structured-slog
+      item_count: 1
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_ids:
+        - go-slog-pkg
+      superseded_ids: []
+      witness_ids:
+        - w-go-slog-pkg
+      work:
+        authors:
+          - The Go Authors
+        title: Go standard library log/slog package documentation
+        url: https://pkg.go.dev/log/slog
+        work_id: go-slog-pkg
+      work_id: go-slog-pkg
+    - count: 1
+      dispositions:
+        included: 1
+      included_ids:
+        - parameterized-sql-and-rows
+      item_count: 1
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_ids:
+        - go-sql-pkg
+      superseded_ids: []
+      witness_ids:
+        - w-go-sql-pkg
+      work:
+        authors:
+          - The Go Authors
+        title: Go standard library database/sql package documentation
+        url: https://pkg.go.dev/database/sql
+        work_id: go-sql-pkg
+      work_id: go-sql-pkg
+first_party_frontier:
+  counts:
+    derived: 9
+    original: 4
+    untraced: 12
+  derived:
+    - http-client-hygiene
+    - http-server-timeouts
+    - lint-bodyclose
+    - lint-rowserrcheck
+    - lint-sqlclosecheck
+    - max-bytes-and-shutdown
+    - os-root-filesystem-jail
+    - parameterized-sql-and-rows
+    - structured-slog
+  original:
+    - absorbed-http-headers-before-write
+    - rejected-default-http-listen
+    - rejected-sql-sprintf
+    - related-skills-list
+  untraced:
+    - lint-gosec
+    - list-http-client-and-slog
+    - list-http-server
+    - list-linters
+    - list-related
+    - list-security-boundaries
+    - sec-http-client-and-slog
+    - sec-http-server
+    - sec-linters
+    - sec-related
+    - sec-root
+    - sec-security-boundaries
+ledgers: []
+nodes:
+  - agent_reasons: []
+    citation_reasons: []
+    classifier_reason:
+      audience: maintainer
+      text: Omitted from profile "frontier" because concept is marked model_absorbed.
+    declared_disposition: included
+    disposition: omitted
+    id: absorbed-http-headers-before-write
+    kind: prose
+    maintainer_reasons:
+      - audience: maintainer
+        text: Basic net/http header ordering is absorbed by frontier models.
+      - audience: maintainer
+        text: Omitted from profile "frontier" because concept is marked model_absorbed.
+    non_included_citations: []
+    origin: original
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    citations:
+      - mode: cite
+        notes: Transport connection reuse requires draining and closing response bodies.
+        source_id: go-http-pkg
+        witness:
+          kind: web_doc
+          title: net/http package documentation
+          url: https://pkg.go.dev/net/http
+          visibility: public
+          witness_id: w-go-http-pkg
+          work_id: go-http-pkg
+    declared_disposition: included
+    disposition: included
+    id: http-client-hygiene
+    kind: bibliographic
+    maintainer_reasons: []
+    non_included_citations: []
+    origin: derived
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    citations:
+      - mode: cite
+        notes: Server timeouts and enhanced ServeMux pattern routing.
+        source_id: go-http-pkg
+        witness:
+          kind: web_doc
+          title: net/http package documentation
+          url: https://pkg.go.dev/net/http
+          visibility: public
+          witness_id: w-go-http-pkg
+          work_id: go-http-pkg
+    declared_disposition: included
+    disposition: included
+    id: http-server-timeouts
+    kind: bibliographic
+    maintainer_reasons: []
+    non_included_citations: []
+    origin: derived
+    rejected_alternatives:
+      - agent_reasons: []
+        index: 0
+        maintainer_reasons:
+          - audience: maintainer
+            text: Default zero timeouts expose services to Slowloris header stalls and file-descriptor exhaustion.
+        node_id: http-server-timeouts
+        option: Package-level http.ListenAndServe with default zero timeouts
+        reasons:
+          - audience: maintainer
+            text: Default zero timeouts expose services to Slowloris header stalls and file-descriptor exhaustion.
+        witness_ids:
+          - w-go-http-pkg
+  - agent_reasons:
+      - audience: agent
+        text: Close every `http.Response.Body` to prevent file-descriptor and connection leaks.
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: lint-bodyclose
+    kind: linter_rule
+    maintainer_reasons:
+      - audience: maintainer
+        text: Enforced mechanically via golangci-lint bodyclose.
+    non_included_citations: []
+    omitted_by_renderer: true
+    rejected_alternatives: []
+    traces_to:
+      - http-client-hygiene
+  - agent_reasons:
+      - audience: agent
+        text: '**Guard security boundaries statically:** Avoid weak crypto primitives, hardcoded secrets, unvalidated file/exec inputs, and missing TLS or HTTP timeouts.'
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: lint-gosec
+    kind: linter_rule
+    maintainer_reasons:
+      - audience: maintainer
+        text: Enforced mechanically via golangci-lint gosec.
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons:
+      - audience: agent
+        text: Check `rows.Err()` after iterating `sql.Rows` so mid-stream scan/network failures are not swallowed.
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: lint-rowserrcheck
+    kind: linter_rule
+    maintainer_reasons:
+      - audience: maintainer
+        text: Enforced mechanically via golangci-lint rowserrcheck.
+    non_included_citations: []
+    omitted_by_renderer: true
+    rejected_alternatives: []
+    traces_to:
+      - parameterized-sql-and-rows
+  - agent_reasons:
+      - audience: agent
+        text: Close `sql.Rows` and `sql.Stmt` handles to avoid database connection pool exhaustion.
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: lint-sqlclosecheck
+    kind: linter_rule
+    maintainer_reasons:
+      - audience: maintainer
+        text: Enforced mechanically via golangci-lint sqlclosecheck.
+    non_included_citations: []
+    omitted_by_renderer: true
+    rejected_alternatives: []
+    traces_to:
+      - parameterized-sql-and-rows
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: list-http-client-and-slog
+    kind: combine
+    maintainer_reasons: []
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: list-http-server
+    kind: combine
+    maintainer_reasons: []
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: list-linters
+    kind: combine
+    maintainer_reasons: []
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: list-related
+    kind: combine
+    maintainer_reasons: []
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: list-security-boundaries
+    kind: combine
+    maintainer_reasons: []
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    citations:
+      - mode: cite
+        notes: MaxBytesReader request limits and Server.Shutdown drain lifecycle.
+        source_id: go-http-pkg
+        witness:
+          kind: web_doc
+          title: net/http package documentation
+          url: https://pkg.go.dev/net/http
+          visibility: public
+          witness_id: w-go-http-pkg
+          work_id: go-http-pkg
+    declared_disposition: included
+    disposition: included
+    id: max-bytes-and-shutdown
+    kind: bibliographic
+    maintainer_reasons: []
+    non_included_citations: []
+    origin: derived
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    citations:
+      - mode: cite
+        notes: os.Root directory-scoped filesystem operations introduced in Go 1.24.
+        source_id: go-124-notes
+        witness:
+          kind: web_doc
+          title: Go 1.24 Release Notes
+          url: https://go.dev/doc/go1.24
+          visibility: public
+          witness_id: w-go-124-notes
+          work_id: go-124-release-notes
+    declared_disposition: included
+    disposition: included
+    id: os-root-filesystem-jail
+    kind: bibliographic
+    maintainer_reasons: []
+    non_included_citations: []
+    origin: derived
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    citations:
+      - mode: cite
+        notes: Parameterized queries and mandatory rows.Close / rows.Err checks.
+        source_id: go-sql-pkg
+        witness:
+          kind: web_doc
+          title: database/sql package documentation
+          url: https://pkg.go.dev/database/sql
+          visibility: public
+          witness_id: w-go-sql-pkg
+          work_id: go-sql-pkg
+    declared_disposition: included
+    disposition: included
+    id: parameterized-sql-and-rows
+    kind: bibliographic
+    maintainer_reasons: []
+    non_included_citations: []
+    origin: derived
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: rejected
+    disposition: rejected
+    id: rejected-default-http-listen
+    kind: prose
+    maintainer_reasons:
+      - audience: maintainer
+        text: Rejected because DefaultServeMux is mutable global state (potentially exposing imported pprof routes) and ListenAndServe sets zero timeouts.
+    non_included_citations: []
+    origin: original
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: rejected
+    disposition: rejected
+    id: rejected-sql-sprintf
+    kind: prose
+    maintainer_reasons:
+      - audience: maintainer
+        text: Rejected because string interpolation into SQL queries introduces SQL injection vulnerabilities.
+    non_included_citations: []
+    origin: original
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: related-skills-list
+    kind: prose
+    maintainer_reasons: []
+    non_included_citations: []
+    origin: original
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: sec-http-client-and-slog
+    kind: section
+    maintainer_reasons: []
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: sec-http-server
+    kind: section
+    maintainer_reasons: []
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: sec-linters
+    kind: section
+    maintainer_reasons: []
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: sec-related
+    kind: section
+    maintainer_reasons: []
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: sec-root
+    kind: section
+    maintainer_reasons: []
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: sec-security-boundaries
+    kind: section
+    maintainer_reasons: []
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    citations:
+      - mode: cite
+        notes: Structured logging handlers and typed slog.Attr constructors.
+        source_id: go-slog-pkg
+        witness:
+          kind: web_doc
+          title: log/slog package documentation
+          url: https://pkg.go.dev/log/slog
+          visibility: public
+          witness_id: w-go-slog-pkg
+          work_id: go-slog-pkg
+    declared_disposition: included
+    disposition: included
+    id: structured-slog
+    kind: bibliographic
+    maintainer_reasons: []
+    non_included_citations: []
+    origin: derived
+    rejected_alternatives: []
+schema_version: 1
+synthesis: []
+traces_to:
+  - from: lint-bodyclose
+    to: http-client-hygiene
+  - from: lint-rowserrcheck
+    to: parameterized-sql-and-rows
+  - from: lint-sqlclosecheck
+    to: parameterized-sql-and-rows
+witnesses:
+  w-go-124-notes:
+    kind: web_doc
+    title: Go 1.24 Release Notes
+    url: https://go.dev/doc/go1.24
+    visibility: public
+    witness_id: w-go-124-notes
+    work_id: go-124-release-notes
+  w-go-http-pkg:
+    kind: web_doc
+    title: net/http package documentation
+    url: https://pkg.go.dev/net/http
+    visibility: public
+    witness_id: w-go-http-pkg
+    work_id: go-http-pkg
+  w-go-security:
+    kind: web_doc
+    title: Go Security Documentation
+    url: https://go.dev/security/
+    visibility: public
+    witness_id: w-go-security
+    work_id: go-security-best-practices
+  w-go-slog-pkg:
+    kind: web_doc
+    title: log/slog package documentation
+    url: https://pkg.go.dev/log/slog
+    visibility: public
+    witness_id: w-go-slog-pkg
+    work_id: go-slog-pkg
+  w-go-sql-pkg:
+    kind: web_doc
+    title: database/sql package documentation
+    url: https://pkg.go.dev/database/sql
+    visibility: public
+    witness_id: w-go-sql-pkg
+    work_id: go-sql-pkg
+works:
+  go-124-release-notes:
+    authors:
+      - The Go Authors
+    title: Go 1.24 Release Notes
+    url: https://go.dev/doc/go1.24
+    work_id: go-124-release-notes
+    year: 2025
+  go-http-pkg:
+    authors:
+      - The Go Authors
+    title: Go standard library net/http package documentation
+    url: https://pkg.go.dev/net/http
+    work_id: go-http-pkg
+  go-security-best-practices:
+    authors:
+      - The Go Authors
+    title: Go Security Documentation
+    url: https://go.dev/security/
+    work_id: go-security-best-practices
+  go-slog-pkg:
+    authors:
+      - The Go Authors
+    title: Go standard library log/slog package documentation
+    url: https://pkg.go.dev/log/slog
+    work_id: go-slog-pkg
+  go-sql-pkg:
+    authors:
+      - The Go Authors
+    title: Go standard library database/sql package documentation
+    url: https://pkg.go.dev/database/sql
+    work_id: go-sql-pkg

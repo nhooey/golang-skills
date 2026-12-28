@@ -1,0 +1,616 @@
+author_clusters:
+  sources:
+    - count: 1
+      dispositions:
+        included: 1
+      included_ids:
+        - go-mod-tool-directive
+      item_count: 1
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_id: go-124-notes
+      superseded_ids: []
+      witness:
+        kind: web_doc
+        title: Go 1.24 Release Notes
+        url: https://go.dev/doc/go1.24
+        visibility: public
+        witness_id: w-go-124-notes
+        work_id: go-124-release-notes
+      witness_id: w-go-124-notes
+      work_id: go-124-release-notes
+    - count: 1
+      dispositions:
+        included: 1
+      included_ids:
+        - go-work-policy
+      item_count: 1
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_id: go-modules-ref
+      superseded_ids: []
+      witness:
+        kind: web_doc
+        title: Go Modules Reference
+        url: https://go.dev/ref/mod
+        visibility: public
+        witness_id: w-go-modules-ref
+        work_id: go-modules-ref
+      witness_id: w-go-modules-ref
+      work_id: go-modules-ref
+    - count: 1
+      dispositions:
+        included: 1
+      included_ids:
+        - golangci-lint-v2-schema
+      item_count: 1
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_id: golangci-lint-v2
+      superseded_ids: []
+      witness:
+        kind: web_doc
+        title: golangci-lint v2 Configuration
+        url: https://golangci-lint.run/docs/configuration/file/
+        visibility: public
+        witness_id: w-golangci-lint-v2
+        work_id: golangci-lint-v2-docs
+      witness_id: w-golangci-lint-v2
+      work_id: golangci-lint-v2-docs
+    - count: 1
+      dispositions:
+        included: 1
+      included_ids:
+        - govulncheck-and-vet
+      item_count: 1
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_id: govulncheck-docs
+      superseded_ids: []
+      witness:
+        kind: web_doc
+        title: Go Vulnerability Management
+        url: https://go.dev/doc/security/vuln/
+        visibility: public
+        witness_id: w-govulncheck-docs
+        work_id: govulncheck-docs
+      witness_id: w-govulncheck-docs
+      work_id: govulncheck-docs
+    - count: 1
+      dispositions:
+        included: 1
+      included_ids:
+        - nix-build-go-module
+      item_count: 1
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_id: nixpkgs-go-manual
+      superseded_ids: []
+      witness:
+        kind: web_doc
+        title: Nixpkgs Go Manual
+        url: https://nixos.org/manual/nixpkgs/stable/#sec-language-go
+        visibility: public
+        witness_id: w-nixpkgs-go-manual
+        work_id: nixpkgs-go-manual
+      witness_id: w-nixpkgs-go-manual
+      work_id: nixpkgs-go-manual
+  works:
+    - count: 2
+      dispositions:
+        included: 1
+        rejected: 1
+      included_ids:
+        - go-mod-tool-directive
+      item_count: 2
+      omitted_ids: []
+      rejected_alternative_count: 1
+      rejected_ids:
+        - go-mod-tool-directive#rejected-alt-0
+      source_ids:
+        - go-124-notes
+      superseded_ids: []
+      witness_ids:
+        - w-go-124-notes
+      work:
+        authors:
+          - The Go Authors
+        title: Go 1.24 Release Notes
+        url: https://go.dev/doc/go1.24
+        work_id: go-124-release-notes
+        year: 2025
+      work_id: go-124-release-notes
+    - count: 1
+      dispositions:
+        included: 1
+      included_ids:
+        - go-work-policy
+      item_count: 1
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_ids:
+        - go-modules-ref
+      superseded_ids: []
+      witness_ids:
+        - w-go-modules-ref
+      work:
+        authors:
+          - The Go Authors
+        title: Go Modules Reference
+        url: https://go.dev/ref/mod
+        work_id: go-modules-ref
+      work_id: go-modules-ref
+    - count: 1
+      dispositions:
+        included: 1
+      included_ids:
+        - golangci-lint-v2-schema
+      item_count: 1
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_ids:
+        - golangci-lint-v2
+      superseded_ids: []
+      witness_ids:
+        - w-golangci-lint-v2
+      work:
+        authors:
+          - golangci-lint contributors
+        title: golangci-lint v2 Configuration Documentation
+        url: https://golangci-lint.run/docs/configuration/file/
+        work_id: golangci-lint-v2-docs
+      work_id: golangci-lint-v2-docs
+    - count: 1
+      dispositions:
+        included: 1
+      included_ids:
+        - govulncheck-and-vet
+      item_count: 1
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_ids:
+        - govulncheck-docs
+      superseded_ids: []
+      witness_ids:
+        - w-govulncheck-docs
+      work:
+        authors:
+          - The Go Authors
+        title: Go Vulnerability Management (govulncheck)
+        url: https://go.dev/doc/security/vuln/
+        work_id: govulncheck-docs
+      work_id: govulncheck-docs
+    - count: 1
+      dispositions:
+        included: 1
+      included_ids:
+        - nix-build-go-module
+      item_count: 1
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_ids:
+        - nixpkgs-go-manual
+      superseded_ids: []
+      witness_ids:
+        - w-nixpkgs-go-manual
+      work:
+        authors:
+          - NixOS contributors
+        title: Nixpkgs Manual - Go Packaging (buildGoModule)
+        url: https://nixos.org/manual/nixpkgs/stable/#sec-language-go
+        work_id: nixpkgs-go-manual
+      work_id: nixpkgs-go-manual
+first_party_frontier:
+  counts:
+    derived: 7
+    original: 4
+    untraced: 11
+  derived:
+    - go-mod-tool-directive
+    - go-work-policy
+    - golangci-lint-v2-schema
+    - govulncheck-and-vet
+    - lint-nolintlint
+    - lint-staticcheck-baseline
+    - nix-build-go-module
+  original:
+    - absorbed-go-mod-tidy
+    - rejected-blanket-nolint
+    - rejected-golangci-v1-syntax
+    - related-skills-list
+  untraced:
+    - list-lint-and-vuln
+    - list-linters
+    - list-modules-and-tools
+    - list-nix-packaging
+    - list-related
+    - sec-lint-and-vuln
+    - sec-linters
+    - sec-modules-and-tools
+    - sec-nix-packaging
+    - sec-related
+    - sec-root
+ledgers: []
+nodes:
+  - agent_reasons: []
+    citation_reasons: []
+    classifier_reason:
+      audience: maintainer
+      text: Omitted from profile "frontier" because concept is marked model_absorbed.
+    declared_disposition: included
+    disposition: omitted
+    id: absorbed-go-mod-tidy
+    kind: prose
+    maintainer_reasons:
+      - audience: maintainer
+        text: Basic go.mod and go.sum hygiene is absorbed by frontier models.
+      - audience: maintainer
+        text: Omitted from profile "frontier" because concept is marked model_absorbed.
+    non_included_citations: []
+    origin: original
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    citations:
+      - mode: cite
+        notes: Native tool directive and cached go tool execution added in Go 1.24.
+        source_id: go-124-notes
+        witness:
+          kind: web_doc
+          title: Go 1.24 Release Notes
+          url: https://go.dev/doc/go1.24
+          visibility: public
+          witness_id: w-go-124-notes
+          work_id: go-124-release-notes
+    declared_disposition: included
+    disposition: included
+    id: go-mod-tool-directive
+    kind: bibliographic
+    maintainer_reasons: []
+    non_included_citations: []
+    origin: derived
+    rejected_alternatives:
+      - agent_reasons: []
+        index: 0
+        maintainer_reasons:
+          - audience: maintainer
+            text: tools.go pollutes build tags and @latest causes non-reproducible CI breaks.
+        node_id: go-mod-tool-directive
+        option: Legacy tools.go blank-import file or unpinned CI go install @latest
+        reasons:
+          - audience: maintainer
+            text: tools.go pollutes build tags and @latest causes non-reproducible CI breaks.
+        witness_ids:
+          - w-go-124-notes
+  - agent_reasons: []
+    citation_reasons: []
+    citations:
+      - mode: cite
+        notes: Go workspaces use directives and local development guidance.
+        source_id: go-modules-ref
+        witness:
+          kind: web_doc
+          title: Go Modules Reference
+          url: https://go.dev/ref/mod
+          visibility: public
+          witness_id: w-go-modules-ref
+          work_id: go-modules-ref
+    declared_disposition: included
+    disposition: included
+    id: go-work-policy
+    kind: bibliographic
+    maintainer_reasons: []
+    non_included_citations: []
+    origin: derived
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    citations:
+      - mode: cite
+        notes: golangci-lint v2 schema fields, formatters split, and relative-path-mode.
+        source_id: golangci-lint-v2
+        witness:
+          kind: web_doc
+          title: golangci-lint v2 Configuration
+          url: https://golangci-lint.run/docs/configuration/file/
+          visibility: public
+          witness_id: w-golangci-lint-v2
+          work_id: golangci-lint-v2-docs
+    declared_disposition: included
+    disposition: included
+    id: golangci-lint-v2-schema
+    kind: bibliographic
+    maintainer_reasons: []
+    non_included_citations: []
+    origin: derived
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    citations:
+      - mode: cite
+        notes: Call-graph vulnerability reachability scanning with govulncheck.
+        source_id: govulncheck-docs
+        witness:
+          kind: web_doc
+          title: Go Vulnerability Management
+          url: https://go.dev/doc/security/vuln/
+          visibility: public
+          witness_id: w-govulncheck-docs
+          work_id: govulncheck-docs
+    declared_disposition: included
+    disposition: included
+    id: govulncheck-and-vet
+    kind: bibliographic
+    maintainer_reasons: []
+    non_included_citations: []
+    origin: derived
+    rejected_alternatives: []
+  - agent_reasons:
+      - audience: agent
+        text: '**Never write bare `//nolint`:** Always name the exact linter and explain why (`//nolint:gosec // validated by os.Root`).'
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: lint-nolintlint
+    kind: linter_rule
+    maintainer_reasons:
+      - audience: maintainer
+        text: Enforced mechanically via golangci-lint nolintlint with require-specific and require-explanation.
+    non_included_citations: []
+    rejected_alternatives: []
+    traces_to:
+      - golangci-lint-v2-schema
+  - agent_reasons:
+      - audience: agent
+        text: Run `staticcheck` on top of the `standard` linter baseline and standard `gofmt`/`goimports` formatters.
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: lint-staticcheck-baseline
+    kind: linter_rule
+    maintainer_reasons:
+      - audience: maintainer
+        text: Establishes golangci-lint v2 baseline (default standard, exclusions presets, gofmt/goimports formatters, and staticcheck).
+    non_included_citations: []
+    omitted_by_renderer: true
+    rejected_alternatives: []
+    traces_to:
+      - golangci-lint-v2-schema
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: list-lint-and-vuln
+    kind: combine
+    maintainer_reasons: []
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: list-linters
+    kind: combine
+    maintainer_reasons: []
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: list-modules-and-tools
+    kind: combine
+    maintainer_reasons: []
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: list-nix-packaging
+    kind: combine
+    maintainer_reasons: []
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: list-related
+    kind: combine
+    maintainer_reasons: []
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    citations:
+      - mode: cite
+        notes: buildGoModule vendorHash, proxyVendor, subPackages, ldflags, and CGO_ENABLED.
+        source_id: nixpkgs-go-manual
+        witness:
+          kind: web_doc
+          title: Nixpkgs Go Manual
+          url: https://nixos.org/manual/nixpkgs/stable/#sec-language-go
+          visibility: public
+          witness_id: w-nixpkgs-go-manual
+          work_id: nixpkgs-go-manual
+    declared_disposition: included
+    disposition: included
+    id: nix-build-go-module
+    kind: bibliographic
+    maintainer_reasons: []
+    non_included_citations: []
+    origin: derived
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: rejected
+    disposition: rejected
+    id: rejected-blanket-nolint
+    kind: prose
+    maintainer_reasons:
+      - audience: maintainer
+        text: Rejected because bare //nolint masks unrelated correctness and security findings on the same line.
+    non_included_citations: []
+    origin: original
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: rejected
+    disposition: rejected
+    id: rejected-golangci-v1-syntax
+    kind: prose
+    maintainer_reasons:
+      - audience: maintainer
+        text: Rejected because golangci-lint v2 replaced these with version "2", linters.default, and linters.settings.
+    non_included_citations: []
+    origin: original
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: related-skills-list
+    kind: prose
+    maintainer_reasons: []
+    non_included_citations: []
+    origin: original
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: sec-lint-and-vuln
+    kind: section
+    maintainer_reasons: []
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: sec-linters
+    kind: section
+    maintainer_reasons: []
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: sec-modules-and-tools
+    kind: section
+    maintainer_reasons: []
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: sec-nix-packaging
+    kind: section
+    maintainer_reasons: []
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: sec-related
+    kind: section
+    maintainer_reasons: []
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: sec-root
+    kind: section
+    maintainer_reasons: []
+    non_included_citations: []
+    rejected_alternatives: []
+schema_version: 1
+synthesis: []
+traces_to:
+  - from: lint-nolintlint
+    to: golangci-lint-v2-schema
+  - from: lint-staticcheck-baseline
+    to: golangci-lint-v2-schema
+witnesses:
+  w-go-124-notes:
+    kind: web_doc
+    title: Go 1.24 Release Notes
+    url: https://go.dev/doc/go1.24
+    visibility: public
+    witness_id: w-go-124-notes
+    work_id: go-124-release-notes
+  w-go-modules-ref:
+    kind: web_doc
+    title: Go Modules Reference
+    url: https://go.dev/ref/mod
+    visibility: public
+    witness_id: w-go-modules-ref
+    work_id: go-modules-ref
+  w-golangci-lint-v2:
+    kind: web_doc
+    title: golangci-lint v2 Configuration
+    url: https://golangci-lint.run/docs/configuration/file/
+    visibility: public
+    witness_id: w-golangci-lint-v2
+    work_id: golangci-lint-v2-docs
+  w-govulncheck-docs:
+    kind: web_doc
+    title: Go Vulnerability Management
+    url: https://go.dev/doc/security/vuln/
+    visibility: public
+    witness_id: w-govulncheck-docs
+    work_id: govulncheck-docs
+  w-nixpkgs-go-manual:
+    kind: web_doc
+    title: Nixpkgs Go Manual
+    url: https://nixos.org/manual/nixpkgs/stable/#sec-language-go
+    visibility: public
+    witness_id: w-nixpkgs-go-manual
+    work_id: nixpkgs-go-manual
+works:
+  go-124-release-notes:
+    authors:
+      - The Go Authors
+    title: Go 1.24 Release Notes
+    url: https://go.dev/doc/go1.24
+    work_id: go-124-release-notes
+    year: 2025
+  go-modules-ref:
+    authors:
+      - The Go Authors
+    title: Go Modules Reference
+    url: https://go.dev/ref/mod
+    work_id: go-modules-ref
+  golangci-lint-v2-docs:
+    authors:
+      - golangci-lint contributors
+    title: golangci-lint v2 Configuration Documentation
+    url: https://golangci-lint.run/docs/configuration/file/
+    work_id: golangci-lint-v2-docs
+  govulncheck-docs:
+    authors:
+      - The Go Authors
+    title: Go Vulnerability Management (govulncheck)
+    url: https://go.dev/doc/security/vuln/
+    work_id: govulncheck-docs
+  nixpkgs-go-manual:
+    authors:
+      - NixOS contributors
+    title: Nixpkgs Manual - Go Packaging (buildGoModule)
+    url: https://nixos.org/manual/nixpkgs/stable/#sec-language-go
+    work_id: nixpkgs-go-manual
