@@ -1,0 +1,954 @@
+author_clusters:
+  sources:
+    - count: 4
+      dispositions:
+        included: 4
+      included_ids:
+        - avoid-init-and-globals
+        - consumer-side-interfaces
+        - handle-errors-once-no-panic
+        - zero-value-and-boundary-copies
+      item_count: 4
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_id: uber-go-style
+      superseded_ids: []
+      witness:
+        kind: web_doc
+        title: Uber Go Style Guide
+        url: https://github.com/uber-go/guide/blob/master/style.md
+        visibility: public
+        witness_id: w-uber-go-style
+        work_id: uber-go-style
+      witness_id: w-uber-go-style
+      work_id: uber-go-style
+    - count: 2
+      dispositions:
+        included: 2
+      included_ids:
+        - consumer-side-interfaces
+        - handle-errors-once-no-panic
+      item_count: 2
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_id: go-code-review-comments
+      superseded_ids: []
+      witness:
+        kind: web_doc
+        title: Go Code Review Comments
+        url: https://go.dev/wiki/CodeReviewComments
+        visibility: public
+        witness_id: w-go-code-review-comments
+        work_id: go-code-review-comments
+      witness_id: w-go-code-review-comments
+      work_id: go-code-review-comments
+    - count: 1
+      dispositions:
+        included: 1
+      included_ids:
+        - zero-value-and-boundary-copies
+      item_count: 1
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_id: effective-go
+      superseded_ids: []
+      witness:
+        kind: web_doc
+        title: Effective Go
+        url: https://go.dev/doc/effective_go
+        visibility: public
+        witness_id: w-effective-go
+        work_id: effective-go
+      witness_id: w-effective-go
+      work_id: effective-go
+    - count: 1
+      dispositions:
+        included: 1
+      included_ids:
+        - modern-stdlib-helpers
+      item_count: 1
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_id: go-124-notes
+      superseded_ids: []
+      witness:
+        kind: web_doc
+        title: Go 1.24 Release Notes
+        url: https://go.dev/doc/go1.24
+        visibility: public
+        witness_id: w-go-124-notes
+        work_id: go-124-release-notes
+      witness_id: w-go-124-notes
+      work_id: go-124-release-notes
+    - count: 1
+      dispositions:
+        included: 1
+      included_ids:
+        - wrap-and-inspect-errors
+      item_count: 1
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_id: go-126-notes
+      superseded_ids: []
+      witness:
+        kind: web_doc
+        title: Go 1.26 Release Notes
+        url: https://go.dev/doc/go1.26
+        visibility: public
+        witness_id: w-go-126-notes
+        work_id: go-126-release-notes
+      witness_id: w-go-126-notes
+      work_id: go-126-release-notes
+    - count: 1
+      dispositions:
+        included: 1
+      included_ids:
+        - wrap-and-inspect-errors
+      item_count: 1
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_id: google-go-best-practices
+      superseded_ids: []
+      witness:
+        kind: web_doc
+        title: Go Style Best Practices
+        url: https://google.github.io/styleguide/go/best-practices
+        visibility: public
+        witness_id: w-google-go-best-practices
+        work_id: google-go-style
+      witness_id: w-google-go-best-practices
+      work_id: google-go-style
+    - count: 1
+      dispositions:
+        included: 1
+      included_ids:
+        - package-naming-and-stutter
+      item_count: 1
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_id: google-go-decisions
+      superseded_ids: []
+      witness:
+        kind: web_doc
+        title: Go Style Decisions
+        url: https://google.github.io/styleguide/go/decisions
+        visibility: public
+        witness_id: w-google-go-decisions
+        work_id: google-go-style
+      witness_id: w-google-go-decisions
+      work_id: google-go-style
+  works:
+    - count: 5
+      dispositions:
+        included: 4
+        rejected: 1
+      included_ids:
+        - avoid-init-and-globals
+        - consumer-side-interfaces
+        - handle-errors-once-no-panic
+        - zero-value-and-boundary-copies
+      item_count: 5
+      omitted_ids: []
+      rejected_alternative_count: 1
+      rejected_ids:
+        - avoid-init-and-globals#rejected-alt-0
+      source_ids:
+        - uber-go-style
+      superseded_ids: []
+      witness_ids:
+        - w-uber-go-style
+      work:
+        authors:
+          - Uber Technologies
+        title: Uber Go Style Guide
+        url: https://github.com/uber-go/guide/blob/master/style.md
+        work_id: uber-go-style
+      work_id: uber-go-style
+    - count: 2
+      dispositions:
+        included: 2
+      included_ids:
+        - consumer-side-interfaces
+        - handle-errors-once-no-panic
+      item_count: 2
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_ids:
+        - go-code-review-comments
+      superseded_ids: []
+      witness_ids:
+        - w-go-code-review-comments
+      work:
+        authors:
+          - The Go Authors
+        title: Go Code Review Comments
+        url: https://go.dev/wiki/CodeReviewComments
+        work_id: go-code-review-comments
+      work_id: go-code-review-comments
+    - count: 2
+      dispositions:
+        included: 2
+      included_ids:
+        - package-naming-and-stutter
+        - wrap-and-inspect-errors
+      item_count: 2
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_ids:
+        - google-go-best-practices
+        - google-go-decisions
+      superseded_ids: []
+      witness_ids:
+        - w-google-go-best-practices
+        - w-google-go-decisions
+      work:
+        authors:
+          - Google
+        title: Google Go Style Guide
+        url: https://google.github.io/styleguide/go/guide
+        work_id: google-go-style
+      work_id: google-go-style
+    - count: 1
+      dispositions:
+        included: 1
+      included_ids:
+        - zero-value-and-boundary-copies
+      item_count: 1
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_ids:
+        - effective-go
+      superseded_ids: []
+      witness_ids:
+        - w-effective-go
+      work:
+        authors:
+          - The Go Authors
+        title: Effective Go
+        url: https://go.dev/doc/effective_go
+        work_id: effective-go
+      work_id: effective-go
+    - count: 1
+      dispositions:
+        included: 1
+      included_ids:
+        - modern-stdlib-helpers
+      item_count: 1
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_ids:
+        - go-124-notes
+      superseded_ids: []
+      witness_ids:
+        - w-go-124-notes
+      work:
+        authors:
+          - The Go Authors
+        title: Go 1.24 Release Notes
+        url: https://go.dev/doc/go1.24
+        work_id: go-124-release-notes
+        year: 2025
+      work_id: go-124-release-notes
+    - count: 1
+      dispositions:
+        included: 1
+      included_ids:
+        - wrap-and-inspect-errors
+      item_count: 1
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_ids:
+        - go-126-notes
+      superseded_ids: []
+      witness_ids:
+        - w-go-126-notes
+      work:
+        authors:
+          - The Go Authors
+        title: Go 1.26 Release Notes
+        url: https://go.dev/doc/go1.26
+        work_id: go-126-release-notes
+        year: 2026
+      work_id: go-126-release-notes
+first_party_frontier:
+  counts:
+    derived: 9
+    original: 7
+    untraced: 19
+  derived:
+    - avoid-init-and-globals
+    - consumer-side-interfaces
+    - handle-errors-once-no-panic
+    - lint-errorlint
+    - lint-modernize
+    - modern-stdlib-helpers
+    - package-naming-and-stutter
+    - wrap-and-inspect-errors
+    - zero-value-and-boundary-copies
+  original:
+    - absorbed-basic-err-check
+    - absorbed-gofmt-and-loopvar
+    - pure-core-thin-shell
+    - rejected-init-io
+    - rejected-string-error-matching
+    - related-skills-list
+    - table-driven-dispatch
+  untraced:
+    - lint-copyloopvar
+    - lint-errcheck
+    - lint-exhaustive
+    - lint-gocritic
+    - lint-intrange
+    - lint-nilerr
+    - lint-nilnil
+    - lint-revive
+    - list-architecture
+    - list-errors
+    - list-linters
+    - list-modern-stdlib
+    - list-related
+    - sec-architecture
+    - sec-errors
+    - sec-linters
+    - sec-modern-stdlib
+    - sec-related
+    - sec-root
+ledgers: []
+nodes:
+  - agent_reasons: []
+    citation_reasons: []
+    classifier_reason:
+      audience: maintainer
+      text: Omitted from profile "frontier" because concept is marked model_absorbed.
+    declared_disposition: included
+    disposition: omitted
+    id: absorbed-basic-err-check
+    kind: prose
+    maintainer_reasons:
+      - audience: maintainer
+        text: Standard Go guard-clause idiom absorbed by frontier models.
+      - audience: maintainer
+        text: Omitted from profile "frontier" because concept is marked model_absorbed.
+    non_included_citations: []
+    origin: original
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    classifier_reason:
+      audience: maintainer
+      text: Omitted from profile "frontier" because concept is marked model_absorbed.
+    declared_disposition: included
+    disposition: omitted
+    id: absorbed-gofmt-and-loopvar
+    kind: prose
+    maintainer_reasons:
+      - audience: maintainer
+        text: Absorbed baseline formatting and Go 1.22 loop semantics.
+      - audience: maintainer
+        text: Omitted from profile "frontier" because concept is marked model_absorbed.
+    non_included_citations: []
+    origin: original
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    citations:
+      - mode: cite
+        notes: Avoid init() and mutable globals.
+        source_id: uber-go-style
+        witness:
+          kind: web_doc
+          title: Uber Go Style Guide
+          url: https://github.com/uber-go/guide/blob/master/style.md
+          visibility: public
+          witness_id: w-uber-go-style
+          work_id: uber-go-style
+    declared_disposition: included
+    disposition: included
+    id: avoid-init-and-globals
+    kind: bibliographic
+    maintainer_reasons: []
+    non_included_citations: []
+    origin: derived
+    rejected_alternatives:
+      - agent_reasons: []
+        index: 0
+        maintainer_reasons:
+          - audience: maintainer
+            text: Hidden initialization couples tests, hides startup errors, and prevents parallel isolation.
+        node_id: avoid-init-and-globals
+        option: Package-level singleton clients initialized in init()
+        reasons:
+          - audience: maintainer
+            text: Hidden initialization couples tests, hides startup errors, and prevents parallel isolation.
+        witness_ids:
+          - w-uber-go-style
+  - agent_reasons: []
+    citation_reasons: []
+    citations:
+      - mode: cite
+        notes: Interfaces belong in the package that uses values of the interface type.
+        source_id: go-code-review-comments
+        witness:
+          kind: web_doc
+          title: Go Code Review Comments
+          url: https://go.dev/wiki/CodeReviewComments
+          visibility: public
+          witness_id: w-go-code-review-comments
+          work_id: go-code-review-comments
+      - mode: cite
+        notes: Compile-time interface compliance check via blank identifier.
+        source_id: uber-go-style
+        witness:
+          kind: web_doc
+          title: Uber Go Style Guide
+          url: https://github.com/uber-go/guide/blob/master/style.md
+          visibility: public
+          witness_id: w-uber-go-style
+          work_id: uber-go-style
+    declared_disposition: included
+    disposition: included
+    id: consumer-side-interfaces
+    kind: bibliographic
+    maintainer_reasons: []
+    non_included_citations: []
+    origin: derived
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    citations:
+      - mode: cite
+        notes: Handle errors once and avoid panic in production code.
+        source_id: uber-go-style
+        witness:
+          kind: web_doc
+          title: Uber Go Style Guide
+          url: https://github.com/uber-go/guide/blob/master/style.md
+          visibility: public
+          witness_id: w-uber-go-style
+          work_id: uber-go-style
+      - mode: cite
+        notes: Do not panic for normal error handling.
+        source_id: go-code-review-comments
+        witness:
+          kind: web_doc
+          title: Go Code Review Comments
+          url: https://go.dev/wiki/CodeReviewComments
+          visibility: public
+          witness_id: w-go-code-review-comments
+          work_id: go-code-review-comments
+    declared_disposition: included
+    disposition: included
+    id: handle-errors-once-no-panic
+    kind: bibliographic
+    maintainer_reasons: []
+    non_included_citations: []
+    origin: derived
+    rejected_alternatives: []
+  - agent_reasons:
+      - audience: agent
+        text: Omit redundant `v := v` loop-variable copies on Go 1.22+.
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: lint-copyloopvar
+    kind: linter_rule
+    maintainer_reasons:
+      - audience: maintainer
+        text: Enforced mechanically via golangci-lint copyloopvar.
+    non_included_citations: []
+    omitted_by_renderer: true
+    rejected_alternatives: []
+  - agent_reasons:
+      - audience: agent
+        text: Check every returned error and type assertion instead of discarding failures silently.
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: lint-errcheck
+    kind: linter_rule
+    maintainer_reasons:
+      - audience: maintainer
+        text: Enforced mechanically via golangci-lint errcheck with check-type-assertions and check-blank.
+    non_included_citations: []
+    omitted_by_renderer: true
+    rejected_alternatives: []
+  - agent_reasons:
+      - audience: agent
+        text: Use `%w` in `fmt.Errorf` and inspect errors with `errors.Is`/`errors.As` rather than `==` or type assertions.
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: lint-errorlint
+    kind: linter_rule
+    maintainer_reasons:
+      - audience: maintainer
+        text: Enforced mechanically via golangci-lint errorlint.
+    non_included_citations: []
+    omitted_by_renderer: true
+    rejected_alternatives: []
+    traces_to:
+      - wrap-and-inspect-errors
+  - agent_reasons:
+      - audience: agent
+        text: '**Keep enum `switch` statements exhaustive:** Handle every defined enum constant or provide an explicit `default` error branch.'
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: lint-exhaustive
+    kind: linter_rule
+    maintainer_reasons:
+      - audience: maintainer
+        text: Enforced via golangci-lint exhaustive with default-signifies-exhaustive.
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons:
+      - audience: agent
+        text: Avoid common Go footguns such as append-to-different-slice aliasing and suspicious boolean logic.
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: lint-gocritic
+    kind: linter_rule
+    maintainer_reasons:
+      - audience: maintainer
+        text: Enforced mechanically via golangci-lint gocritic.
+    non_included_citations: []
+    omitted_by_renderer: true
+    rejected_alternatives: []
+  - agent_reasons:
+      - audience: agent
+        text: Prefer `for i := range n` over three-clause integer loops on Go 1.22+.
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: lint-intrange
+    kind: linter_rule
+    maintainer_reasons:
+      - audience: maintainer
+        text: Enforced mechanically via golangci-lint intrange.
+    non_included_citations: []
+    omitted_by_renderer: true
+    rejected_alternatives: []
+  - agent_reasons:
+      - audience: agent
+        text: Prefer modern standard library functions (`slices`, `maps`, `min`/`max`, `any`, `strings.Cut`) over hand-rolled loops.
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: lint-modernize
+    kind: linter_rule
+    maintainer_reasons:
+      - audience: maintainer
+        text: Enforced mechanically via golangci-lint modernize.
+    non_included_citations: []
+    omitted_by_renderer: true
+    rejected_alternatives: []
+    traces_to:
+      - modern-stdlib-helpers
+  - agent_reasons:
+      - audience: agent
+        text: '**Never return `nil` when `err != nil`:** If an error is intentionally ignored after recovery, document why explicitly instead of masking it.'
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: lint-nilerr
+    kind: linter_rule
+    maintainer_reasons:
+      - audience: maintainer
+        text: Enforced via golangci-lint nilerr.
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons:
+      - audience: agent
+        text: '**Avoid returning `(nil, nil)`:** Return a sentinel error such as `ErrNotFound` or a `(T, bool)` signature so callers do not dereference nil results.'
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: lint-nilnil
+    kind: linter_rule
+    maintainer_reasons:
+      - audience: maintainer
+        text: Enforced via golangci-lint nilnil.
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons:
+      - audience: agent
+        text: Follow idiomatic Go naming, receiver consistency, and control-flow hygiene.
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: lint-revive
+    kind: linter_rule
+    maintainer_reasons:
+      - audience: maintainer
+        text: Enforced mechanically via golangci-lint revive.
+    non_included_citations: []
+    omitted_by_renderer: true
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: list-architecture
+    kind: combine
+    maintainer_reasons: []
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: list-errors
+    kind: combine
+    maintainer_reasons: []
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: list-linters
+    kind: combine
+    maintainer_reasons: []
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: list-modern-stdlib
+    kind: combine
+    maintainer_reasons: []
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: list-related
+    kind: combine
+    maintainer_reasons: []
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    citations:
+      - mode: cite
+        notes: JSON omitzero tag and iterator-returning strings/bytes helpers.
+        source_id: go-124-notes
+        witness:
+          kind: web_doc
+          title: Go 1.24 Release Notes
+          url: https://go.dev/doc/go1.24
+          visibility: public
+          witness_id: w-go-124-notes
+          work_id: go-124-release-notes
+    declared_disposition: included
+    disposition: included
+    id: modern-stdlib-helpers
+    kind: bibliographic
+    maintainer_reasons: []
+    non_included_citations: []
+    origin: derived
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    citations:
+      - mode: cite
+        notes: Package names, initialisms, and avoiding repetition.
+        source_id: google-go-decisions
+        witness:
+          kind: web_doc
+          title: Go Style Decisions
+          url: https://google.github.io/styleguide/go/decisions
+          visibility: public
+          witness_id: w-google-go-decisions
+          work_id: google-go-style
+    declared_disposition: included
+    disposition: included
+    id: package-naming-and-stutter
+    kind: bibliographic
+    maintainer_reasons: []
+    non_included_citations: []
+    origin: derived
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: pure-core-thin-shell
+    kind: prose
+    maintainer_reasons:
+      - audience: maintainer
+        text: Keeps unit tests fast and deterministic without mocks or global overrides.
+    non_included_citations: []
+    origin: original
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: rejected
+    disposition: rejected
+    id: rejected-init-io
+    kind: prose
+    maintainer_reasons:
+      - audience: maintainer
+        text: Rejected because init() cannot return errors and executes implicitly during import, breaking tests and CLI help paths.
+    non_included_citations: []
+    origin: original
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: rejected
+    disposition: rejected
+    id: rejected-string-error-matching
+    kind: prose
+    maintainer_reasons:
+      - audience: maintainer
+        text: Rejected because error text is unstable; callers must match sentinel errors or typed errors via errors.Is and errors.As/AsType.
+    non_included_citations: []
+    origin: original
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: related-skills-list
+    kind: prose
+    maintainer_reasons: []
+    non_included_citations: []
+    origin: original
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: sec-architecture
+    kind: section
+    maintainer_reasons: []
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: sec-errors
+    kind: section
+    maintainer_reasons: []
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: sec-linters
+    kind: section
+    maintainer_reasons: []
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: sec-modern-stdlib
+    kind: section
+    maintainer_reasons: []
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: sec-related
+    kind: section
+    maintainer_reasons: []
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: sec-root
+    kind: section
+    maintainer_reasons: []
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: table-driven-dispatch
+    kind: prose
+    maintainer_reasons: []
+    non_included_citations: []
+    origin: original
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    citations:
+      - mode: cite
+        notes: Error wrapping and error string conventions.
+        source_id: google-go-best-practices
+        witness:
+          kind: web_doc
+          title: Go Style Best Practices
+          url: https://google.github.io/styleguide/go/best-practices
+          visibility: public
+          witness_id: w-google-go-best-practices
+          work_id: google-go-style
+      - mode: cite
+        notes: Generic errors.AsType[T](err) eliminates reflection boilerplate.
+        source_id: go-126-notes
+        witness:
+          kind: web_doc
+          title: Go 1.26 Release Notes
+          url: https://go.dev/doc/go1.26
+          visibility: public
+          witness_id: w-go-126-notes
+          work_id: go-126-release-notes
+    declared_disposition: included
+    disposition: included
+    id: wrap-and-inspect-errors
+    kind: bibliographic
+    maintainer_reasons: []
+    non_included_citations: []
+    origin: derived
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    citations:
+      - mode: cite
+        notes: Make the zero value useful.
+        source_id: effective-go
+        witness:
+          kind: web_doc
+          title: Effective Go
+          url: https://go.dev/doc/effective_go
+          visibility: public
+          witness_id: w-effective-go
+          work_id: effective-go
+      - mode: cite
+        notes: Copy slices and maps at boundaries and avoid pointers to interfaces.
+        source_id: uber-go-style
+        witness:
+          kind: web_doc
+          title: Uber Go Style Guide
+          url: https://github.com/uber-go/guide/blob/master/style.md
+          visibility: public
+          witness_id: w-uber-go-style
+          work_id: uber-go-style
+    declared_disposition: included
+    disposition: included
+    id: zero-value-and-boundary-copies
+    kind: bibliographic
+    maintainer_reasons: []
+    non_included_citations: []
+    origin: derived
+    rejected_alternatives: []
+schema_version: 1
+synthesis: []
+traces_to:
+  - from: lint-errorlint
+    to: wrap-and-inspect-errors
+  - from: lint-modernize
+    to: modern-stdlib-helpers
+witnesses:
+  w-effective-go:
+    kind: web_doc
+    title: Effective Go
+    url: https://go.dev/doc/effective_go
+    visibility: public
+    witness_id: w-effective-go
+    work_id: effective-go
+  w-go-124-notes:
+    kind: web_doc
+    title: Go 1.24 Release Notes
+    url: https://go.dev/doc/go1.24
+    visibility: public
+    witness_id: w-go-124-notes
+    work_id: go-124-release-notes
+  w-go-126-notes:
+    kind: web_doc
+    title: Go 1.26 Release Notes
+    url: https://go.dev/doc/go1.26
+    visibility: public
+    witness_id: w-go-126-notes
+    work_id: go-126-release-notes
+  w-go-code-review-comments:
+    kind: web_doc
+    title: Go Code Review Comments
+    url: https://go.dev/wiki/CodeReviewComments
+    visibility: public
+    witness_id: w-go-code-review-comments
+    work_id: go-code-review-comments
+  w-google-go-best-practices:
+    kind: web_doc
+    title: Go Style Best Practices
+    url: https://google.github.io/styleguide/go/best-practices
+    visibility: public
+    witness_id: w-google-go-best-practices
+    work_id: google-go-style
+  w-google-go-decisions:
+    kind: web_doc
+    title: Go Style Decisions
+    url: https://google.github.io/styleguide/go/decisions
+    visibility: public
+    witness_id: w-google-go-decisions
+    work_id: google-go-style
+  w-uber-go-style:
+    kind: web_doc
+    title: Uber Go Style Guide
+    url: https://github.com/uber-go/guide/blob/master/style.md
+    visibility: public
+    witness_id: w-uber-go-style
+    work_id: uber-go-style
+works:
+  effective-go:
+    authors:
+      - The Go Authors
+    title: Effective Go
+    url: https://go.dev/doc/effective_go
+    work_id: effective-go
+  go-124-release-notes:
+    authors:
+      - The Go Authors
+    title: Go 1.24 Release Notes
+    url: https://go.dev/doc/go1.24
+    work_id: go-124-release-notes
+    year: 2025
+  go-126-release-notes:
+    authors:
+      - The Go Authors
+    title: Go 1.26 Release Notes
+    url: https://go.dev/doc/go1.26
+    work_id: go-126-release-notes
+    year: 2026
+  go-code-review-comments:
+    authors:
+      - The Go Authors
+    title: Go Code Review Comments
+    url: https://go.dev/wiki/CodeReviewComments
+    work_id: go-code-review-comments
+  google-go-style:
+    authors:
+      - Google
+    title: Google Go Style Guide
+    url: https://google.github.io/styleguide/go/guide
+    work_id: google-go-style
+  uber-go-style:
+    authors:
+      - Uber Technologies
+    title: Uber Go Style Guide
+    url: https://github.com/uber-go/guide/blob/master/style.md
+    work_id: uber-go-style

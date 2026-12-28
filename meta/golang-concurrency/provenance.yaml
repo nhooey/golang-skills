@@ -1,0 +1,747 @@
+author_clusters:
+  sources:
+    - count: 2
+      dispositions:
+        included: 2
+      included_ids:
+        - context-first-arg-no-values
+        - own-goroutine-exit
+      item_count: 2
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_id: google-go-decisions
+      superseded_ids: []
+      witness:
+        kind: web_doc
+        title: Go Style Decisions
+        url: https://google.github.io/styleguide/go/decisions
+        visibility: public
+        witness_id: w-google-go-decisions
+        work_id: google-go-style
+      witness_id: w-google-go-decisions
+      work_id: google-go-style
+    - count: 2
+      dispositions:
+        included: 2
+      included_ids:
+        - channels-vs-mutexes
+        - own-goroutine-exit
+      item_count: 2
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_id: uber-go-style
+      superseded_ids: []
+      witness:
+        kind: web_doc
+        title: Uber Go Style Guide
+        url: https://github.com/uber-go/guide/blob/master/style.md
+        visibility: public
+        witness_id: w-uber-go-style
+        work_id: uber-go-style
+      witness_id: w-uber-go-style
+      work_id: uber-go-style
+    - count: 1
+      dispositions:
+        included: 1
+      included_ids:
+        - channels-vs-mutexes
+      item_count: 1
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_id: effective-go
+      superseded_ids: []
+      witness:
+        kind: web_doc
+        title: Effective Go
+        url: https://go.dev/doc/effective_go
+        visibility: public
+        witness_id: w-effective-go
+        work_id: effective-go
+      witness_id: w-effective-go
+      work_id: effective-go
+    - count: 1
+      dispositions:
+        included: 1
+      included_ids:
+        - waitgroup-go
+      item_count: 1
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_id: go-125-notes
+      superseded_ids: []
+      witness:
+        kind: web_doc
+        title: Go 1.25 Release Notes
+        url: https://go.dev/doc/go1.25
+        visibility: public
+        witness_id: w-go-125-notes
+        work_id: go-125-release-notes
+      witness_id: w-go-125-notes
+      work_id: go-125-release-notes
+    - count: 1
+      dispositions:
+        included: 1
+      included_ids:
+        - context-cause-and-afterfunc
+      item_count: 1
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_id: go-context-pkg
+      superseded_ids: []
+      witness:
+        kind: web_doc
+        title: context package documentation
+        url: https://pkg.go.dev/context
+        visibility: public
+        witness_id: w-go-context-pkg
+        work_id: go-context-pkg
+      witness_id: w-go-context-pkg
+      work_id: go-context-pkg
+    - count: 1
+      dispositions:
+        included: 1
+      included_ids:
+        - errgroup-bounded-fanout
+      item_count: 1
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_id: go-errgroup-pkg
+      superseded_ids: []
+      witness:
+        kind: web_doc
+        title: errgroup package documentation
+        url: https://pkg.go.dev/golang.org/x/sync/errgroup
+        visibility: public
+        witness_id: w-go-errgroup-pkg
+        work_id: go-errgroup-pkg
+      witness_id: w-go-errgroup-pkg
+      work_id: go-errgroup-pkg
+  works:
+    - count: 2
+      dispositions:
+        included: 1
+        rejected: 1
+      included_ids:
+        - errgroup-bounded-fanout
+      item_count: 2
+      omitted_ids: []
+      rejected_alternative_count: 1
+      rejected_ids:
+        - errgroup-bounded-fanout#rejected-alt-0
+      source_ids:
+        - go-errgroup-pkg
+      superseded_ids: []
+      witness_ids:
+        - w-go-errgroup-pkg
+      work:
+        authors:
+          - The Go Authors
+        title: golang.org/x/sync/errgroup package documentation
+        url: https://pkg.go.dev/golang.org/x/sync/errgroup
+        work_id: go-errgroup-pkg
+      work_id: go-errgroup-pkg
+    - count: 2
+      dispositions:
+        included: 2
+      included_ids:
+        - context-first-arg-no-values
+        - own-goroutine-exit
+      item_count: 2
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_ids:
+        - google-go-decisions
+      superseded_ids: []
+      witness_ids:
+        - w-google-go-decisions
+      work:
+        authors:
+          - Google
+        title: Google Go Style Guide
+        url: https://google.github.io/styleguide/go/guide
+        work_id: google-go-style
+      work_id: google-go-style
+    - count: 2
+      dispositions:
+        included: 2
+      included_ids:
+        - channels-vs-mutexes
+        - own-goroutine-exit
+      item_count: 2
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_ids:
+        - uber-go-style
+      superseded_ids: []
+      witness_ids:
+        - w-uber-go-style
+      work:
+        authors:
+          - Uber Technologies
+        title: Uber Go Style Guide
+        url: https://github.com/uber-go/guide/blob/master/style.md
+        work_id: uber-go-style
+      work_id: uber-go-style
+    - count: 1
+      dispositions:
+        included: 1
+      included_ids:
+        - channels-vs-mutexes
+      item_count: 1
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_ids:
+        - effective-go
+      superseded_ids: []
+      witness_ids:
+        - w-effective-go
+      work:
+        authors:
+          - The Go Authors
+        title: Effective Go
+        url: https://go.dev/doc/effective_go
+        work_id: effective-go
+      work_id: effective-go
+    - count: 1
+      dispositions:
+        included: 1
+      included_ids:
+        - waitgroup-go
+      item_count: 1
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_ids:
+        - go-125-notes
+      superseded_ids: []
+      witness_ids:
+        - w-go-125-notes
+      work:
+        authors:
+          - The Go Authors
+        title: Go 1.25 Release Notes
+        url: https://go.dev/doc/go1.25
+        work_id: go-125-release-notes
+        year: 2025
+      work_id: go-125-release-notes
+    - count: 1
+      dispositions:
+        included: 1
+      included_ids:
+        - context-cause-and-afterfunc
+      item_count: 1
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_ids:
+        - go-context-pkg
+      superseded_ids: []
+      witness_ids:
+        - w-go-context-pkg
+      work:
+        authors:
+          - The Go Authors
+        title: Go standard library context package documentation
+        url: https://pkg.go.dev/context
+        work_id: go-context-pkg
+      work_id: go-context-pkg
+first_party_frontier:
+  counts:
+    derived: 8
+    original: 3
+    untraced: 14
+  derived:
+    - channels-vs-mutexes
+    - context-cause-and-afterfunc
+    - context-first-arg-no-values
+    - errgroup-bounded-fanout
+    - lint-containedctx
+    - lint-govet-copylocks
+    - own-goroutine-exit
+    - waitgroup-go
+  original:
+    - absorbed-race-detector
+    - rejected-unbounded-goroutines
+    - related-skills-list
+  untraced:
+    - lint-contextcheck
+    - lint-fatcontext
+    - lint-noctx
+    - list-context
+    - list-lifecycles
+    - list-linters
+    - list-related
+    - list-sync
+    - sec-context
+    - sec-lifecycles
+    - sec-linters
+    - sec-related
+    - sec-root
+    - sec-sync
+ledgers: []
+nodes:
+  - agent_reasons: []
+    citation_reasons: []
+    classifier_reason:
+      audience: maintainer
+      text: Omitted from profile "frontier" because concept is marked model_absorbed.
+    declared_disposition: included
+    disposition: omitted
+    id: absorbed-race-detector
+    kind: prose
+    maintainer_reasons:
+      - audience: maintainer
+        text: Basic race-detector invocation is absorbed by frontier models.
+      - audience: maintainer
+        text: Omitted from profile "frontier" because concept is marked model_absorbed.
+    non_included_citations: []
+    origin: original
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    citations:
+      - mode: cite
+        notes: Zero-value mutexes, channel size is one or none, and avoiding embedded mutexes.
+        source_id: uber-go-style
+        witness:
+          kind: web_doc
+          title: Uber Go Style Guide
+          url: https://github.com/uber-go/guide/blob/master/style.md
+          visibility: public
+          witness_id: w-uber-go-style
+          work_id: uber-go-style
+      - mode: cite
+        notes: Share memory by communicating when transferring ownership.
+        source_id: effective-go
+        witness:
+          kind: web_doc
+          title: Effective Go
+          url: https://go.dev/doc/effective_go
+          visibility: public
+          witness_id: w-effective-go
+          work_id: effective-go
+    declared_disposition: included
+    disposition: included
+    id: channels-vs-mutexes
+    kind: bibliographic
+    maintainer_reasons: []
+    non_included_citations: []
+    origin: derived
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    citations:
+      - mode: cite
+        notes: WithCancelCause, Cause, and AfterFunc lifecycle guarantees.
+        source_id: go-context-pkg
+        witness:
+          kind: web_doc
+          title: context package documentation
+          url: https://pkg.go.dev/context
+          visibility: public
+          witness_id: w-go-context-pkg
+          work_id: go-context-pkg
+    declared_disposition: included
+    disposition: included
+    id: context-cause-and-afterfunc
+    kind: bibliographic
+    maintainer_reasons: []
+    non_included_citations: []
+    origin: derived
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    citations:
+      - mode: cite
+        notes: Contexts belong in function parameters, not structs.
+        source_id: google-go-decisions
+        witness:
+          kind: web_doc
+          title: Go Style Decisions
+          url: https://google.github.io/styleguide/go/decisions
+          visibility: public
+          witness_id: w-google-go-decisions
+          work_id: google-go-style
+    declared_disposition: included
+    disposition: included
+    id: context-first-arg-no-values
+    kind: bibliographic
+    maintainer_reasons: []
+    non_included_citations: []
+    origin: derived
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    citations:
+      - mode: cite
+        notes: errgroup WithContext cancellation semantics and SetLimit semaphore.
+        source_id: go-errgroup-pkg
+        witness:
+          kind: web_doc
+          title: errgroup package documentation
+          url: https://pkg.go.dev/golang.org/x/sync/errgroup
+          visibility: public
+          witness_id: w-go-errgroup-pkg
+          work_id: go-errgroup-pkg
+    declared_disposition: included
+    disposition: included
+    id: errgroup-bounded-fanout
+    kind: bibliographic
+    maintainer_reasons: []
+    non_included_citations: []
+    origin: derived
+    rejected_alternatives:
+      - agent_reasons: []
+        index: 0
+        maintainer_reasons:
+          - audience: maintainer
+            text: Unbounded fan-out causes OOM, socket exhaustion, and thundering-herd failures under load.
+        node_id: errgroup-bounded-fanout
+        option: Unbounded go func() loop over user-controlled input slices
+        reasons:
+          - audience: maintainer
+            text: Unbounded fan-out causes OOM, socket exhaustion, and thundering-herd failures under load.
+        witness_ids:
+          - w-go-errgroup-pkg
+  - agent_reasons:
+      - audience: agent
+        text: Pass `context.Context` explicitly to methods instead of storing it in struct fields.
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: lint-containedctx
+    kind: linter_rule
+    maintainer_reasons:
+      - audience: maintainer
+        text: Enforced mechanically via golangci-lint containedctx.
+    non_included_citations: []
+    omitted_by_renderer: true
+    rejected_alternatives: []
+    traces_to:
+      - context-first-arg-no-values
+  - agent_reasons:
+      - audience: agent
+        text: '**Never break the context chain:** Derive child contexts from the incoming `ctx` instead of calling `context.Background()` inside request-scoped functions (use `context.WithoutCancel(ctx)` when intentionally detaching).'
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: lint-contextcheck
+    kind: linter_rule
+    maintainer_reasons:
+      - audience: maintainer
+        text: Enforced mechanically via golangci-lint contextcheck.
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons:
+      - audience: agent
+        text: '**Do not reassign `ctx = context.WithValue(ctx, ...)` inside loops:** Allocate per-iteration derived contexts in a local variable so the parent chain does not grow unboundedly.'
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: lint-fatcontext
+    kind: linter_rule
+    maintainer_reasons:
+      - audience: maintainer
+        text: Enforced mechanically via golangci-lint fatcontext.
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons:
+      - audience: agent
+        text: Enable full `go vet` analyzers (including `copylocks`, `lostcancel`, and `waitgroup`) to catch synchronization bugs statically.
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: lint-govet-copylocks
+    kind: linter_rule
+    maintainer_reasons:
+      - audience: maintainer
+        text: Enforced via golangci-lint govet with enable-all minus fieldalignment.
+    non_included_citations: []
+    omitted_by_renderer: true
+    rejected_alternatives: []
+    traces_to:
+      - channels-vs-mutexes
+  - agent_reasons:
+      - audience: agent
+        text: Use context-aware constructors (`http.NewRequestWithContext`, `exec.CommandContext`, `net.Dialer.DialContext`) so I/O honors cancellation.
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: lint-noctx
+    kind: linter_rule
+    maintainer_reasons:
+      - audience: maintainer
+        text: Enforced mechanically via golangci-lint noctx.
+    non_included_citations: []
+    omitted_by_renderer: true
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: list-context
+    kind: combine
+    maintainer_reasons: []
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: list-lifecycles
+    kind: combine
+    maintainer_reasons: []
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: list-linters
+    kind: combine
+    maintainer_reasons: []
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: list-related
+    kind: combine
+    maintainer_reasons: []
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: list-sync
+    kind: combine
+    maintainer_reasons: []
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    citations:
+      - mode: cite
+        notes: No fire-and-forget goroutines and leave concurrency to the caller.
+        source_id: uber-go-style
+        witness:
+          kind: web_doc
+          title: Uber Go Style Guide
+          url: https://github.com/uber-go/guide/blob/master/style.md
+          visibility: public
+          witness_id: w-uber-go-style
+          work_id: uber-go-style
+      - mode: cite
+        notes: Goroutine lifetimes must be explicit.
+        source_id: google-go-decisions
+        witness:
+          kind: web_doc
+          title: Go Style Decisions
+          url: https://google.github.io/styleguide/go/decisions
+          visibility: public
+          witness_id: w-google-go-decisions
+          work_id: google-go-style
+    declared_disposition: included
+    disposition: included
+    id: own-goroutine-exit
+    kind: bibliographic
+    maintainer_reasons: []
+    non_included_citations: []
+    origin: derived
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: rejected
+    disposition: rejected
+    id: rejected-unbounded-goroutines
+    kind: prose
+    maintainer_reasons:
+      - audience: maintainer
+        text: Rejected because unbounded goroutines exhaust memory and leak when downstream calls stall.
+    non_included_citations: []
+    origin: original
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: related-skills-list
+    kind: prose
+    maintainer_reasons: []
+    non_included_citations: []
+    origin: original
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: sec-context
+    kind: section
+    maintainer_reasons: []
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: sec-lifecycles
+    kind: section
+    maintainer_reasons: []
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: sec-linters
+    kind: section
+    maintainer_reasons: []
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: sec-related
+    kind: section
+    maintainer_reasons: []
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: sec-root
+    kind: section
+    maintainer_reasons: []
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: sec-sync
+    kind: section
+    maintainer_reasons: []
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    citations:
+      - mode: cite
+        notes: sync.WaitGroup.Go method introduced in Go 1.25.
+        source_id: go-125-notes
+        witness:
+          kind: web_doc
+          title: Go 1.25 Release Notes
+          url: https://go.dev/doc/go1.25
+          visibility: public
+          witness_id: w-go-125-notes
+          work_id: go-125-release-notes
+    declared_disposition: included
+    disposition: included
+    id: waitgroup-go
+    kind: bibliographic
+    maintainer_reasons: []
+    non_included_citations: []
+    origin: derived
+    rejected_alternatives: []
+schema_version: 1
+synthesis: []
+traces_to:
+  - from: lint-containedctx
+    to: context-first-arg-no-values
+  - from: lint-govet-copylocks
+    to: channels-vs-mutexes
+witnesses:
+  w-effective-go:
+    kind: web_doc
+    title: Effective Go
+    url: https://go.dev/doc/effective_go
+    visibility: public
+    witness_id: w-effective-go
+    work_id: effective-go
+  w-go-125-notes:
+    kind: web_doc
+    title: Go 1.25 Release Notes
+    url: https://go.dev/doc/go1.25
+    visibility: public
+    witness_id: w-go-125-notes
+    work_id: go-125-release-notes
+  w-go-context-pkg:
+    kind: web_doc
+    title: context package documentation
+    url: https://pkg.go.dev/context
+    visibility: public
+    witness_id: w-go-context-pkg
+    work_id: go-context-pkg
+  w-go-errgroup-pkg:
+    kind: web_doc
+    title: errgroup package documentation
+    url: https://pkg.go.dev/golang.org/x/sync/errgroup
+    visibility: public
+    witness_id: w-go-errgroup-pkg
+    work_id: go-errgroup-pkg
+  w-google-go-decisions:
+    kind: web_doc
+    title: Go Style Decisions
+    url: https://google.github.io/styleguide/go/decisions
+    visibility: public
+    witness_id: w-google-go-decisions
+    work_id: google-go-style
+  w-uber-go-style:
+    kind: web_doc
+    title: Uber Go Style Guide
+    url: https://github.com/uber-go/guide/blob/master/style.md
+    visibility: public
+    witness_id: w-uber-go-style
+    work_id: uber-go-style
+works:
+  effective-go:
+    authors:
+      - The Go Authors
+    title: Effective Go
+    url: https://go.dev/doc/effective_go
+    work_id: effective-go
+  go-125-release-notes:
+    authors:
+      - The Go Authors
+    title: Go 1.25 Release Notes
+    url: https://go.dev/doc/go1.25
+    work_id: go-125-release-notes
+    year: 2025
+  go-context-pkg:
+    authors:
+      - The Go Authors
+    title: Go standard library context package documentation
+    url: https://pkg.go.dev/context
+    work_id: go-context-pkg
+  go-errgroup-pkg:
+    authors:
+      - The Go Authors
+    title: golang.org/x/sync/errgroup package documentation
+    url: https://pkg.go.dev/golang.org/x/sync/errgroup
+    work_id: go-errgroup-pkg
+  google-go-style:
+    authors:
+      - Google
+    title: Google Go Style Guide
+    url: https://google.github.io/styleguide/go/guide
+    work_id: google-go-style
+  uber-go-style:
+    authors:
+      - Uber Technologies
+    title: Uber Go Style Guide
+    url: https://github.com/uber-go/guide/blob/master/style.md
+    work_id: uber-go-style

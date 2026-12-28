@@ -1,0 +1,467 @@
+schema_version: 1
+frontmatter:
+  name: golang-hygiene
+  description: Load when writing or reviewing Go packages, errors, interfaces, or types; not for concurrency or tests.
+  tags:
+    - golang
+    - style
+    - architecture
+    - errors
+  applies_to:
+    - "**/*.go"
+profile_defs:
+  legacy:
+    description: Detailed guidance for older models needing explicit reminders
+    default_mode: full
+  small:
+    description: Compact cues for smaller models
+    default_mode: cue
+  frontier:
+    description: Lean frontier guidance omitting absorbed Go basics
+    default_mode: full
+hook_triggers:
+  - golangci-lint
+id: golang-hygiene
+title: Go hygiene
+nodes:
+  - kind: section
+    id: sec-root
+    title: Go hygiene
+    body: Idiomatic Go design grounded in a pure core over explicit values, narrow consumer-side interfaces, inspectable errors, and modern standard-library helpers.
+    children:
+      - kind: section
+        id: sec-architecture
+        title: Package design and boundaries
+        children:
+          - kind: combine
+            id: list-architecture
+            separator: "\n"
+            children:
+              - kind: prose
+                id: pure-core-thin-shell
+                origin: original
+                body: |-
+                  - **Pure core, thin shell:** Keep domain logic in pure functions taking and returning values, and push filesystem, network, clock, and environment I/O to edge adapters behind small consumer-defined interfaces.
+                    Accept injected dependencies as parameters or struct fields rather than reading globals.
+                cue: "- **Pure core, thin shell:** Keep domain logic pure over values; isolate I/O behind small edge interfaces."
+                profile_modes:
+                  legacy: full
+                  small: cue
+                  frontier: full
+                reasons:
+                  - audience: maintainer
+                    text: Keeps unit tests fast and deterministic without mocks or global overrides.
+              - kind: bibliographic
+                id: consumer-side-interfaces
+                work_id: go-code-review-comments
+                witness_id: w-go-code-review-comments
+                origin: derived
+                body: |-
+                  - **Define interfaces at the consumer:** Declare small 1-3 method interfaces in the package that consumes them and return concrete struct types from constructors.
+                    Verify concrete compliance with `var _ Interface = (*Impl)(nil)` when a type must satisfy an external contract.
+                cue: "- **Consumer-side interfaces:** Define small interfaces in the consuming package, return concrete structs, and verify with `var _ I = (*T)(nil)`."
+                profile_modes:
+                  legacy: full
+                  small: cue
+                  frontier: cue
+                citations:
+                  - source_id: go-code-review-comments
+                    mode: cite
+                    notes: Interfaces belong in the package that uses values of the interface type.
+                  - source_id: uber-go-style
+                    mode: cite
+                    notes: Compile-time interface compliance check via blank identifier.
+              - kind: bibliographic
+                id: avoid-init-and-globals
+                work_id: uber-go-style
+                witness_id: w-uber-go-style
+                origin: derived
+                body: |-
+                  - **Avoid `init()` and mutable package globals:** Prefer explicit constructors and dependency wiring in `main` so startup order, error handling, and parallel tests stay deterministic.
+                    Reserve `init()` strictly for side-effect-free registration required by standard APIs such as SQL drivers.
+                cue: "- **No `init()` or mutable globals:** Wire dependencies explicitly in constructors instead of package-level mutable state."
+                profile_modes:
+                  legacy: full
+                  small: cue
+                  frontier: cue
+                citations:
+                  - source_id: uber-go-style
+                    mode: cite
+                    notes: Avoid init() and mutable globals.
+                rejected_alternatives:
+                  - option: Package-level singleton clients initialized in init()
+                    reasons:
+                      - audience: maintainer
+                        text: Hidden initialization couples tests, hides startup errors, and prevents parallel isolation.
+                    witness_ids:
+                      - w-uber-go-style
+              - kind: prose
+                id: table-driven-dispatch
+                origin: original
+                body: "- **Data over control flow:** Replace three or more repeated predicate branches or parallel slices with a lookup map or struct slice table."
+                cue: "- **Data over control flow:** Replace 3+ similar branches or parallel slices with a map or struct table."
+                profile_modes:
+                  legacy: full
+                  small: cue
+                  frontier: cue
+              - kind: bibliographic
+                id: zero-value-and-boundary-copies
+                work_id: uber-go-style
+                witness_id: w-uber-go-style
+                origin: derived
+                body: |-
+                  - **Zero values and boundary copies:** Make structs usable at their zero value when practical, declare empty slices with `var s []T` instead of `[]T{}`, and clone incoming or outgoing slices and maps (`slices.Clone`, `maps.Clone`) at ownership boundaries so callers cannot mutate internal state.
+                    Avoid pointers to interfaces and avoid embedding types in public structs when doing so leaks unintended methods.
+                cue: "- **Zero values and boundary copies:** Clone slices and maps (`slices.Clone`, `maps.Clone`) at boundaries, prefer `var s []T`, and avoid embedding types that leak methods."
+                profile_modes:
+                  legacy: full
+                  small: cue
+                  frontier: full
+                citations:
+                  - source_id: effective-go
+                    mode: cite
+                    notes: Make the zero value useful.
+                  - source_id: uber-go-style
+                    mode: cite
+                    notes: Copy slices and maps at boundaries and avoid pointers to interfaces.
+              - kind: bibliographic
+                id: package-naming-and-stutter
+                work_id: google-go-style
+                witness_id: w-google-go-decisions
+                origin: derived
+                body: "- **Avoid package-name stutter and grab-bag packages:** Name packages with short singular nouns (never `util`, `common`, or `helpers`), keep initialisms uniform (`userID`, `HTTPClient`), and omit the package name from exported symbols (`config.Load`, not `config.LoadConfig`)."
+                cue: "- **No stutter or grab-bag packages:** Use singular package nouns (no `util`/`common`), uniform initialisms (`userID`), and non-stuttering names (`config.Load`)."
+                profile_modes:
+                  legacy: full
+                  small: cue
+                  frontier: cue
+                citations:
+                  - source_id: google-go-decisions
+                    mode: cite
+                    notes: Package names, initialisms, and avoiding repetition.
+              - kind: prose
+                id: rejected-init-io
+                origin: original
+                disposition: rejected
+                body: Load configuration files or open network connections inside package `init()` functions.
+                reasons:
+                  - audience: maintainer
+                    text: Rejected because init() cannot return errors and executes implicitly during import, breaking tests and CLI help paths.
+      - kind: section
+        id: sec-errors
+        title: Errors as values
+        children:
+          - kind: combine
+            id: list-errors
+            separator: "\n"
+            children:
+              - kind: bibliographic
+                id: wrap-and-inspect-errors
+                work_id: go-126-release-notes
+                witness_id: w-go-126-notes
+                origin: derived
+                body: |-
+                  - **Wrap with `%w` and inspect via `errors.Is` / `errors.AsType`:** Add concise lowercase context without trailing punctuation (`fmt.Errorf("load config %s: %w", path, err)`), and use `%v` instead of `%w` when deliberately hiding an internal dependency error at an API boundary.
+                    Inspect error chains with `errors.Is` and `errors.AsType[*MyError](err)` (Go 1.26+; fall back to `errors.As` on older `go.mod` toolchains) instead of `==` or type assertions.
+                cue: "- **Inspectable error wrapping:** Wrap with `%w` (or `%v` to hide internal types), keep messages lowercase without punctuation, and match chains with `errors.Is` or `errors.AsType` (`errors.As` pre-Go 1.26)."
+                profile_modes:
+                  legacy: full
+                  small: cue
+                  frontier: full
+                citations:
+                  - source_id: google-go-best-practices
+                    mode: cite
+                    notes: Error wrapping and error string conventions.
+                  - source_id: go-126-notes
+                    mode: cite
+                    notes: Generic errors.AsType[T](err) eliminates reflection boilerplate.
+              - kind: bibliographic
+                id: handle-errors-once-no-panic
+                work_id: uber-go-style
+                witness_id: w-uber-go-style
+                origin: derived
+                body: "- **Handle errors once and never panic on runtime input:** Either return an error to the caller or log and handle it at the boundary—never log and return the same error; reserve `panic` for truly unreachable programmer invariants and use `errors.Join` when combining cleanup failures."
+                cue: "- **Handle once, no runtime panic:** Return or handle an error once (never both), combine deferred close errors with `errors.Join`, and never `panic` on runtime input."
+                profile_modes:
+                  legacy: full
+                  small: cue
+                  frontier: cue
+                citations:
+                  - source_id: uber-go-style
+                    mode: cite
+                    notes: Handle errors once and avoid panic in production code.
+                  - source_id: go-code-review-comments
+                    mode: cite
+                    notes: Do not panic for normal error handling.
+              - kind: prose
+                id: absorbed-basic-err-check
+                origin: original
+                model_absorbed: true
+                body: "- **Guard clauses and explicit `err != nil` checks:** Check returned `error` values with `if err != nil` and use early returns to keep the happy path unindented."
+                reasons:
+                  - audience: maintainer
+                    text: Standard Go guard-clause idiom absorbed by frontier models.
+              - kind: prose
+                id: rejected-string-error-matching
+                origin: original
+                disposition: rejected
+                body: Match expected errors by checking `strings.Contains(err.Error(), ...)` in production code.
+                reasons:
+                  - audience: maintainer
+                    text: Rejected because error text is unstable; callers must match sentinel errors or typed errors via errors.Is and errors.As/AsType.
+      - kind: section
+        id: sec-modern-stdlib
+        title: Modern standard library and data
+        children:
+          - kind: combine
+            id: list-modern-stdlib
+            separator: "\n"
+            children:
+              - kind: bibliographic
+                id: modern-stdlib-helpers
+                work_id: go-124-release-notes
+                witness_id: w-go-124-notes
+                origin: derived
+                body: |-
+                  - **Prefer Go 1.21-1.26 stdlib idioms:** Use `slices`, `maps`, `cmp.Or`, `min`/`max`, `clear`, `strings.Cut`/`CutPrefix`/`CutSuffix`, `iter.Seq` / `iter.Seq2` (`strings.SplitSeq`, `strings.Lines`), `omitzero` JSON struct tags for zero-value structs such as `time.Time`, and `any` instead of `interface{}`.
+                    Drop legacy Go <1.22 loop-variable shadow copies (`v := v`).
+                cue: "- **Modern Go stdlib:** Use `slices`, `maps`, `cmp.Or`, `strings.Cut*`, `iter.Seq`, and JSON `omitzero` (Go 1.24+); drop legacy `v := v` loop copies."
+                profile_modes:
+                  legacy: full
+                  small: cue
+                  frontier: full
+                citations:
+                  - source_id: go-124-notes
+                    mode: cite
+                    notes: JSON omitzero tag and iterator-returning strings/bytes helpers.
+              - kind: prose
+                id: absorbed-gofmt-and-loopvar
+                origin: original
+                model_absorbed: true
+                body: "- **Baseline `gofmt` and Go 1.22 loop scoping:** Format Go code with `gofmt` using tabs and rely on per-iteration loop variable scoping introduced in Go 1.22."
+                reasons:
+                  - audience: maintainer
+                    text: Absorbed baseline formatting and Go 1.22 loop semantics.
+      - kind: section
+        id: sec-linters
+        title: Linter-enforced invariants
+        children:
+          - kind: combine
+            id: list-linters
+            separator: "\n"
+            children:
+              - kind: linter_rule
+                id: lint-errcheck
+                target: golangci-lint
+                rule: errcheck
+                cost_class: fast
+                scope: project
+                autofixable: false
+                tags:
+                  - errors
+                  - correctness
+                skill_projection: omit
+                reasons:
+                  - audience: agent
+                    text: Check every returned error and type assertion instead of discarding failures silently.
+                  - audience: maintainer
+                    text: Enforced mechanically via golangci-lint errcheck with check-type-assertions and check-blank.
+                fragment:
+                  enable:
+                    - errcheck
+                  settings:
+                    errcheck:
+                      check-blank: true
+                      check-type-assertions: true
+              - kind: linter_rule
+                id: lint-errorlint
+                target: golangci-lint
+                rule: errorlint
+                cost_class: fast
+                scope: project
+                autofixable: true
+                tags:
+                  - errors
+                  - correctness
+                skill_projection: omit
+                traces_to:
+                  - wrap-and-inspect-errors
+                reasons:
+                  - audience: agent
+                    text: Use `%w` in `fmt.Errorf` and inspect errors with `errors.Is`/`errors.As` rather than `==` or type assertions.
+                  - audience: maintainer
+                    text: Enforced mechanically via golangci-lint errorlint.
+                fragment:
+                  enable:
+                    - errorlint
+              - kind: linter_rule
+                id: lint-nilerr
+                target: golangci-lint
+                rule: nilerr
+                cost_class: fast
+                scope: project
+                autofixable: false
+                tags:
+                  - errors
+                  - correctness
+                skill_projection: agent_reason
+                reasons:
+                  - audience: agent
+                    text: "**Never return `nil` when `err != nil`:** If an error is intentionally ignored after recovery, document why explicitly instead of masking it."
+                  - audience: maintainer
+                    text: Enforced via golangci-lint nilerr.
+                fragment:
+                  enable:
+                    - nilerr
+              - kind: linter_rule
+                id: lint-nilnil
+                target: golangci-lint
+                rule: nilnil
+                cost_class: fast
+                scope: project
+                autofixable: false
+                tags:
+                  - errors
+                  - api
+                skill_projection: agent_reason
+                reasons:
+                  - audience: agent
+                    text: "**Avoid returning `(nil, nil)`:** Return a sentinel error such as `ErrNotFound` or a `(T, bool)` signature so callers do not dereference nil results."
+                  - audience: maintainer
+                    text: Enforced via golangci-lint nilnil.
+                fragment:
+                  enable:
+                    - nilnil
+              - kind: linter_rule
+                id: lint-exhaustive
+                target: golangci-lint
+                rule: exhaustive
+                cost_class: fast
+                scope: project
+                autofixable: false
+                tags:
+                  - correctness
+                  - enums
+                skill_projection: agent_reason
+                reasons:
+                  - audience: agent
+                    text: "**Keep enum `switch` statements exhaustive:** Handle every defined enum constant or provide an explicit `default` error branch."
+                  - audience: maintainer
+                    text: Enforced via golangci-lint exhaustive with default-signifies-exhaustive.
+                fragment:
+                  enable:
+                    - exhaustive
+                  settings:
+                    exhaustive:
+                      default-signifies-exhaustive: true
+              - kind: linter_rule
+                id: lint-modernize
+                target: golangci-lint
+                rule: modernize
+                cost_class: fast
+                scope: project
+                autofixable: true
+                tags:
+                  - stdlib
+                  - style
+                skill_projection: omit
+                traces_to:
+                  - modern-stdlib-helpers
+                reasons:
+                  - audience: agent
+                    text: Prefer modern standard library functions (`slices`, `maps`, `min`/`max`, `any`, `strings.Cut`) over hand-rolled loops.
+                  - audience: maintainer
+                    text: Enforced mechanically via golangci-lint modernize.
+                fragment:
+                  enable:
+                    - modernize
+              - kind: linter_rule
+                id: lint-copyloopvar
+                target: golangci-lint
+                rule: copyloopvar
+                cost_class: fast
+                scope: file
+                autofixable: true
+                tags:
+                  - style
+                skill_projection: omit
+                reasons:
+                  - audience: agent
+                    text: Omit redundant `v := v` loop-variable copies on Go 1.22+.
+                  - audience: maintainer
+                    text: Enforced mechanically via golangci-lint copyloopvar.
+                fragment:
+                  enable:
+                    - copyloopvar
+              - kind: linter_rule
+                id: lint-intrange
+                target: golangci-lint
+                rule: intrange
+                cost_class: fast
+                scope: file
+                autofixable: true
+                tags:
+                  - style
+                skill_projection: omit
+                reasons:
+                  - audience: agent
+                    text: Prefer `for i := range n` over three-clause integer loops on Go 1.22+.
+                  - audience: maintainer
+                    text: Enforced mechanically via golangci-lint intrange.
+                fragment:
+                  enable:
+                    - intrange
+              - kind: linter_rule
+                id: lint-revive
+                target: golangci-lint
+                rule: revive
+                cost_class: fast
+                scope: project
+                autofixable: false
+                tags:
+                  - style
+                skill_projection: omit
+                reasons:
+                  - audience: agent
+                    text: Follow idiomatic Go naming, receiver consistency, and control-flow hygiene.
+                  - audience: maintainer
+                    text: Enforced mechanically via golangci-lint revive.
+                fragment:
+                  enable:
+                    - revive
+              - kind: linter_rule
+                id: lint-gocritic
+                target: golangci-lint
+                rule: gocritic
+                cost_class: medium
+                scope: project
+                autofixable: false
+                tags:
+                  - correctness
+                  - style
+                skill_projection: omit
+                reasons:
+                  - audience: agent
+                    text: Avoid common Go footguns such as append-to-different-slice aliasing and suspicious boolean logic.
+                  - audience: maintainer
+                    text: Enforced mechanically via golangci-lint gocritic.
+                fragment:
+                  enable:
+                    - gocritic
+      - kind: section
+        id: sec-related
+        title: Related skills
+        children:
+          - kind: combine
+            id: list-related
+            separator: "\n"
+            children:
+              - kind: prose
+                id: related-skills-list
+                origin: original
+                body: |-
+                  - `golang-concurrency`: goroutine lifecycles, `context.Context`, `errgroup`, channels, and mutexes.
+                  - `golang-testing`: table-driven tests, `testing/synctest`, fuzzing, and benchmarks.
+                  - `golang-http-services`: `net/http` servers/clients, `log/slog`, `database/sql`, and `os.Root`.
+                  - `golang-performance`: `pprof`, `benchstat`, escape analysis, and allocation tuning.
+                  - `golang-tooling`: `go.mod`, `golangci-lint` v2, `govulncheck`, and Nix `buildGoModule`.

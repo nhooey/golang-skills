@@ -1,0 +1,265 @@
+schema_version: 1
+frontmatter:
+  name: golang-testing
+  description: Load when writing Go unit tests, subtests, synctest, fuzz targets, or benchmarks; not for production code.
+  tags:
+    - golang
+    - testing
+    - synctest
+    - fuzzing
+  applies_to:
+    - "**/*_test.go"
+profile_defs:
+  legacy:
+    description: Detailed testing guidance for older models
+    default_mode: full
+  small:
+    description: Compact testing cues for smaller models
+    default_mode: cue
+  frontier:
+    description: Lean frontier Go testing invariants
+    default_mode: full
+hook_triggers:
+  - golangci-lint
+id: golang-testing
+title: Go testing
+nodes:
+  - kind: section
+    id: sec-root
+    title: Go testing
+    body: Deterministic Go tests using table-driven subtests, modern `testing` lifecycle hooks, `testing/synctest`, native fuzzing, and `b.Loop()` benchmarks.
+    children:
+      - kind: section
+        id: sec-structure
+        title: Test design and lifecycle helpers
+        children:
+          - kind: combine
+            id: list-structure
+            separator: "\n"
+            children:
+              - kind: bibliographic
+                id: test-core-and-fakes
+                work_id: google-go-style
+                witness_id: w-google-go-decisions
+                origin: derived
+                body: |-
+                  - **Test pure core directly and fake narrow edges:** Pass values directly into core functions without temp files or mocks, and test I/O shells against small in-memory fakes of consumer-defined interfaces rather than code-generated call-order mocks.
+                    Prefer external test packages (`package foo_test`) when verifying public API contracts.
+                cue: "- **Direct core tests, narrow fakes:** Test pure logic with plain values, use small in-memory fakes at I/O edges instead of heavy mock frameworks, and use `package foo_test` for API tests."
+                profile_modes:
+                  legacy: full
+                  small: cue
+                  frontier: full
+                citations:
+                  - source_id: google-go-decisions
+                    mode: cite
+                    notes: Prefer real implementations or small fakes over brittle interaction mocks.
+              - kind: bibliographic
+                id: modern-testing-helpers
+                work_id: go-126-release-notes
+                witness_id: w-go-126-notes
+                origin: derived
+                body: |-
+                  - **Use modern `testing.T` lifecycle primitives:** Call `t.Context()` (Go 1.24+) instead of `context.WithCancel(context.Background())`, `t.TempDir()` for scratch files, `t.Setenv()` / `t.Chdir()` for scoped overrides (incompatible with `t.Parallel()`), `t.Cleanup()` for teardown, and `t.ArtifactDir()` (Go 1.26+, persisted via `go test -artifacts`) for diagnostic dumps.
+                    Mark every helper with `t.Helper()` so failure line numbers point to the caller.
+                cue: "- **Modern `testing.T` hooks:** Use `t.Context()`, `t.TempDir()`, `t.Setenv()`, `t.Chdir()`, `t.Cleanup()`, `t.ArtifactDir()`, and `t.Helper()`."
+                profile_modes:
+                  legacy: full
+                  small: cue
+                  frontier: full
+                citations:
+                  - source_id: go-124-notes
+                    mode: cite
+                    notes: t.Context() and t.Chdir() added in Go 1.24.
+                  - source_id: go-126-notes
+                    mode: cite
+                    notes: t.ArtifactDir() and go test -artifacts added in Go 1.26.
+              - kind: bibliographic
+                id: failure-messages-and-race
+                work_id: google-go-style
+                witness_id: w-google-go-decisions
+                origin: derived
+                body: |-
+                  - **Write diagnostic `got`/`want` messages and verify isolation:** Format assertions as `got %v, want %v` (naming the inputs) and reserve `t.Fatal` for preconditions that make continuing nonsensical, using `t.Error` to report independent assertions.
+                    Verify suites with `go test -race -shuffle=on -count=1 ./...` to catch data races, hidden test-order coupling, and cached false greens.
+                cue: "- **Clear failures and test flags:** Format `got %v, want %v`, use `t.Error` for independent checks, and run `go test -race -shuffle=on -count=1 ./...`."
+                profile_modes:
+                  legacy: full
+                  small: cue
+                  frontier: cue
+                citations:
+                  - source_id: google-go-decisions
+                    mode: cite
+                    notes: Got-before-want failure messages and t.Error vs t.Fatal.
+              - kind: prose
+                id: absorbed-table-driven-basics
+                origin: original
+                model_absorbed: true
+                body: "- **Baseline table-driven subtests:** Group multiple input/output cases into a slice of anonymous structs and execute each case via `t.Run(tc.name, func(t *testing.T) { ... })`."
+                reasons:
+                  - audience: maintainer
+                    text: Basic table-driven test syntax is absorbed by frontier models.
+      - kind: section
+        id: sec-concurrency-fuzz-bench
+        title: Concurrency tests, fuzzing, and benchmarks
+        children:
+          - kind: combine
+            id: list-concurrency-fuzz-bench
+            separator: "\n"
+            children:
+              - kind: bibliographic
+                id: synctest-bubbles
+                work_id: go-synctest-pkg
+                witness_id: w-go-synctest-pkg
+                origin: derived
+                body: |-
+                  - **Test concurrent timers and channels inside `synctest.Test` (Go 1.25+):** Run time-dependent concurrent code inside `synctest.Test(t, func(t *testing.T) { ... })` so virtual time advances instantaneously when all bubble goroutines are durably blocked, and call `synctest.Wait()` to synchronize assertions with zero wall-clock `time.Sleep`.
+                    Avoid real network sockets or external files inside a bubble because OS I/O is not durably blocked.
+                cue: "- **Deterministic concurrency (`testing/synctest`):** Wrap timer/channel concurrency tests in `synctest.Test` with `synctest.Wait()` instead of wall-clock `time.Sleep`; keep external OS I/O outside bubbles."
+                profile_modes:
+                  legacy: full
+                  small: cue
+                  frontier: full
+                citations:
+                  - source_id: go-synctest-pkg
+                    mode: cite
+                    notes: testing/synctest bubble clock and durable blocking rules.
+                  - source_id: go-125-notes
+                    mode: cite
+                    notes: testing/synctest graduated to the standard library in Go 1.25.
+                rejected_alternatives:
+                  - option: Wall-clock time.Sleep retries in concurrent unit tests
+                    reasons:
+                      - audience: maintainer
+                        text: Wall-clock sleeps make CI slow and flaky under load; synctest advances fake time deterministically.
+                    witness_ids:
+                      - w-go-synctest-pkg
+              - kind: bibliographic
+                id: native-fuzz-invariants
+                work_id: go-fuzzing-doc
+                witness_id: w-go-fuzzing-doc
+                origin: derived
+                body: |-
+                  - **Assert invariants in `testing.F` fuzz targets:** Seed realistic edge cases with `f.Add(...)` and check general invariants (round-trip equality, no panics, bounded output, error consistency) rather than hardcoded examples.
+                    Keep fuzz callbacks stateless and fast so `go test -fuzz=FuzzName -fuzztime=30s` explores deep inputs cleanly.
+                cue: "- **Native fuzzing (`testing.F`):** Seed with `f.Add(...)` and verify stateless invariants (round-trip, no panic) under `go test -fuzz`."
+                profile_modes:
+                  legacy: full
+                  small: cue
+                  frontier: full
+                citations:
+                  - source_id: go-fuzzing-doc
+                    mode: cite
+                    notes: Go native fuzz target structure and seed corpus guidance.
+              - kind: bibliographic
+                id: benchmark-b-loop
+                work_id: go-124-release-notes
+                witness_id: w-go-124-notes
+                origin: derived
+                body: "- **Use `for b.Loop()` in benchmarks (Go 1.24+):** Prefer `for b.Loop()` over `for range b.N` because setup and teardown outside the loop are excluded automatically and the compiler preserves loop calls without manual package-level sink variables."
+                cue: "- **Modern benchmarks:** Use `for b.Loop()` (Go 1.24+) instead of `for range b.N` and manual sink variables."
+                profile_modes:
+                  legacy: full
+                  small: cue
+                  frontier: full
+                citations:
+                  - source_id: go-124-notes
+                    mode: cite
+                    notes: testing.B.Loop prevents dead-code elimination and excludes setup time.
+              - kind: prose
+                id: rejected-sleep-sync
+                origin: original
+                disposition: rejected
+                body: Use `time.Sleep(100 * time.Millisecond)` to wait for background goroutines in unit tests.
+                reasons:
+                  - audience: maintainer
+                    text: Rejected because fixed sleeps flake on busy machines and slow down test suites; use synctest.Test or explicit channels/WaitGroups.
+      - kind: section
+        id: sec-linters
+        title: Linter-enforced invariants
+        children:
+          - kind: combine
+            id: list-linters
+            separator: "\n"
+            children:
+              - kind: linter_rule
+                id: lint-thelper
+                target: golangci-lint
+                rule: thelper
+                cost_class: fast
+                scope: file
+                autofixable: false
+                tags:
+                  - testing
+                skill_projection: omit
+                traces_to:
+                  - modern-testing-helpers
+                reasons:
+                  - audience: agent
+                    text: Call `t.Helper()` at the start of every test helper function taking `*testing.T`, `*testing.B`, or `*testing.F`.
+                  - audience: maintainer
+                    text: Enforced mechanically via golangci-lint thelper.
+                fragment:
+                  enable:
+                    - thelper
+              - kind: linter_rule
+                id: lint-tparallel
+                target: golangci-lint
+                rule: tparallel
+                cost_class: fast
+                scope: file
+                autofixable: false
+                tags:
+                  - testing
+                skill_projection: agent_reason
+                reasons:
+                  - audience: agent
+                    text: "**Match `t.Parallel()` consistently across parent and subtests:** Calling `t.Parallel()` on only one level causes subtle setup/teardown ordering bugs."
+                  - audience: maintainer
+                    text: Enforced mechanically via golangci-lint tparallel.
+                fragment:
+                  enable:
+                    - tparallel
+              - kind: linter_rule
+                id: lint-usetesting
+                target: golangci-lint
+                rule: usetesting
+                cost_class: fast
+                scope: file
+                autofixable: true
+                tags:
+                  - testing
+                skill_projection: omit
+                traces_to:
+                  - modern-testing-helpers
+                reasons:
+                  - audience: agent
+                    text: Use `t.Context()`, `t.TempDir()`, `t.Setenv()`, and `t.Chdir()` instead of process-global `os.*` or `context.Background()` calls in tests.
+                  - audience: maintainer
+                    text: Enforced mechanically via golangci-lint usetesting.
+                fragment:
+                  enable:
+                    - usetesting
+                  settings:
+                    usetesting:
+                      context-background: true
+                      context-todo: true
+                      os-chdir: true
+                      os-setenv: true
+                      os-temp-dir: true
+      - kind: section
+        id: sec-related
+        title: Related skills
+        children:
+          - kind: combine
+            id: list-related
+            separator: "\n"
+            children:
+              - kind: prose
+                id: related-skills-list
+                origin: original
+                body: |-
+                  - `golang-hygiene`: pure core boundaries and consumer-side interfaces that make code testable without mocks.
+                  - `golang-concurrency`: goroutine lifecycles, `errgroup`, and cancellation causes tested under `-race` and `synctest`.
+                  - `golang-performance`: analyzing benchmark runs with `benchstat` and profiling allocations with `pprof`.
+                  - `golang-tooling`: configuring `golangci-lint` v2 and running checks in Nix derivations.

@@ -1,0 +1,22 @@
+# Shared skill check overrides for golang-skills (merged onto agent-skills-nix defaults).
+skills-dir = "skills"
+
+[description]
+max-chars = 150
+max-words = 20
+terse-trigger-lint = true
+orphan-layer-files = true
+relative-links = true
+trigger-first = [
+  "golang-concurrency",
+  "golang-http-services",
+  "golang-hygiene",
+  "golang-performance",
+  "golang-testing",
+  "golang-tooling",
+]
+trigger-first-prefix = "Load when "
+
+[lint]
+related-skills = true
+router-core-invariants = true

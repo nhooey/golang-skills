@@ -1,0 +1,389 @@
+{
+  "fragments" : [ {
+    "autofixable" : false,
+    "cost_class" : "fast",
+    "fragment" : {
+      "enable" : [ "bodyclose" ]
+    },
+    "id" : "lint-bodyclose",
+    "rule" : "bodyclose",
+    "scope" : "project",
+    "skill_projection" : "omit",
+    "tags" : [ "http", "resources" ],
+    "target" : "golangci-lint",
+    "traces_to" : [ "http-client-hygiene" ]
+  }, {
+    "autofixable" : false,
+    "cost_class" : "fast",
+    "fragment" : {
+      "enable" : [ "containedctx" ]
+    },
+    "id" : "lint-containedctx",
+    "rule" : "containedctx",
+    "scope" : "file",
+    "skill_projection" : "omit",
+    "tags" : [ "concurrency", "context" ],
+    "target" : "golangci-lint",
+    "traces_to" : [ "context-first-arg-no-values" ]
+  }, {
+    "autofixable" : false,
+    "cost_class" : "medium",
+    "fragment" : {
+      "enable" : [ "contextcheck" ]
+    },
+    "id" : "lint-contextcheck",
+    "rule" : "contextcheck",
+    "scope" : "project",
+    "skill_projection" : "agent_reason",
+    "tags" : [ "concurrency", "context" ],
+    "target" : "golangci-lint"
+  }, {
+    "autofixable" : true,
+    "cost_class" : "fast",
+    "fragment" : {
+      "enable" : [ "copyloopvar" ]
+    },
+    "id" : "lint-copyloopvar",
+    "rule" : "copyloopvar",
+    "scope" : "file",
+    "skill_projection" : "omit",
+    "tags" : [ "style" ],
+    "target" : "golangci-lint"
+  }, {
+    "autofixable" : false,
+    "cost_class" : "fast",
+    "fragment" : {
+      "enable" : [ "errcheck" ],
+      "settings" : {
+        "errcheck" : {
+          "check-blank" : true,
+          "check-type-assertions" : true
+        }
+      }
+    },
+    "id" : "lint-errcheck",
+    "rule" : "errcheck",
+    "scope" : "project",
+    "skill_projection" : "omit",
+    "tags" : [ "correctness", "errors" ],
+    "target" : "golangci-lint"
+  }, {
+    "autofixable" : true,
+    "cost_class" : "fast",
+    "fragment" : {
+      "enable" : [ "errorlint" ]
+    },
+    "id" : "lint-errorlint",
+    "rule" : "errorlint",
+    "scope" : "project",
+    "skill_projection" : "omit",
+    "tags" : [ "correctness", "errors" ],
+    "target" : "golangci-lint",
+    "traces_to" : [ "wrap-and-inspect-errors" ]
+  }, {
+    "autofixable" : false,
+    "cost_class" : "fast",
+    "fragment" : {
+      "enable" : [ "exhaustive" ],
+      "settings" : {
+        "exhaustive" : {
+          "default-signifies-exhaustive" : true
+        }
+      }
+    },
+    "id" : "lint-exhaustive",
+    "rule" : "exhaustive",
+    "scope" : "project",
+    "skill_projection" : "agent_reason",
+    "tags" : [ "correctness", "enums" ],
+    "target" : "golangci-lint"
+  }, {
+    "autofixable" : false,
+    "cost_class" : "fast",
+    "fragment" : {
+      "enable" : [ "fatcontext" ]
+    },
+    "id" : "lint-fatcontext",
+    "rule" : "fatcontext",
+    "scope" : "file",
+    "skill_projection" : "agent_reason",
+    "tags" : [ "concurrency", "context" ],
+    "target" : "golangci-lint"
+  }, {
+    "autofixable" : false,
+    "cost_class" : "medium",
+    "fragment" : {
+      "enable" : [ "gocritic" ]
+    },
+    "id" : "lint-gocritic",
+    "rule" : "gocritic",
+    "scope" : "project",
+    "skill_projection" : "omit",
+    "tags" : [ "correctness", "style" ],
+    "target" : "golangci-lint"
+  }, {
+    "autofixable" : false,
+    "cost_class" : "medium",
+    "fragment" : {
+      "enable" : [ "gosec" ]
+    },
+    "id" : "lint-gosec",
+    "rule" : "gosec",
+    "scope" : "project",
+    "skill_projection" : "agent_reason",
+    "tags" : [ "security" ],
+    "target" : "golangci-lint"
+  }, {
+    "autofixable" : false,
+    "cost_class" : "fast",
+    "fragment" : {
+      "enable" : [ "govet" ],
+      "settings" : {
+        "govet" : {
+          "disable" : [ "fieldalignment" ],
+          "enable-all" : true
+        }
+      }
+    },
+    "id" : "lint-govet-copylocks",
+    "rule" : "govet",
+    "scope" : "project",
+    "skill_projection" : "omit",
+    "tags" : [ "concurrency", "correctness" ],
+    "target" : "golangci-lint",
+    "traces_to" : [ "channels-vs-mutexes" ]
+  }, {
+    "autofixable" : true,
+    "cost_class" : "fast",
+    "fragment" : {
+      "enable" : [ "intrange" ]
+    },
+    "id" : "lint-intrange",
+    "rule" : "intrange",
+    "scope" : "file",
+    "skill_projection" : "omit",
+    "tags" : [ "style" ],
+    "target" : "golangci-lint"
+  }, {
+    "autofixable" : false,
+    "cost_class" : "fast",
+    "fragment" : {
+      "enable" : [ "makezero" ]
+    },
+    "id" : "lint-makezero",
+    "rule" : "makezero",
+    "scope" : "file",
+    "skill_projection" : "agent_reason",
+    "tags" : [ "allocations", "correctness" ],
+    "target" : "golangci-lint"
+  }, {
+    "autofixable" : true,
+    "cost_class" : "fast",
+    "fragment" : {
+      "enable" : [ "modernize" ]
+    },
+    "id" : "lint-modernize",
+    "rule" : "modernize",
+    "scope" : "project",
+    "skill_projection" : "omit",
+    "tags" : [ "stdlib", "style" ],
+    "target" : "golangci-lint",
+    "traces_to" : [ "modern-stdlib-helpers" ]
+  }, {
+    "autofixable" : false,
+    "cost_class" : "fast",
+    "fragment" : {
+      "enable" : [ "nilerr" ]
+    },
+    "id" : "lint-nilerr",
+    "rule" : "nilerr",
+    "scope" : "project",
+    "skill_projection" : "agent_reason",
+    "tags" : [ "correctness", "errors" ],
+    "target" : "golangci-lint"
+  }, {
+    "autofixable" : false,
+    "cost_class" : "fast",
+    "fragment" : {
+      "enable" : [ "nilnil" ]
+    },
+    "id" : "lint-nilnil",
+    "rule" : "nilnil",
+    "scope" : "project",
+    "skill_projection" : "agent_reason",
+    "tags" : [ "api", "errors" ],
+    "target" : "golangci-lint"
+  }, {
+    "autofixable" : false,
+    "cost_class" : "fast",
+    "fragment" : {
+      "enable" : [ "noctx" ]
+    },
+    "id" : "lint-noctx",
+    "rule" : "noctx",
+    "scope" : "project",
+    "skill_projection" : "omit",
+    "tags" : [ "concurrency", "context" ],
+    "target" : "golangci-lint"
+  }, {
+    "autofixable" : false,
+    "cost_class" : "fast",
+    "fragment" : {
+      "enable" : [ "nolintlint" ],
+      "settings" : {
+        "nolintlint" : {
+          "require-explanation" : true,
+          "require-specific" : true
+        }
+      }
+    },
+    "id" : "lint-nolintlint",
+    "rule" : "nolintlint",
+    "scope" : "file",
+    "skill_projection" : "agent_reason",
+    "tags" : [ "hygiene", "tooling" ],
+    "target" : "golangci-lint",
+    "traces_to" : [ "golangci-lint-v2-schema" ]
+  }, {
+    "autofixable" : true,
+    "cost_class" : "fast",
+    "fragment" : {
+      "enable" : [ "perfsprint" ]
+    },
+    "id" : "lint-perfsprint",
+    "rule" : "perfsprint",
+    "scope" : "file",
+    "skill_projection" : "omit",
+    "tags" : [ "allocations", "performance" ],
+    "target" : "golangci-lint",
+    "traces_to" : [ "escape-analysis-and-buffers" ]
+  }, {
+    "autofixable" : false,
+    "cost_class" : "fast",
+    "fragment" : {
+      "enable" : [ "prealloc" ],
+      "settings" : {
+        "prealloc" : {
+          "for-loops" : false,
+          "range-loops" : true,
+          "simple" : true
+        }
+      }
+    },
+    "id" : "lint-prealloc",
+    "rule" : "prealloc",
+    "scope" : "file",
+    "skill_projection" : "omit",
+    "tags" : [ "allocations", "performance" ],
+    "target" : "golangci-lint",
+    "traces_to" : [ "escape-analysis-and-buffers" ]
+  }, {
+    "autofixable" : false,
+    "cost_class" : "fast",
+    "fragment" : {
+      "enable" : [ "revive" ]
+    },
+    "id" : "lint-revive",
+    "rule" : "revive",
+    "scope" : "project",
+    "skill_projection" : "omit",
+    "tags" : [ "style" ],
+    "target" : "golangci-lint"
+  }, {
+    "autofixable" : false,
+    "cost_class" : "fast",
+    "fragment" : {
+      "enable" : [ "rowserrcheck" ]
+    },
+    "id" : "lint-rowserrcheck",
+    "rule" : "rowserrcheck",
+    "scope" : "project",
+    "skill_projection" : "omit",
+    "tags" : [ "correctness", "sql" ],
+    "target" : "golangci-lint",
+    "traces_to" : [ "parameterized-sql-and-rows" ]
+  }, {
+    "autofixable" : false,
+    "cost_class" : "fast",
+    "fragment" : {
+      "enable" : [ "sqlclosecheck" ]
+    },
+    "id" : "lint-sqlclosecheck",
+    "rule" : "sqlclosecheck",
+    "scope" : "project",
+    "skill_projection" : "omit",
+    "tags" : [ "resources", "sql" ],
+    "target" : "golangci-lint",
+    "traces_to" : [ "parameterized-sql-and-rows" ]
+  }, {
+    "autofixable" : false,
+    "cost_class" : "fast",
+    "fragment" : {
+      "default" : "standard",
+      "enable" : [ "staticcheck" ],
+      "exclusions_presets" : [ "common-false-positives", "std-error-handling" ],
+      "formatters_enable" : [ "gofmt", "goimports" ],
+      "formatters_settings" : {
+        "gofmt" : {
+          "simplify" : true
+        }
+      }
+    },
+    "id" : "lint-staticcheck-baseline",
+    "rule" : "staticcheck",
+    "scope" : "project",
+    "skill_projection" : "omit",
+    "tags" : [ "baseline", "tooling" ],
+    "target" : "golangci-lint",
+    "traces_to" : [ "golangci-lint-v2-schema" ]
+  }, {
+    "autofixable" : false,
+    "cost_class" : "fast",
+    "fragment" : {
+      "enable" : [ "thelper" ]
+    },
+    "id" : "lint-thelper",
+    "rule" : "thelper",
+    "scope" : "file",
+    "skill_projection" : "omit",
+    "tags" : [ "testing" ],
+    "target" : "golangci-lint",
+    "traces_to" : [ "modern-testing-helpers" ]
+  }, {
+    "autofixable" : false,
+    "cost_class" : "fast",
+    "fragment" : {
+      "enable" : [ "tparallel" ]
+    },
+    "id" : "lint-tparallel",
+    "rule" : "tparallel",
+    "scope" : "file",
+    "skill_projection" : "agent_reason",
+    "tags" : [ "testing" ],
+    "target" : "golangci-lint"
+  }, {
+    "autofixable" : true,
+    "cost_class" : "fast",
+    "fragment" : {
+      "enable" : [ "usetesting" ],
+      "settings" : {
+        "usetesting" : {
+          "context-background" : true,
+          "context-todo" : true,
+          "os-chdir" : true,
+          "os-setenv" : true,
+          "os-temp-dir" : true
+        }
+      }
+    },
+    "id" : "lint-usetesting",
+    "rule" : "usetesting",
+    "scope" : "file",
+    "skill_projection" : "omit",
+    "tags" : [ "testing" ],
+    "target" : "golangci-lint",
+    "traces_to" : [ "modern-testing-helpers" ]
+  } ],
+  "schema_version" : 1,
+  "skill_name" : "composed-linters"
+}

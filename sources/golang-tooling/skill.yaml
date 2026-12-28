@@ -1,0 +1,253 @@
+schema_version: 1
+frontmatter:
+  name: golang-tooling
+  description: Load when configuring Go modules, workspaces, golangci-lint v2, govulncheck, or Nix Go builds; not for Go idioms.
+  tags:
+    - golang
+    - tooling
+    - linting
+    - nix
+  applies_to:
+    - "**/go.mod"
+    - "**/go.work"
+    - "**/.golangci.yaml"
+    - "**/.golangci.yml"
+    - "**/*.nix"
+profile_defs:
+  legacy:
+    description: Detailed Go tooling and Nix build rules for older models
+    default_mode: full
+  small:
+    description: Compact tooling cues for smaller models
+    default_mode: cue
+  frontier:
+    description: Lean frontier Go tooling invariants
+    default_mode: full
+hook_triggers:
+  - golangci-lint
+id: golang-tooling
+title: Go tooling, linting, and Nix packaging
+nodes:
+  - kind: section
+    id: sec-root
+    title: Go tooling, linting, and Nix packaging
+    body: Reproducible Go module and workspace management, `golangci-lint` v2 configuration, `govulncheck` call-graph auditing, and Nix `buildGoModule` hygiene.
+    children:
+      - kind: section
+        id: sec-modules-and-tools
+        title: Modules, tool directives, and workspaces
+        children:
+          - kind: combine
+            id: list-modules-and-tools
+            separator: "\n"
+            children:
+              - kind: bibliographic
+                id: go-mod-tool-directive
+                work_id: go-124-release-notes
+                witness_id: w-go-124-notes
+                origin: derived
+                body: |-
+                  - **Pin Go CLI tools with `go.mod` `tool` directives (Go 1.24+):** Register generators and checkers via `go get -tool <pkg>` and invoke them with `go tool <name>` (including `//go:generate go tool ...`) instead of legacy `tools.go` blank-import workarounds or unpinned global `go install`.
+                    Keep non-Go tools in your Nix dev shell rather than `go.mod`.
+                cue: "- **Use `go.mod` `tool` directives (Go 1.24+):** Add Go tools with `go get -tool` and run via `go tool` (including `//go:generate`) instead of `tools.go` or global `go install`."
+                profile_modes:
+                  legacy: full
+                  small: cue
+                  frontier: full
+                citations:
+                  - source_id: go-124-notes
+                    mode: cite
+                    notes: Native tool directive and cached go tool execution added in Go 1.24.
+                rejected_alternatives:
+                  - option: Legacy tools.go blank-import file or unpinned CI go install @latest
+                    reasons:
+                      - audience: maintainer
+                        text: tools.go pollutes build tags and @latest causes non-reproducible CI breaks.
+                    witness_ids:
+                      - w-go-124-notes
+              - kind: bibliographic
+                id: go-work-policy
+                work_id: go-modules-ref
+                witness_id: w-go-modules-ref
+                origin: derived
+                body: "- **Scope `go.work` intentionally:** Commit `go.work` only in tightly coupled multi-module monorepos where every contributor shares the same module layout; keep ad-hoc cross-repo `go.work` files untracked and gitignored."
+                cue: "- **`go.work` discipline:** Commit `go.work` only for coupled monorepos; gitignore ad-hoc local workspaces."
+                profile_modes:
+                  legacy: full
+                  small: cue
+                  frontier: cue
+                citations:
+                  - source_id: go-modules-ref
+                    mode: cite
+                    notes: Go workspaces use directives and local development guidance.
+              - kind: prose
+                id: absorbed-go-mod-tidy
+                origin: original
+                model_absorbed: true
+                body: "- **Baseline `go.mod` hygiene:** Commit both `go.mod` and `go.sum` and run `go mod tidy` after changing imports or dependencies."
+                reasons:
+                  - audience: maintainer
+                    text: Basic go.mod and go.sum hygiene is absorbed by frontier models.
+      - kind: section
+        id: sec-lint-and-vuln
+        title: Static analysis and vulnerability scanning
+        children:
+          - kind: combine
+            id: list-lint-and-vuln
+            separator: "\n"
+            children:
+              - kind: bibliographic
+                id: golangci-lint-v2-schema
+                work_id: golangci-lint-v2-docs
+                witness_id: w-golangci-lint-v2
+                origin: derived
+                body: |-
+                  - **Write strict `golangci-lint` v2 configs (`version: "2"`):** Declare `version: "2"`, select `linters.default: standard` (never legacy v1 `enable-all` / `disable-all`), opt into `linters.exclusions.presets`, place `gofmt` / `goimports` under top-level `formatters`, and anchor config-relative paths with `run.relative-path-mode: cfg` or `${base-path}`.
+                    Run `golangci-lint migrate` when upgrading existing v1 configs.
+                cue: "- **`golangci-lint` v2 schema:** Set `version: \"2\"`, `linters.default: standard`, `linters.exclusions.presets`, top-level `formatters`, and `run.relative-path-mode: cfg` (no v1 `disable-all`)."
+                profile_modes:
+                  legacy: full
+                  small: cue
+                  frontier: full
+                citations:
+                  - source_id: golangci-lint-v2
+                    mode: cite
+                    notes: golangci-lint v2 schema fields, formatters split, and relative-path-mode.
+              - kind: bibliographic
+                id: govulncheck-and-vet
+                work_id: govulncheck-docs
+                witness_id: w-govulncheck-docs
+                origin: derived
+                body: |-
+                  - **Gate with `go vet` and `govulncheck ./...`:** Run `go vet ./...` on every change and `govulncheck ./...` in CI or release checks to report only vulnerabilities reachable along your call graph rather than noisy dependency-list CVE alerts.
+                    Use `go fix` / `modernize` analyzers to adopt newer Go standard library APIs mechanically.
+                cue: "- **Static + reachability gates:** Run `go vet ./...`, `govulncheck ./...` (call-graph reachability), and `modernize` checks."
+                profile_modes:
+                  legacy: full
+                  small: cue
+                  frontier: cue
+                citations:
+                  - source_id: govulncheck-docs
+                    mode: cite
+                    notes: Call-graph vulnerability reachability scanning with govulncheck.
+              - kind: prose
+                id: rejected-blanket-nolint
+                origin: original
+                disposition: rejected
+                body: Silence linter warnings with bare `//nolint` comments lacking a linter name or justification.
+                reasons:
+                  - audience: maintainer
+                    text: Rejected because bare //nolint masks unrelated correctness and security findings on the same line.
+              - kind: prose
+                id: rejected-golangci-v1-syntax
+                origin: original
+                disposition: rejected
+                body: "Author new `.golangci.yaml` files using legacy v1 `linters.disable-all: true` or top-level `linters-settings:`."
+                reasons:
+                  - audience: maintainer
+                    text: Rejected because golangci-lint v2 replaced these with version "2", linters.default, and linters.settings.
+      - kind: section
+        id: sec-nix-packaging
+        title: Reproducible builds and Nix packaging
+        children:
+          - kind: combine
+            id: list-nix-packaging
+            separator: "\n"
+            children:
+              - kind: bibliographic
+                id: nix-build-go-module
+                work_id: nixpkgs-go-manual
+                witness_id: w-nixpkgs-go-manual
+                origin: derived
+                body: |-
+                  - **Package Go cleanly with Nix `buildGoModule`:** Always specify `subPackages` (so helper/example binaries are not built inadvertently), use `proxyVendor = true` with a pinned `vendorHash` (refreshing via `lib.fakeHash`), set `env.CGO_ENABLED = 0;` for pure-Go static binaries, strip symbols with `ldflags = [ "-s" "-w" ]`, and pass `-trimpath` for reproducible builds.
+                    Keep compiled repo packages out of `devShells.default` so `nix develop` stays instant across edits.
+                cue: "- **Nix `buildGoModule` hygiene:** Pin `subPackages`, `proxyVendor = true` + `vendorHash`, `env.CGO_ENABLED = 0` for pure Go, `ldflags = [ \"-s\" \"-w\" ]`, and `-trimpath`; keep repo binaries out of `devShells.default`."
+                profile_modes:
+                  legacy: full
+                  small: cue
+                  frontier: full
+                citations:
+                  - source_id: nixpkgs-go-manual
+                    mode: cite
+                    notes: buildGoModule vendorHash, proxyVendor, subPackages, ldflags, and CGO_ENABLED.
+      - kind: section
+        id: sec-linters
+        title: Linter-enforced invariants
+        children:
+          - kind: combine
+            id: list-linters
+            separator: "\n"
+            children:
+              - kind: linter_rule
+                id: lint-staticcheck-baseline
+                target: golangci-lint
+                rule: staticcheck
+                cost_class: fast
+                scope: project
+                autofixable: false
+                tags:
+                  - tooling
+                  - baseline
+                skill_projection: omit
+                traces_to:
+                  - golangci-lint-v2-schema
+                reasons:
+                  - audience: agent
+                    text: Run `staticcheck` on top of the `standard` linter baseline and standard `gofmt`/`goimports` formatters.
+                  - audience: maintainer
+                    text: Establishes golangci-lint v2 baseline (default standard, exclusions presets, gofmt/goimports formatters, and staticcheck).
+                fragment:
+                  default: standard
+                  enable:
+                    - staticcheck
+                  exclusions_presets:
+                    - common-false-positives
+                    - std-error-handling
+                  formatters_enable:
+                    - gofmt
+                    - goimports
+                  formatters_settings:
+                    gofmt:
+                      simplify: true
+              - kind: linter_rule
+                id: lint-nolintlint
+                target: golangci-lint
+                rule: nolintlint
+                cost_class: fast
+                scope: file
+                autofixable: false
+                tags:
+                  - tooling
+                  - hygiene
+                skill_projection: agent_reason
+                traces_to:
+                  - golangci-lint-v2-schema
+                reasons:
+                  - audience: agent
+                    text: "**Never write bare `//nolint`:** Always name the exact linter and explain why (`//nolint:gosec // validated by os.Root`)."
+                  - audience: maintainer
+                    text: Enforced mechanically via golangci-lint nolintlint with require-specific and require-explanation.
+                fragment:
+                  enable:
+                    - nolintlint
+                  settings:
+                    nolintlint:
+                      require-explanation: true
+                      require-specific: true
+      - kind: section
+        id: sec-related
+        title: Related skills
+        children:
+          - kind: combine
+            id: list-related
+            separator: "\n"
+            children:
+              - kind: prose
+                id: related-skills-list
+                origin: original
+                body: |-
+                  - `golang-hygiene`: idiomatic Go rules checked by `errcheck`, `errorlint`, `revive`, and `modernize`.
+                  - `golang-testing`: test suites, `-race`, and `usetesting` / `thelper` checks.
+                  - `golang-performance`: `benchstat` and `pprof` profiling workflows.
+                  - `nix-flakes`: flake structure, `flake-parts` partitions, `devshell`, and `treefmt-nix` conventions.

@@ -1,0 +1,234 @@
+schema_version: 1
+frontmatter:
+  name: golang-performance
+  description: Load when profiling Go latency, allocations, escape analysis, GC pressure, or pprof/benchstat results; not for feature work.
+  tags:
+    - golang
+    - performance
+    - profiling
+    - memory
+  applies_to:
+    - "**/*.go"
+profile_defs:
+  legacy:
+    description: Detailed performance profiling workflow for older models
+    default_mode: full
+  small:
+    description: Compact performance cues for smaller models
+    default_mode: cue
+  frontier:
+    description: Lean frontier Go performance invariants
+    default_mode: full
+hook_triggers:
+  - golangci-lint
+id: golang-performance
+title: Go performance and profiling
+nodes:
+  - kind: section
+    id: sec-root
+    title: Go performance and profiling
+    body: Measurement-driven Go optimization using `benchstat`, `pprof`, escape analysis, allocation discipline, and Go garbage collector tuning.
+    children:
+      - kind: section
+        id: sec-measure
+        title: Measure before optimizing
+        children:
+          - kind: combine
+            id: list-measure
+            separator: "\n"
+            children:
+              - kind: bibliographic
+                id: benchstat-workflow
+                work_id: go-benchstat
+                witness_id: w-go-benchstat
+                origin: derived
+                body: |-
+                  - **Validate every change with `benchstat`:** Run `go test -bench=^BenchmarkTarget$ -benchmem -count=10 ./...` before and after an optimization and compare with `benchstat old.txt new.txt`.
+                    Keep an optimization only when `ns/op`, `B/op`, or `allocs/op` shows a statistically significant win rather than noise (`~`).
+                cue: "- **Statistically validate with `benchstat`:** Compare `-benchmem -count=10` runs before and after with `benchstat`; revert changes that lack a significant win."
+                profile_modes:
+                  legacy: full
+                  small: cue
+                  frontier: full
+                citations:
+                  - source_id: go-benchstat
+                    mode: cite
+                    notes: Statistical significance testing for Go benchmarks via benchstat.
+                rejected_alternatives:
+                  - option: Micro-optimizing from a single unrepeated benchmark run or intuition
+                    reasons:
+                      - audience: maintainer
+                        text: Single benchmark runs reflect CPU frequency scaling and noise while sacrificing code clarity.
+                    witness_ids:
+                      - w-go-benchstat
+              - kind: bibliographic
+                id: pprof-and-trace
+                work_id: go-diagnostics
+                witness_id: w-go-diagnostics
+                origin: derived
+                body: |-
+                  - **Pick the profile that matches the symptom:** Capture CPU time (`-cpuprofile`), allocation volume (`-memprofile`, inspecting `alloc_objects` and `alloc_space` rather than only live `inuse_space`), lock contention (`-mutexprofile`), blocking (`-blockprofile`), or execution traces (`go test -trace` / `go tool trace`) for scheduler stalls.
+                    Never expose `net/http/pprof` on a public listener; bind debug endpoints to loopback only.
+                cue: "- **Match profile to symptom:** Use `pprof` (`alloc_objects`/`alloc_space` for GC churn, `mutex`/`block` for contention, `trace` for scheduler stalls) and bind `net/http/pprof` to loopback only."
+                profile_modes:
+                  legacy: full
+                  small: cue
+                  frontier: full
+                citations:
+                  - source_id: go-diagnostics
+                    mode: cite
+                    notes: Selecting CPU, memory, contention, and execution trace diagnostics.
+              - kind: prose
+                id: rejected-unmeasured-unsafe
+                origin: original
+                disposition: rejected
+                body: Introduce `unsafe.String` or `unsafe.Slice` conversions to eliminate allocations without a profile proving the copy dominates latency.
+                reasons:
+                  - audience: maintainer
+                    text: Rejected because unsafe aliasing risks memory corruption and violates immutability invariants without measured benefit.
+      - kind: section
+        id: sec-allocations-gc
+        title: Escape analysis, allocations, and GC pressure
+        children:
+          - kind: combine
+            id: list-allocations-gc
+            separator: "\n"
+            children:
+              - kind: bibliographic
+                id: escape-analysis-and-buffers
+                work_id: uber-go-style
+                witness_id: w-uber-go-style
+                origin: derived
+                body: |-
+                  - **Inspect escapes and eliminate hot-path heap churn:** Check `go build -gcflags="-m"` to see why hot-path values escape (interface boxing, returning pointers to locals, capturing mutable locals in closures).
+                    Prefer `strconv` over `fmt.Sprintf`, reuse buffers via `strings.Builder` or `bytes.Buffer`, and reach for `sync.Pool` only for measured high-churn allocations—always resetting pooled values before `Put` and dropping oversized buffers.
+                cue: "- **Control escapes and buffers:** Inspect `go build -gcflags=\"-m\"`, use `strconv` and `strings.Builder` on hot paths, and restrict `sync.Pool` to measured high-churn buffers (reset before `Put`)."
+                profile_modes:
+                  legacy: full
+                  small: cue
+                  frontier: full
+                citations:
+                  - source_id: uber-go-style
+                    mode: cite
+                    notes: Prefer strconv over fmt and specify container capacities on hot paths.
+              - kind: bibliographic
+                id: gc-pressure-and-runtime
+                work_id: go-gc-guide
+                witness_id: w-go-gc-guide
+                origin: derived
+                body: |-
+                  - **Reduce pointer density and tune `GOMEMLIMIT` deliberately:** Store flat value slices (`[]Item`) instead of pointer slices (`[]*Item`) when values are small so the GC skips scanning pointer-free spans.
+                    Set `GOMEMLIMIT` in memory-constrained containers (leaving headroom for non-heap memory) and adjust `GOGC` only with live heap/CPU telemetry; rely on Go 1.24+ Swiss Table maps and Go 1.25-1.26 small-object allocator improvements instead of hand-rolling custom hash tables.
+                cue: "- **Lower GC scan cost and tune carefully:** Prefer pointer-free `[]T` slices, set container `GOMEMLIMIT` with headroom, and rely on modern Go 1.24-1.26 map/runtime optimizations."
+                profile_modes:
+                  legacy: full
+                  small: cue
+                  frontier: full
+                citations:
+                  - source_id: go-gc-guide
+                    mode: cite
+                    notes: Pointer density, GOGC, and GOMEMLIMIT soft memory limit guidance.
+                  - source_id: go-124-notes
+                    mode: cite
+                    notes: Built-in map implementation migrated to Swiss Tables in Go 1.24.
+                  - source_id: go-126-notes
+                    mode: cite
+                    notes: Go 1.26 small-allocation specializations and io.ReadAll improvements.
+              - kind: prose
+                id: absorbed-string-concat-loop
+                origin: original
+                model_absorbed: true
+                body: "- **Baseline string accumulation:** Avoid quadratic `s += piece` string concatenation inside loops; accumulate with `strings.Builder` or `strings.Join`."
+                reasons:
+                  - audience: maintainer
+                    text: Basic string-concatenation loop avoidance is absorbed by frontier models.
+      - kind: section
+        id: sec-linters
+        title: Linter-enforced invariants
+        children:
+          - kind: combine
+            id: list-linters
+            separator: "\n"
+            children:
+              - kind: linter_rule
+                id: lint-prealloc
+                target: golangci-lint
+                rule: prealloc
+                cost_class: fast
+                scope: file
+                autofixable: false
+                tags:
+                  - performance
+                  - allocations
+                skill_projection: omit
+                traces_to:
+                  - escape-analysis-and-buffers
+                reasons:
+                  - audience: agent
+                    text: Preallocate slices with `make([]T, 0, len(src))` when the final capacity is known before appending in a loop.
+                  - audience: maintainer
+                    text: Enforced mechanically via golangci-lint prealloc.
+                fragment:
+                  enable:
+                    - prealloc
+                  settings:
+                    prealloc:
+                      for-loops: false
+                      range-loops: true
+                      simple: true
+              - kind: linter_rule
+                id: lint-perfsprint
+                target: golangci-lint
+                rule: perfsprint
+                cost_class: fast
+                scope: file
+                autofixable: true
+                tags:
+                  - performance
+                  - allocations
+                skill_projection: omit
+                traces_to:
+                  - escape-analysis-and-buffers
+                reasons:
+                  - audience: agent
+                    text: Replace trivial `fmt.Sprintf` calls with faster `strconv` or `errors.New` equivalents.
+                  - audience: maintainer
+                    text: Enforced mechanically via golangci-lint perfsprint.
+                fragment:
+                  enable:
+                    - perfsprint
+              - kind: linter_rule
+                id: lint-makezero
+                target: golangci-lint
+                rule: makezero
+                cost_class: fast
+                scope: file
+                autofixable: false
+                tags:
+                  - correctness
+                  - allocations
+                skill_projection: agent_reason
+                reasons:
+                  - audience: agent
+                    text: "**Preallocate with zero length (`make([]T, 0, n)`), not `make([]T, n)` before `append`:** Appending to a non-zero-length slice prepends `n` zero elements and forces an immediate reallocation."
+                  - audience: maintainer
+                    text: Enforced mechanically via golangci-lint makezero.
+                fragment:
+                  enable:
+                    - makezero
+      - kind: section
+        id: sec-related
+        title: Related skills
+        children:
+          - kind: combine
+            id: list-related
+            separator: "\n"
+            children:
+              - kind: prose
+                id: related-skills-list
+                origin: original
+                body: |-
+                  - `golang-testing`: writing `for b.Loop()` benchmarks and avoiding dead-code elimination.
+                  - `golang-concurrency`: diagnosing lock contention and goroutine fan-out overhead.
+                  - `golang-hygiene`: value semantics, boundary copies, and zero-value data design.
+                  - `golang-tooling`: `golangci-lint` v2 performance linters and build flags.

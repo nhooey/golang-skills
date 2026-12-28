@@ -1,0 +1,652 @@
+author_clusters:
+  sources:
+    - count: 1
+      dispositions:
+        included: 1
+      included_ids:
+        - gc-pressure-and-runtime
+      item_count: 1
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_id: go-124-notes
+      superseded_ids: []
+      witness:
+        kind: web_doc
+        title: Go 1.24 Release Notes
+        url: https://go.dev/doc/go1.24
+        visibility: public
+        witness_id: w-go-124-notes
+        work_id: go-124-release-notes
+      witness_id: w-go-124-notes
+      work_id: go-124-release-notes
+    - count: 1
+      dispositions:
+        included: 1
+      included_ids:
+        - gc-pressure-and-runtime
+      item_count: 1
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_id: go-126-notes
+      superseded_ids: []
+      witness:
+        kind: web_doc
+        title: Go 1.26 Release Notes
+        url: https://go.dev/doc/go1.26
+        visibility: public
+        witness_id: w-go-126-notes
+        work_id: go-126-release-notes
+      witness_id: w-go-126-notes
+      work_id: go-126-release-notes
+    - count: 1
+      dispositions:
+        included: 1
+      included_ids:
+        - benchstat-workflow
+      item_count: 1
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_id: go-benchstat
+      superseded_ids: []
+      witness:
+        kind: web_doc
+        title: benchstat documentation
+        url: https://pkg.go.dev/golang.org/x/perf/cmd/benchstat
+        visibility: public
+        witness_id: w-go-benchstat
+        work_id: go-benchstat
+      witness_id: w-go-benchstat
+      work_id: go-benchstat
+    - count: 1
+      dispositions:
+        included: 1
+      included_ids:
+        - pprof-and-trace
+      item_count: 1
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_id: go-diagnostics
+      superseded_ids: []
+      witness:
+        kind: web_doc
+        title: Go Diagnostics
+        url: https://go.dev/doc/diagnostics
+        visibility: public
+        witness_id: w-go-diagnostics
+        work_id: go-diagnostics
+      witness_id: w-go-diagnostics
+      work_id: go-diagnostics
+    - count: 1
+      dispositions:
+        included: 1
+      included_ids:
+        - gc-pressure-and-runtime
+      item_count: 1
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_id: go-gc-guide
+      superseded_ids: []
+      witness:
+        kind: web_doc
+        title: A Guide to the Go Garbage Collector
+        url: https://go.dev/doc/gc-guide
+        visibility: public
+        witness_id: w-go-gc-guide
+        work_id: go-gc-guide
+      witness_id: w-go-gc-guide
+      work_id: go-gc-guide
+    - count: 1
+      dispositions:
+        included: 1
+      included_ids:
+        - escape-analysis-and-buffers
+      item_count: 1
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_id: uber-go-style
+      superseded_ids: []
+      witness:
+        kind: web_doc
+        title: Uber Go Style Guide
+        url: https://github.com/uber-go/guide/blob/master/style.md
+        visibility: public
+        witness_id: w-uber-go-style
+        work_id: uber-go-style
+      witness_id: w-uber-go-style
+      work_id: uber-go-style
+  works:
+    - count: 2
+      dispositions:
+        included: 1
+        rejected: 1
+      included_ids:
+        - benchstat-workflow
+      item_count: 2
+      omitted_ids: []
+      rejected_alternative_count: 1
+      rejected_ids:
+        - benchstat-workflow#rejected-alt-0
+      source_ids:
+        - go-benchstat
+      superseded_ids: []
+      witness_ids:
+        - w-go-benchstat
+      work:
+        authors:
+          - The Go Authors
+        title: benchstat documentation
+        url: https://pkg.go.dev/golang.org/x/perf/cmd/benchstat
+        work_id: go-benchstat
+      work_id: go-benchstat
+    - count: 1
+      dispositions:
+        included: 1
+      included_ids:
+        - gc-pressure-and-runtime
+      item_count: 1
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_ids:
+        - go-124-notes
+      superseded_ids: []
+      witness_ids:
+        - w-go-124-notes
+      work:
+        authors:
+          - The Go Authors
+        title: Go 1.24 Release Notes
+        url: https://go.dev/doc/go1.24
+        work_id: go-124-release-notes
+        year: 2025
+      work_id: go-124-release-notes
+    - count: 1
+      dispositions:
+        included: 1
+      included_ids:
+        - gc-pressure-and-runtime
+      item_count: 1
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_ids:
+        - go-126-notes
+      superseded_ids: []
+      witness_ids:
+        - w-go-126-notes
+      work:
+        authors:
+          - The Go Authors
+        title: Go 1.26 Release Notes
+        url: https://go.dev/doc/go1.26
+        work_id: go-126-release-notes
+        year: 2026
+      work_id: go-126-release-notes
+    - count: 1
+      dispositions:
+        included: 1
+      included_ids:
+        - pprof-and-trace
+      item_count: 1
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_ids:
+        - go-diagnostics
+      superseded_ids: []
+      witness_ids:
+        - w-go-diagnostics
+      work:
+        authors:
+          - The Go Authors
+        title: Go Diagnostics Documentation
+        url: https://go.dev/doc/diagnostics
+        work_id: go-diagnostics
+      work_id: go-diagnostics
+    - count: 1
+      dispositions:
+        included: 1
+      included_ids:
+        - gc-pressure-and-runtime
+      item_count: 1
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_ids:
+        - go-gc-guide
+      superseded_ids: []
+      witness_ids:
+        - w-go-gc-guide
+      work:
+        authors:
+          - The Go Authors
+        title: A Guide to the Go Garbage Collector
+        url: https://go.dev/doc/gc-guide
+        work_id: go-gc-guide
+      work_id: go-gc-guide
+    - count: 1
+      dispositions:
+        included: 1
+      included_ids:
+        - escape-analysis-and-buffers
+      item_count: 1
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_ids:
+        - uber-go-style
+      superseded_ids: []
+      witness_ids:
+        - w-uber-go-style
+      work:
+        authors:
+          - Uber Technologies
+        title: Uber Go Style Guide
+        url: https://github.com/uber-go/guide/blob/master/style.md
+        work_id: uber-go-style
+      work_id: uber-go-style
+first_party_frontier:
+  counts:
+    derived: 6
+    original: 3
+    untraced: 10
+  derived:
+    - benchstat-workflow
+    - escape-analysis-and-buffers
+    - gc-pressure-and-runtime
+    - lint-perfsprint
+    - lint-prealloc
+    - pprof-and-trace
+  original:
+    - absorbed-string-concat-loop
+    - rejected-unmeasured-unsafe
+    - related-skills-list
+  untraced:
+    - lint-makezero
+    - list-allocations-gc
+    - list-linters
+    - list-measure
+    - list-related
+    - sec-allocations-gc
+    - sec-linters
+    - sec-measure
+    - sec-related
+    - sec-root
+ledgers: []
+nodes:
+  - agent_reasons: []
+    citation_reasons: []
+    classifier_reason:
+      audience: maintainer
+      text: Omitted from profile "frontier" because concept is marked model_absorbed.
+    declared_disposition: included
+    disposition: omitted
+    id: absorbed-string-concat-loop
+    kind: prose
+    maintainer_reasons:
+      - audience: maintainer
+        text: Basic string-concatenation loop avoidance is absorbed by frontier models.
+      - audience: maintainer
+        text: Omitted from profile "frontier" because concept is marked model_absorbed.
+    non_included_citations: []
+    origin: original
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    citations:
+      - mode: cite
+        notes: Statistical significance testing for Go benchmarks via benchstat.
+        source_id: go-benchstat
+        witness:
+          kind: web_doc
+          title: benchstat documentation
+          url: https://pkg.go.dev/golang.org/x/perf/cmd/benchstat
+          visibility: public
+          witness_id: w-go-benchstat
+          work_id: go-benchstat
+    declared_disposition: included
+    disposition: included
+    id: benchstat-workflow
+    kind: bibliographic
+    maintainer_reasons: []
+    non_included_citations: []
+    origin: derived
+    rejected_alternatives:
+      - agent_reasons: []
+        index: 0
+        maintainer_reasons:
+          - audience: maintainer
+            text: Single benchmark runs reflect CPU frequency scaling and noise while sacrificing code clarity.
+        node_id: benchstat-workflow
+        option: Micro-optimizing from a single unrepeated benchmark run or intuition
+        reasons:
+          - audience: maintainer
+            text: Single benchmark runs reflect CPU frequency scaling and noise while sacrificing code clarity.
+        witness_ids:
+          - w-go-benchstat
+  - agent_reasons: []
+    citation_reasons: []
+    citations:
+      - mode: cite
+        notes: Prefer strconv over fmt and specify container capacities on hot paths.
+        source_id: uber-go-style
+        witness:
+          kind: web_doc
+          title: Uber Go Style Guide
+          url: https://github.com/uber-go/guide/blob/master/style.md
+          visibility: public
+          witness_id: w-uber-go-style
+          work_id: uber-go-style
+    declared_disposition: included
+    disposition: included
+    id: escape-analysis-and-buffers
+    kind: bibliographic
+    maintainer_reasons: []
+    non_included_citations: []
+    origin: derived
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    citations:
+      - mode: cite
+        notes: Pointer density, GOGC, and GOMEMLIMIT soft memory limit guidance.
+        source_id: go-gc-guide
+        witness:
+          kind: web_doc
+          title: A Guide to the Go Garbage Collector
+          url: https://go.dev/doc/gc-guide
+          visibility: public
+          witness_id: w-go-gc-guide
+          work_id: go-gc-guide
+      - mode: cite
+        notes: Built-in map implementation migrated to Swiss Tables in Go 1.24.
+        source_id: go-124-notes
+        witness:
+          kind: web_doc
+          title: Go 1.24 Release Notes
+          url: https://go.dev/doc/go1.24
+          visibility: public
+          witness_id: w-go-124-notes
+          work_id: go-124-release-notes
+      - mode: cite
+        notes: Go 1.26 small-allocation specializations and io.ReadAll improvements.
+        source_id: go-126-notes
+        witness:
+          kind: web_doc
+          title: Go 1.26 Release Notes
+          url: https://go.dev/doc/go1.26
+          visibility: public
+          witness_id: w-go-126-notes
+          work_id: go-126-release-notes
+    declared_disposition: included
+    disposition: included
+    id: gc-pressure-and-runtime
+    kind: bibliographic
+    maintainer_reasons: []
+    non_included_citations: []
+    origin: derived
+    rejected_alternatives: []
+  - agent_reasons:
+      - audience: agent
+        text: '**Preallocate with zero length (`make([]T, 0, n)`), not `make([]T, n)` before `append`:** Appending to a non-zero-length slice prepends `n` zero elements and forces an immediate reallocation.'
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: lint-makezero
+    kind: linter_rule
+    maintainer_reasons:
+      - audience: maintainer
+        text: Enforced mechanically via golangci-lint makezero.
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons:
+      - audience: agent
+        text: Replace trivial `fmt.Sprintf` calls with faster `strconv` or `errors.New` equivalents.
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: lint-perfsprint
+    kind: linter_rule
+    maintainer_reasons:
+      - audience: maintainer
+        text: Enforced mechanically via golangci-lint perfsprint.
+    non_included_citations: []
+    omitted_by_renderer: true
+    rejected_alternatives: []
+    traces_to:
+      - escape-analysis-and-buffers
+  - agent_reasons:
+      - audience: agent
+        text: Preallocate slices with `make([]T, 0, len(src))` when the final capacity is known before appending in a loop.
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: lint-prealloc
+    kind: linter_rule
+    maintainer_reasons:
+      - audience: maintainer
+        text: Enforced mechanically via golangci-lint prealloc.
+    non_included_citations: []
+    omitted_by_renderer: true
+    rejected_alternatives: []
+    traces_to:
+      - escape-analysis-and-buffers
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: list-allocations-gc
+    kind: combine
+    maintainer_reasons: []
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: list-linters
+    kind: combine
+    maintainer_reasons: []
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: list-measure
+    kind: combine
+    maintainer_reasons: []
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: list-related
+    kind: combine
+    maintainer_reasons: []
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    citations:
+      - mode: cite
+        notes: Selecting CPU, memory, contention, and execution trace diagnostics.
+        source_id: go-diagnostics
+        witness:
+          kind: web_doc
+          title: Go Diagnostics
+          url: https://go.dev/doc/diagnostics
+          visibility: public
+          witness_id: w-go-diagnostics
+          work_id: go-diagnostics
+    declared_disposition: included
+    disposition: included
+    id: pprof-and-trace
+    kind: bibliographic
+    maintainer_reasons: []
+    non_included_citations: []
+    origin: derived
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: rejected
+    disposition: rejected
+    id: rejected-unmeasured-unsafe
+    kind: prose
+    maintainer_reasons:
+      - audience: maintainer
+        text: Rejected because unsafe aliasing risks memory corruption and violates immutability invariants without measured benefit.
+    non_included_citations: []
+    origin: original
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: related-skills-list
+    kind: prose
+    maintainer_reasons: []
+    non_included_citations: []
+    origin: original
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: sec-allocations-gc
+    kind: section
+    maintainer_reasons: []
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: sec-linters
+    kind: section
+    maintainer_reasons: []
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: sec-measure
+    kind: section
+    maintainer_reasons: []
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: sec-related
+    kind: section
+    maintainer_reasons: []
+    non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: sec-root
+    kind: section
+    maintainer_reasons: []
+    non_included_citations: []
+    rejected_alternatives: []
+schema_version: 1
+synthesis: []
+traces_to:
+  - from: lint-perfsprint
+    to: escape-analysis-and-buffers
+  - from: lint-prealloc
+    to: escape-analysis-and-buffers
+witnesses:
+  w-go-124-notes:
+    kind: web_doc
+    title: Go 1.24 Release Notes
+    url: https://go.dev/doc/go1.24
+    visibility: public
+    witness_id: w-go-124-notes
+    work_id: go-124-release-notes
+  w-go-126-notes:
+    kind: web_doc
+    title: Go 1.26 Release Notes
+    url: https://go.dev/doc/go1.26
+    visibility: public
+    witness_id: w-go-126-notes
+    work_id: go-126-release-notes
+  w-go-benchstat:
+    kind: web_doc
+    title: benchstat documentation
+    url: https://pkg.go.dev/golang.org/x/perf/cmd/benchstat
+    visibility: public
+    witness_id: w-go-benchstat
+    work_id: go-benchstat
+  w-go-diagnostics:
+    kind: web_doc
+    title: Go Diagnostics
+    url: https://go.dev/doc/diagnostics
+    visibility: public
+    witness_id: w-go-diagnostics
+    work_id: go-diagnostics
+  w-go-gc-guide:
+    kind: web_doc
+    title: A Guide to the Go Garbage Collector
+    url: https://go.dev/doc/gc-guide
+    visibility: public
+    witness_id: w-go-gc-guide
+    work_id: go-gc-guide
+  w-uber-go-style:
+    kind: web_doc
+    title: Uber Go Style Guide
+    url: https://github.com/uber-go/guide/blob/master/style.md
+    visibility: public
+    witness_id: w-uber-go-style
+    work_id: uber-go-style
+works:
+  go-124-release-notes:
+    authors:
+      - The Go Authors
+    title: Go 1.24 Release Notes
+    url: https://go.dev/doc/go1.24
+    work_id: go-124-release-notes
+    year: 2025
+  go-126-release-notes:
+    authors:
+      - The Go Authors
+    title: Go 1.26 Release Notes
+    url: https://go.dev/doc/go1.26
+    work_id: go-126-release-notes
+    year: 2026
+  go-benchstat:
+    authors:
+      - The Go Authors
+    title: benchstat documentation
+    url: https://pkg.go.dev/golang.org/x/perf/cmd/benchstat
+    work_id: go-benchstat
+  go-diagnostics:
+    authors:
+      - The Go Authors
+    title: Go Diagnostics Documentation
+    url: https://go.dev/doc/diagnostics
+    work_id: go-diagnostics
+  go-gc-guide:
+    authors:
+      - The Go Authors
+    title: A Guide to the Go Garbage Collector
+    url: https://go.dev/doc/gc-guide
+    work_id: go-gc-guide
+  uber-go-style:
+    authors:
+      - Uber Technologies
+    title: Uber Go Style Guide
+    url: https://github.com/uber-go/guide/blob/master/style.md
+    work_id: uber-go-style

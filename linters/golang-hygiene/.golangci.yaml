@@ -1,0 +1,19 @@
+linters:
+  enable:
+    - copyloopvar
+    - errcheck
+    - errorlint
+    - exhaustive
+    - gocritic
+    - intrange
+    - modernize
+    - nilerr
+    - nilnil
+    - revive
+  settings:
+    errcheck:
+      check-blank: true
+      check-type-assertions: true
+    exhaustive:
+      default-signifies-exhaustive: true
+version: '2'

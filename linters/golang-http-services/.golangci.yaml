@@ -1,0 +1,7 @@
+linters:
+  enable:
+    - bodyclose
+    - gosec
+    - rowserrcheck
+    - sqlclosecheck
+version: '2'

@@ -1,0 +1,42 @@
+---
+applies_to:
+  - '**/*_test.go'
+description: Load when writing Go unit tests, subtests, synctest, fuzz targets, or benchmarks; not for production code.
+name: golang-testing
+tags:
+  - golang
+  - testing
+  - synctest
+  - fuzzing
+---
+
+# Go testing
+
+Deterministic Go tests using table-driven subtests, modern `testing` lifecycle hooks, `testing/synctest`, native fuzzing, and `b.Loop()` benchmarks.
+
+## Test design and lifecycle helpers
+
+- **Test pure core directly and fake narrow edges:** Pass values directly into core functions without temp files or mocks, and test I/O shells against small in-memory fakes of consumer-defined interfaces rather than code-generated call-order mocks.
+  Prefer external test packages (`package foo_test`) when verifying public API contracts.
+- **Use modern `testing.T` lifecycle primitives:** Call `t.Context()` (Go 1.24+) instead of `context.WithCancel(context.Background())`, `t.TempDir()` for scratch files, `t.Setenv()` / `t.Chdir()` for scoped overrides (incompatible with `t.Parallel()`), `t.Cleanup()` for teardown, and `t.ArtifactDir()` (Go 1.26+, persisted via `go test -artifacts`) for diagnostic dumps.
+  Mark every helper with `t.Helper()` so failure line numbers point to the caller.
+- **Clear failures and test flags:** Format `got %v, want %v`, use `t.Error` for independent checks, and run `go test -race -shuffle=on -count=1 ./...`.
+
+## Concurrency tests, fuzzing, and benchmarks
+
+- **Test concurrent timers and channels inside `synctest.Test` (Go 1.25+):** Run time-dependent concurrent code inside `synctest.Test(t, func(t *testing.T) { ... })` so virtual time advances instantaneously when all bubble goroutines are durably blocked, and call `synctest.Wait()` to synchronize assertions with zero wall-clock `time.Sleep`.
+  Avoid real network sockets or external files inside a bubble because OS I/O is not durably blocked.
+- **Assert invariants in `testing.F` fuzz targets:** Seed realistic edge cases with `f.Add(...)` and check general invariants (round-trip equality, no panics, bounded output, error consistency) rather than hardcoded examples.
+  Keep fuzz callbacks stateless and fast so `go test -fuzz=FuzzName -fuzztime=30s` explores deep inputs cleanly.
+- **Use `for b.Loop()` in benchmarks (Go 1.24+):** Prefer `for b.Loop()` over `for range b.N` because setup and teardown outside the loop are excluded automatically and the compiler preserves loop calls without manual package-level sink variables.
+
+## Linter-enforced invariants
+
+- **Match `t.Parallel()` consistently across parent and subtests:** Calling `t.Parallel()` on only one level causes subtle setup/teardown ordering bugs.
+
+## Related skills
+
+- `golang-hygiene`: pure core boundaries and consumer-side interfaces that make code testable without mocks.
+- `golang-concurrency`: goroutine lifecycles, `errgroup`, and cancellation causes tested under `-race` and `synctest`.
+- `golang-performance`: analyzing benchmark runs with `benchstat` and profiling allocations with `pprof`.
+- `golang-tooling`: configuring `golangci-lint` v2 and running checks in Nix derivations.

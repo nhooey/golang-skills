@@ -1,0 +1,73 @@
+{
+  "fragments" : [ {
+    "autofixable" : false,
+    "cost_class" : "fast",
+    "fragment" : {
+      "enable" : [ "containedctx" ]
+    },
+    "id" : "lint-containedctx",
+    "rule" : "containedctx",
+    "scope" : "file",
+    "skill_projection" : "omit",
+    "tags" : [ "concurrency", "context" ],
+    "target" : "golangci-lint",
+    "traces_to" : [ "context-first-arg-no-values" ]
+  }, {
+    "autofixable" : false,
+    "cost_class" : "medium",
+    "fragment" : {
+      "enable" : [ "contextcheck" ]
+    },
+    "id" : "lint-contextcheck",
+    "rule" : "contextcheck",
+    "scope" : "project",
+    "skill_projection" : "agent_reason",
+    "tags" : [ "concurrency", "context" ],
+    "target" : "golangci-lint"
+  }, {
+    "autofixable" : false,
+    "cost_class" : "fast",
+    "fragment" : {
+      "enable" : [ "fatcontext" ]
+    },
+    "id" : "lint-fatcontext",
+    "rule" : "fatcontext",
+    "scope" : "file",
+    "skill_projection" : "agent_reason",
+    "tags" : [ "concurrency", "context" ],
+    "target" : "golangci-lint"
+  }, {
+    "autofixable" : false,
+    "cost_class" : "fast",
+    "fragment" : {
+      "enable" : [ "govet" ],
+      "settings" : {
+        "govet" : {
+          "disable" : [ "fieldalignment" ],
+          "enable-all" : true
+        }
+      }
+    },
+    "id" : "lint-govet-copylocks",
+    "rule" : "govet",
+    "scope" : "project",
+    "skill_projection" : "omit",
+    "tags" : [ "concurrency", "correctness" ],
+    "target" : "golangci-lint",
+    "traces_to" : [ "channels-vs-mutexes" ]
+  }, {
+    "autofixable" : false,
+    "cost_class" : "fast",
+    "fragment" : {
+      "enable" : [ "noctx" ]
+    },
+    "id" : "lint-noctx",
+    "rule" : "noctx",
+    "scope" : "project",
+    "skill_projection" : "omit",
+    "tags" : [ "concurrency", "context" ],
+    "target" : "golangci-lint"
+  } ],
+  "schema_version" : 1,
+  "skill_name" : "golang-concurrency"
+}

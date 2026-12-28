@@ -1,0 +1,45 @@
+{
+  "fragments" : [ {
+    "autofixable" : false,
+    "cost_class" : "fast",
+    "fragment" : {
+      "enable" : [ "nolintlint" ],
+      "settings" : {
+        "nolintlint" : {
+          "require-explanation" : true,
+          "require-specific" : true
+        }
+      }
+    },
+    "id" : "lint-nolintlint",
+    "rule" : "nolintlint",
+    "scope" : "file",
+    "skill_projection" : "agent_reason",
+    "tags" : [ "hygiene", "tooling" ],
+    "target" : "golangci-lint",
+    "traces_to" : [ "golangci-lint-v2-schema" ]
+  }, {
+    "autofixable" : false,
+    "cost_class" : "fast",
+    "fragment" : {
+      "default" : "standard",
+      "enable" : [ "staticcheck" ],
+      "exclusions_presets" : [ "common-false-positives", "std-error-handling" ],
+      "formatters_enable" : [ "gofmt", "goimports" ],
+      "formatters_settings" : {
+        "gofmt" : {
+          "simplify" : true
+        }
+      }
+    },
+    "id" : "lint-staticcheck-baseline",
+    "rule" : "staticcheck",
+    "scope" : "project",
+    "skill_projection" : "omit",
+    "tags" : [ "baseline", "tooling" ],
+    "target" : "golangci-lint",
+    "traces_to" : [ "golangci-lint-v2-schema" ]
+  } ],
+  "schema_version" : 1,
+  "skill_name" : "golang-tooling"
+}
