@@ -30,25 +30,25 @@ Idiomatic Go design grounded in a pure core over explicit values, narrow consume
 
 ## Linter-enforced invariants
 
-- **`errcheck`** (`golangci-lint`)
+- **`golang.errcheck`** (`golangci-lint`)
   - Check every returned error and type assertion instead of discarding failures silently.
-- **`errorlint`** (`golangci-lint`)
+- **`golang.errorlint`** (`golangci-lint`)
   - Use `%w` in `fmt.Errorf` and inspect errors with `errors.Is`/`errors.As` rather than `==` or type assertions.
-- **`nilerr`** (`golangci-lint`)
+- **`golang.nilerr`** (`golangci-lint`)
   - **Never return `nil` when `err != nil`:** If an error is intentionally ignored after recovery, document why explicitly instead of masking it.
-- **`nilnil`** (`golangci-lint`)
+- **`golang.nilnil`** (`golangci-lint`)
   - **Avoid returning `(nil, nil)`:** Return a sentinel error such as `ErrNotFound` or a `(T, bool)` signature so callers do not dereference nil results.
-- **`exhaustive`** (`golangci-lint`)
+- **`golang.exhaustive`** (`golangci-lint`)
   - **Keep enum `switch` statements exhaustive:** Handle every defined enum constant or provide an explicit `default` error branch.
-- **`modernize`** (`golangci-lint`)
+- **`golang.modernize`** (`golangci-lint`)
   - Prefer modern standard library functions (`slices`, `maps`, `min`/`max`, `any`, `strings.Cut`) over hand-rolled loops.
-- **`copyloopvar`** (`golangci-lint`)
+- **`golang.copyloopvar`** (`golangci-lint`)
   - Omit redundant `v := v` loop-variable copies on Go 1.22+.
-- **`intrange`** (`golangci-lint`)
+- **`golang.intrange`** (`golangci-lint`)
   - Prefer `for i := range n` over three-clause integer loops on Go 1.22+.
-- **`revive`** (`golangci-lint`)
+- **`golang.revive`** (`golangci-lint`)
   - Follow idiomatic Go naming, receiver consistency, and control-flow hygiene.
-- **`gocritic`** (`golangci-lint`)
+- **`golang.gocritic`** (`golangci-lint`)
   - Avoid common Go footguns such as append-to-different-slice aliasing and suspicious boolean logic.
 
 ## Related skills
@@ -58,3 +58,4 @@ Idiomatic Go design grounded in a pure core over explicit values, narrow consume
 - `golang-http-services`: `net/http` servers/clients, `log/slog`, `database/sql`, and `os.Root`.
 - `golang-performance`: `pprof`, `benchstat`, escape analysis, and allocation tuning.
 - `golang-tooling`: `go.mod`, `golangci-lint` v2, `govulncheck`, and Nix `buildGoModule`.
+- Smaller-model tiers: [model-tiers/standard.md](model-tiers/standard.md) and [model-tiers/compact.md](model-tiers/compact.md).

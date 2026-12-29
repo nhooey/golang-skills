@@ -285,7 +285,7 @@ author_clusters:
 first_party_frontier:
   counts:
     derived: 9
-    original: 7
+    original: 8
     untraced: 19
   derived:
     - avoid-init-and-globals
@@ -300,6 +300,7 @@ first_party_frontier:
   original:
     - absorbed-basic-err-check
     - absorbed-gofmt-and-loopvar
+    - model-tiers-links
     - pure-core-thin-shell
     - rejected-init-io
     - rejected-string-error-matching
@@ -329,35 +330,25 @@ ledgers: []
 nodes:
   - agent_reasons: []
     citation_reasons: []
-    classifier_reason:
-      audience: maintainer
-      text: Omitted from profile "frontier" because concept is marked model_absorbed.
     declared_disposition: included
-    disposition: omitted
+    disposition: included
     id: absorbed-basic-err-check
     kind: prose
     maintainer_reasons:
       - audience: maintainer
         text: Standard Go guard-clause idiom absorbed by frontier models.
-      - audience: maintainer
-        text: Omitted from profile "frontier" because concept is marked model_absorbed.
     non_included_citations: []
     origin: original
     rejected_alternatives: []
   - agent_reasons: []
     citation_reasons: []
-    classifier_reason:
-      audience: maintainer
-      text: Omitted from profile "frontier" because concept is marked model_absorbed.
     declared_disposition: included
-    disposition: omitted
+    disposition: included
     id: absorbed-gofmt-and-loopvar
     kind: prose
     maintainer_reasons:
       - audience: maintainer
         text: Absorbed baseline formatting and Go 1.22 loop semantics.
-      - audience: maintainer
-        text: Omitted from profile "frontier" because concept is marked model_absorbed.
     non_included_citations: []
     origin: original
     rejected_alternatives: []
@@ -641,6 +632,16 @@ nodes:
     kind: combine
     maintainer_reasons: []
     non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: model-tiers-links
+    kind: prose
+    maintainer_reasons: []
+    non_included_citations: []
+    origin: original
     rejected_alternatives: []
   - agent_reasons: []
     citation_reasons: []

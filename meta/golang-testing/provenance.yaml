@@ -122,6 +122,26 @@ author_clusters:
         work_id: go-synctest-pkg
       witness_id: w-go-synctest-pkg
       work_id: go-synctest-pkg
+    - count: 1
+      dispositions:
+        included: 1
+      included_ids:
+        - modern-testing-helpers
+      item_count: 1
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_id: go-testing-pkg
+      superseded_ids: []
+      witness:
+        kind: web_doc
+        title: testing package documentation
+        url: https://pkg.go.dev/testing
+        visibility: public
+        witness_id: w-go-testing-pkg
+        work_id: go-testing-pkg
+      witness_id: w-go-testing-pkg
+      work_id: go-testing-pkg
   works:
     - count: 2
       dispositions:
@@ -257,10 +277,31 @@ author_clusters:
         url: https://go.dev/security/fuzz/
         work_id: go-fuzzing-doc
       work_id: go-fuzzing-doc
+    - count: 1
+      dispositions:
+        included: 1
+      included_ids:
+        - modern-testing-helpers
+      item_count: 1
+      omitted_ids: []
+      rejected_alternative_count: 0
+      rejected_ids: []
+      source_ids:
+        - go-testing-pkg
+      superseded_ids: []
+      witness_ids:
+        - w-go-testing-pkg
+      work:
+        authors:
+          - The Go Authors
+        title: Go standard library testing package documentation
+        url: https://pkg.go.dev/testing
+        work_id: go-testing-pkg
+      work_id: go-testing-pkg
 first_party_frontier:
   counts:
     derived: 8
-    original: 3
+    original: 4
     untraced: 10
   derived:
     - benchmark-b-loop
@@ -273,6 +314,7 @@ first_party_frontier:
     - test-core-and-fakes
   original:
     - absorbed-table-driven-basics
+    - model-tiers-links
     - rejected-sleep-sync
     - related-skills-list
   untraced:
@@ -290,18 +332,13 @@ ledgers: []
 nodes:
   - agent_reasons: []
     citation_reasons: []
-    classifier_reason:
-      audience: maintainer
-      text: Omitted from profile "frontier" because concept is marked model_absorbed.
     declared_disposition: included
-    disposition: omitted
+    disposition: included
     id: absorbed-table-driven-basics
     kind: prose
     maintainer_reasons:
       - audience: maintainer
         text: Basic table-driven test syntax is absorbed by frontier models.
-      - audience: maintainer
-        text: Omitted from profile "frontier" because concept is marked model_absorbed.
     non_included_citations: []
     origin: original
     rejected_alternatives: []
@@ -430,7 +467,27 @@ nodes:
     rejected_alternatives: []
   - agent_reasons: []
     citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: model-tiers-links
+    kind: prose
+    maintainer_reasons: []
+    non_included_citations: []
+    origin: original
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
     citations:
+      - mode: cite
+        notes: t.TempDir(), t.Setenv(), t.Cleanup(), and t.Helper() lifecycle helpers.
+        source_id: go-testing-pkg
+        witness:
+          kind: web_doc
+          title: testing package documentation
+          url: https://pkg.go.dev/testing
+          visibility: public
+          witness_id: w-go-testing-pkg
+          work_id: go-testing-pkg
       - mode: cite
         notes: t.Context() and t.Chdir() added in Go 1.24.
         source_id: go-124-notes

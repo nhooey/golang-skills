@@ -2,6 +2,8 @@
 
 ## Included maintainer rationale
 
+- **`absorbed-http-headers-before-write`**:
+  - **maintainer:** Basic net/http header ordering is absorbed by frontier models.
 - **`lint-bodyclose`**:
   - **maintainer:** Enforced mechanically via golangci-lint bodyclose.
 - **`lint-gosec`**:
@@ -10,12 +12,6 @@
   - **maintainer:** Enforced mechanically via golangci-lint rowserrcheck.
 - **`lint-sqlclosecheck`**:
   - **maintainer:** Enforced mechanically via golangci-lint sqlclosecheck.
-
-## Omitted items
-
-- **`absorbed-http-headers-before-write`** (declared `included`):
-  - **classifier:** Omitted from profile "frontier" because concept is marked model_absorbed.
-  - **maintainer:** Basic net/http header ordering is absorbed by frontier models.
 
 ## Rejected items
 
@@ -32,7 +28,7 @@
 
 ## Profile coverage matrix
 
-| Node | complete | legacy | small | frontier | linters |
+| Node | complete | compact | standard | frontier | linters |
 | --- | --- | --- | --- | --- | --- |
 | `sec-root` | full | full | full | full | — |
 | `sec-http-server` | full | full | full | full | — |
@@ -59,3 +55,4 @@
 | `sec-related` | full | full | full | full | — |
 | `list-related` | full | full | full | full | — |
 | `related-skills-list` | full | full | full | full | — |
+| `model-tiers-links` | full | omit | omit | full | — |

@@ -10,17 +10,15 @@ frontmatter:
   applies_to:
     - "**/*.go"
 profile_defs:
-  legacy:
-    description: Detailed guidance for older models needing explicit reminders
+  compact:
+    description: Detailed guidance for compact models needing explicit reminders
     default_mode: full
-  small:
-    description: Compact cues for smaller models
+  standard:
+    description: Compact cues for standard models
     default_mode: cue
   frontier:
     description: Lean frontier guidance omitting absorbed Go basics
     default_mode: full
-hook_triggers:
-  - golangci-lint
 id: golang-hygiene
 title: Go hygiene
 nodes:
@@ -45,8 +43,8 @@ nodes:
                     Accept injected dependencies as parameters or struct fields rather than reading globals.
                 cue: "- **Pure core, thin shell:** Keep domain logic pure over values; isolate I/O behind small edge interfaces."
                 profile_modes:
-                  legacy: full
-                  small: cue
+                  compact: full
+                  standard: cue
                   frontier: full
                 reasons:
                   - audience: maintainer
@@ -61,8 +59,8 @@ nodes:
                     Verify concrete compliance with `var _ Interface = (*Impl)(nil)` when a type must satisfy an external contract.
                 cue: "- **Consumer-side interfaces:** Define small interfaces in the consuming package, return concrete structs, and verify with `var _ I = (*T)(nil)`."
                 profile_modes:
-                  legacy: full
-                  small: cue
+                  compact: full
+                  standard: cue
                   frontier: cue
                 citations:
                   - source_id: go-code-review-comments
@@ -81,8 +79,8 @@ nodes:
                     Reserve `init()` strictly for side-effect-free registration required by standard APIs such as SQL drivers.
                 cue: "- **No `init()` or mutable globals:** Wire dependencies explicitly in constructors instead of package-level mutable state."
                 profile_modes:
-                  legacy: full
-                  small: cue
+                  compact: full
+                  standard: cue
                   frontier: cue
                 citations:
                   - source_id: uber-go-style
@@ -101,8 +99,8 @@ nodes:
                 body: "- **Data over control flow:** Replace three or more repeated predicate branches or parallel slices with a lookup map or struct slice table."
                 cue: "- **Data over control flow:** Replace 3+ similar branches or parallel slices with a map or struct table."
                 profile_modes:
-                  legacy: full
-                  small: cue
+                  compact: full
+                  standard: cue
                   frontier: cue
               - kind: bibliographic
                 id: zero-value-and-boundary-copies
@@ -114,8 +112,8 @@ nodes:
                     Avoid pointers to interfaces and avoid embedding types in public structs when doing so leaks unintended methods.
                 cue: "- **Zero values and boundary copies:** Clone slices and maps (`slices.Clone`, `maps.Clone`) at boundaries, prefer `var s []T`, and avoid embedding types that leak methods."
                 profile_modes:
-                  legacy: full
-                  small: cue
+                  compact: full
+                  standard: cue
                   frontier: full
                 citations:
                   - source_id: effective-go
@@ -132,8 +130,8 @@ nodes:
                 body: "- **Avoid package-name stutter and grab-bag packages:** Name packages with short singular nouns (never `util`, `common`, or `helpers`), keep initialisms uniform (`userID`, `HTTPClient`), and omit the package name from exported symbols (`config.Load`, not `config.LoadConfig`)."
                 cue: "- **No stutter or grab-bag packages:** Use singular package nouns (no `util`/`common`), uniform initialisms (`userID`), and non-stuttering names (`config.Load`)."
                 profile_modes:
-                  legacy: full
-                  small: cue
+                  compact: full
+                  standard: cue
                   frontier: cue
                 citations:
                   - source_id: google-go-decisions
@@ -165,8 +163,8 @@ nodes:
                     Inspect error chains with `errors.Is` and `errors.AsType[*MyError](err)` (Go 1.26+; fall back to `errors.As` on older `go.mod` toolchains) instead of `==` or type assertions.
                 cue: "- **Inspectable error wrapping:** Wrap with `%w` (or `%v` to hide internal types), keep messages lowercase without punctuation, and match chains with `errors.Is` or `errors.AsType` (`errors.As` pre-Go 1.26)."
                 profile_modes:
-                  legacy: full
-                  small: cue
+                  compact: full
+                  standard: cue
                   frontier: full
                 citations:
                   - source_id: google-go-best-practices
@@ -183,8 +181,8 @@ nodes:
                 body: "- **Handle errors once and never panic on runtime input:** Either return an error to the caller or log and handle it at the boundary—never log and return the same error; reserve `panic` for truly unreachable programmer invariants and use `errors.Join` when combining cleanup failures."
                 cue: "- **Handle once, no runtime panic:** Return or handle an error once (never both), combine deferred close errors with `errors.Join`, and never `panic` on runtime input."
                 profile_modes:
-                  legacy: full
-                  small: cue
+                  compact: full
+                  standard: cue
                   frontier: cue
                 citations:
                   - source_id: uber-go-style
@@ -227,8 +225,8 @@ nodes:
                     Drop legacy Go <1.22 loop-variable shadow copies (`v := v`).
                 cue: "- **Modern Go stdlib:** Use `slices`, `maps`, `cmp.Or`, `strings.Cut*`, `iter.Seq`, and JSON `omitzero` (Go 1.24+); drop legacy `v := v` loop copies."
                 profile_modes:
-                  legacy: full
-                  small: cue
+                  compact: full
+                  standard: cue
                   frontier: full
                 citations:
                   - source_id: go-124-notes
@@ -252,11 +250,11 @@ nodes:
             children:
               - kind: linter_rule
                 id: lint-errcheck
-                target: golangci-lint
-                rule: errcheck
+                tool: golangci-lint
+                rule_id: golang.errcheck
                 cost_class: fast
-                scope: project
-                autofixable: false
+                scope: package
+                autofix: none
                 tags:
                   - errors
                   - correctness
@@ -275,11 +273,11 @@ nodes:
                       check-type-assertions: true
               - kind: linter_rule
                 id: lint-errorlint
-                target: golangci-lint
-                rule: errorlint
+                tool: golangci-lint
+                rule_id: golang.errorlint
                 cost_class: fast
-                scope: project
-                autofixable: true
+                scope: package
+                autofix: safe
                 tags:
                   - errors
                   - correctness
@@ -296,11 +294,11 @@ nodes:
                     - errorlint
               - kind: linter_rule
                 id: lint-nilerr
-                target: golangci-lint
-                rule: nilerr
+                tool: golangci-lint
+                rule_id: golang.nilerr
                 cost_class: fast
-                scope: project
-                autofixable: false
+                scope: package
+                autofix: none
                 tags:
                   - errors
                   - correctness
@@ -315,11 +313,11 @@ nodes:
                     - nilerr
               - kind: linter_rule
                 id: lint-nilnil
-                target: golangci-lint
-                rule: nilnil
+                tool: golangci-lint
+                rule_id: golang.nilnil
                 cost_class: fast
-                scope: project
-                autofixable: false
+                scope: package
+                autofix: none
                 tags:
                   - errors
                   - api
@@ -334,11 +332,11 @@ nodes:
                     - nilnil
               - kind: linter_rule
                 id: lint-exhaustive
-                target: golangci-lint
-                rule: exhaustive
+                tool: golangci-lint
+                rule_id: golang.exhaustive
                 cost_class: fast
-                scope: project
-                autofixable: false
+                scope: package
+                autofix: none
                 tags:
                   - correctness
                   - enums
@@ -356,11 +354,11 @@ nodes:
                       default-signifies-exhaustive: true
               - kind: linter_rule
                 id: lint-modernize
-                target: golangci-lint
-                rule: modernize
+                tool: golangci-lint
+                rule_id: golang.modernize
                 cost_class: fast
-                scope: project
-                autofixable: true
+                scope: package
+                autofix: safe
                 tags:
                   - stdlib
                   - style
@@ -377,11 +375,11 @@ nodes:
                     - modernize
               - kind: linter_rule
                 id: lint-copyloopvar
-                target: golangci-lint
-                rule: copyloopvar
+                tool: golangci-lint
+                rule_id: golang.copyloopvar
                 cost_class: fast
-                scope: file
-                autofixable: true
+                scope: package
+                autofix: safe
                 tags:
                   - style
                 skill_projection: omit
@@ -395,11 +393,11 @@ nodes:
                     - copyloopvar
               - kind: linter_rule
                 id: lint-intrange
-                target: golangci-lint
-                rule: intrange
+                tool: golangci-lint
+                rule_id: golang.intrange
                 cost_class: fast
-                scope: file
-                autofixable: true
+                scope: package
+                autofix: safe
                 tags:
                   - style
                 skill_projection: omit
@@ -413,11 +411,11 @@ nodes:
                     - intrange
               - kind: linter_rule
                 id: lint-revive
-                target: golangci-lint
-                rule: revive
+                tool: golangci-lint
+                rule_id: golang.revive
                 cost_class: fast
-                scope: project
-                autofixable: false
+                scope: package
+                autofix: none
                 tags:
                   - style
                 skill_projection: omit
@@ -431,11 +429,11 @@ nodes:
                     - revive
               - kind: linter_rule
                 id: lint-gocritic
-                target: golangci-lint
-                rule: gocritic
+                tool: golangci-lint
+                rule_id: golang.gocritic
                 cost_class: medium
-                scope: project
-                autofixable: false
+                scope: package
+                autofix: none
                 tags:
                   - correctness
                   - style
@@ -465,3 +463,11 @@ nodes:
                   - `golang-http-services`: `net/http` servers/clients, `log/slog`, `database/sql`, and `os.Root`.
                   - `golang-performance`: `pprof`, `benchstat`, escape analysis, and allocation tuning.
                   - `golang-tooling`: `go.mod`, `golangci-lint` v2, `govulncheck`, and Nix `buildGoModule`.
+              - kind: prose
+                id: model-tiers-links
+                origin: original
+                body: "- Smaller-model tiers: [model-tiers/standard.md](model-tiers/standard.md) and [model-tiers/compact.md](model-tiers/compact.md)."
+                profile_modes:
+                  compact: omit
+                  standard: omit
+                  frontier: full

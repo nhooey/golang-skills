@@ -24,15 +24,15 @@ Structured goroutine ownership, explicit cancellation causes, bounded concurrenc
 
 ## Linter-enforced invariants
 
-- **`contextcheck`** (`golangci-lint`)
+- **`golang.contextcheck`** (`golangci-lint`)
   - **Never break the context chain:** Derive child contexts from the incoming `ctx` instead of calling `context.Background()` inside request-scoped functions (use `context.WithoutCancel(ctx)` when intentionally detaching).
-- **`containedctx`** (`golangci-lint`)
+- **`golang.containedctx`** (`golangci-lint`)
   - Pass `context.Context` explicitly to methods instead of storing it in struct fields.
-- **`fatcontext`** (`golangci-lint`)
+- **`golang.fatcontext`** (`golangci-lint`)
   - **Do not reassign `ctx = context.WithValue(ctx, ...)` inside loops:** Allocate per-iteration derived contexts in a local variable so the parent chain does not grow unboundedly.
-- **`noctx`** (`golangci-lint`)
+- **`golang.noctx`** (`golangci-lint`)
   - Use context-aware constructors (`http.NewRequestWithContext`, `exec.CommandContext`, `net.Dialer.DialContext`) so I/O honors cancellation.
-- **`govet`** (`golangci-lint`)
+- **`golang.govet`** (`golangci-lint`)
   - Enable full `go vet` analyzers (including `copylocks`, `lostcancel`, and `waitgroup`) to catch synchronization bugs statically.
 
 ## Related skills
@@ -41,3 +41,4 @@ Structured goroutine ownership, explicit cancellation causes, bounded concurrenc
 - `golang-testing`: deterministic concurrency testing with `testing/synctest` and `-race`.
 - `golang-http-services`: graceful HTTP shutdown, request context propagation, and client timeouts.
 - `golang-performance`: mutex/block profiling with `pprof` and contention analysis.
+- Smaller-model tiers: [model-tiers/standard.md](model-tiers/standard.md) and [model-tiers/compact.md](model-tiers/compact.md).

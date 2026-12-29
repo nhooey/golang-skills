@@ -2,6 +2,8 @@
 
 ## Included maintainer rationale
 
+- **`absorbed-race-detector`**:
+  - **maintainer:** Basic race-detector invocation is absorbed by frontier models.
 - **`lint-containedctx`**:
   - **maintainer:** Enforced mechanically via golangci-lint containedctx.
 - **`lint-contextcheck`**:
@@ -12,12 +14,6 @@
   - **maintainer:** Enforced via golangci-lint govet with enable-all minus fieldalignment.
 - **`lint-noctx`**:
   - **maintainer:** Enforced mechanically via golangci-lint noctx.
-
-## Omitted items
-
-- **`absorbed-race-detector`** (declared `included`):
-  - **classifier:** Omitted from profile "frontier" because concept is marked model_absorbed.
-  - **maintainer:** Basic race-detector invocation is absorbed by frontier models.
 
 ## Rejected items
 
@@ -32,7 +28,7 @@
 
 ## Profile coverage matrix
 
-| Node | complete | legacy | small | frontier | linters |
+| Node | complete | compact | standard | frontier | linters |
 | --- | --- | --- | --- | --- | --- |
 | `sec-root` | full | full | full | full | — |
 | `sec-lifecycles` | full | full | full | full | — |
@@ -59,3 +55,4 @@
 | `sec-related` | full | full | full | full | — |
 | `list-related` | full | full | full | full | — |
 | `related-skills-list` | full | full | full | full | — |
+| `model-tiers-links` | full | omit | omit | full | — |

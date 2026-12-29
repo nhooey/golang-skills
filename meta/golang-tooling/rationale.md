@@ -2,16 +2,12 @@
 
 ## Included maintainer rationale
 
+- **`absorbed-go-mod-tidy`**:
+  - **maintainer:** Basic go.mod and go.sum hygiene is absorbed by frontier models.
 - **`lint-nolintlint`**:
   - **maintainer:** Enforced mechanically via golangci-lint nolintlint with require-specific and require-explanation.
 - **`lint-staticcheck-baseline`**:
   - **maintainer:** Establishes golangci-lint v2 baseline (default standard, exclusions presets, gofmt/goimports formatters, and staticcheck).
-
-## Omitted items
-
-- **`absorbed-go-mod-tidy`** (declared `included`):
-  - **classifier:** Omitted from profile "frontier" because concept is marked model_absorbed.
-  - **maintainer:** Basic go.mod and go.sum hygiene is absorbed by frontier models.
 
 ## Rejected items
 
@@ -28,7 +24,7 @@
 
 ## Profile coverage matrix
 
-| Node | complete | legacy | small | frontier | linters |
+| Node | complete | compact | standard | frontier | linters |
 | --- | --- | --- | --- | --- | --- |
 | `sec-root` | full | full | full | full | — |
 | `sec-modules-and-tools` | full | full | full | full | — |
@@ -52,3 +48,4 @@
 | `sec-related` | full | full | full | full | — |
 | `list-related` | full | full | full | full | — |
 | `related-skills-list` | full | full | full | full | — |
+| `model-tiers-links` | full | omit | omit | full | — |

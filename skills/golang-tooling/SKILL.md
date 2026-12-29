@@ -45,3 +45,4 @@ Reproducible Go module and workspace management, `golangci-lint` v2 configuratio
 - `golang-testing`: test suites, `-race`, and `usetesting` / `thelper` checks.
 - `golang-performance`: `benchstat` and `pprof` profiling workflows.
 - `nix-flakes`: flake structure, `flake-parts` partitions, `devshell`, and `treefmt-nix` conventions.
+- Smaller-model tiers: [model-tiers/standard.md](model-tiers/standard.md) and [model-tiers/compact.md](model-tiers/compact.md).

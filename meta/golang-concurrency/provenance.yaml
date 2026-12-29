@@ -257,7 +257,7 @@ author_clusters:
 first_party_frontier:
   counts:
     derived: 8
-    original: 3
+    original: 4
     untraced: 14
   derived:
     - channels-vs-mutexes
@@ -270,6 +270,7 @@ first_party_frontier:
     - waitgroup-go
   original:
     - absorbed-race-detector
+    - model-tiers-links
     - rejected-unbounded-goroutines
     - related-skills-list
   untraced:
@@ -291,18 +292,13 @@ ledgers: []
 nodes:
   - agent_reasons: []
     citation_reasons: []
-    classifier_reason:
-      audience: maintainer
-      text: Omitted from profile "frontier" because concept is marked model_absorbed.
     declared_disposition: included
-    disposition: omitted
+    disposition: included
     id: absorbed-race-detector
     kind: prose
     maintainer_reasons:
       - audience: maintainer
         text: Basic race-detector invocation is absorbed by frontier models.
-      - audience: maintainer
-        text: Omitted from profile "frontier" because concept is marked model_absorbed.
     non_included_citations: []
     origin: original
     rejected_alternatives: []
@@ -528,6 +524,16 @@ nodes:
     kind: combine
     maintainer_reasons: []
     non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: model-tiers-links
+    kind: prose
+    maintainer_reasons: []
+    non_included_citations: []
+    origin: original
     rejected_alternatives: []
   - agent_reasons: []
     citation_reasons: []

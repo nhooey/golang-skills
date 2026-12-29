@@ -10,17 +10,15 @@ frontmatter:
   applies_to:
     - "**/*_test.go"
 profile_defs:
-  legacy:
-    description: Detailed testing guidance for older models
+  compact:
+    description: Detailed testing guidance for compact models
     default_mode: full
-  small:
-    description: Compact testing cues for smaller models
+  standard:
+    description: Compact testing cues for standard models
     default_mode: cue
   frontier:
     description: Lean frontier Go testing invariants
     default_mode: full
-hook_triggers:
-  - golangci-lint
 id: golang-testing
 title: Go testing
 nodes:
@@ -47,8 +45,8 @@ nodes:
                     Prefer external test packages (`package foo_test`) when verifying public API contracts.
                 cue: "- **Direct core tests, narrow fakes:** Test pure logic with plain values, use small in-memory fakes at I/O edges instead of heavy mock frameworks, and use `package foo_test` for API tests."
                 profile_modes:
-                  legacy: full
-                  small: cue
+                  compact: full
+                  standard: cue
                   frontier: full
                 citations:
                   - source_id: google-go-decisions
@@ -64,10 +62,13 @@ nodes:
                     Mark every helper with `t.Helper()` so failure line numbers point to the caller.
                 cue: "- **Modern `testing.T` hooks:** Use `t.Context()`, `t.TempDir()`, `t.Setenv()`, `t.Chdir()`, `t.Cleanup()`, `t.ArtifactDir()`, and `t.Helper()`."
                 profile_modes:
-                  legacy: full
-                  small: cue
+                  compact: full
+                  standard: cue
                   frontier: full
                 citations:
+                  - source_id: go-testing-pkg
+                    mode: cite
+                    notes: t.TempDir(), t.Setenv(), t.Cleanup(), and t.Helper() lifecycle helpers.
                   - source_id: go-124-notes
                     mode: cite
                     notes: t.Context() and t.Chdir() added in Go 1.24.
@@ -84,8 +85,8 @@ nodes:
                     Verify suites with `go test -race -shuffle=on -count=1 ./...` to catch data races, hidden test-order coupling, and cached false greens.
                 cue: "- **Clear failures and test flags:** Format `got %v, want %v`, use `t.Error` for independent checks, and run `go test -race -shuffle=on -count=1 ./...`."
                 profile_modes:
-                  legacy: full
-                  small: cue
+                  compact: full
+                  standard: cue
                   frontier: cue
                 citations:
                   - source_id: google-go-decisions
@@ -117,8 +118,8 @@ nodes:
                     Avoid real network sockets or external files inside a bubble because OS I/O is not durably blocked.
                 cue: "- **Deterministic concurrency (`testing/synctest`):** Wrap timer/channel concurrency tests in `synctest.Test` with `synctest.Wait()` instead of wall-clock `time.Sleep`; keep external OS I/O outside bubbles."
                 profile_modes:
-                  legacy: full
-                  small: cue
+                  compact: full
+                  standard: cue
                   frontier: full
                 citations:
                   - source_id: go-synctest-pkg
@@ -144,8 +145,8 @@ nodes:
                     Keep fuzz callbacks stateless and fast so `go test -fuzz=FuzzName -fuzztime=30s` explores deep inputs cleanly.
                 cue: "- **Native fuzzing (`testing.F`):** Seed with `f.Add(...)` and verify stateless invariants (round-trip, no panic) under `go test -fuzz`."
                 profile_modes:
-                  legacy: full
-                  small: cue
+                  compact: full
+                  standard: cue
                   frontier: full
                 citations:
                   - source_id: go-fuzzing-doc
@@ -159,8 +160,8 @@ nodes:
                 body: "- **Use `for b.Loop()` in benchmarks (Go 1.24+):** Prefer `for b.Loop()` over `for range b.N` because setup and teardown outside the loop are excluded automatically and the compiler preserves loop calls without manual package-level sink variables."
                 cue: "- **Modern benchmarks:** Use `for b.Loop()` (Go 1.24+) instead of `for range b.N` and manual sink variables."
                 profile_modes:
-                  legacy: full
-                  small: cue
+                  compact: full
+                  standard: cue
                   frontier: full
                 citations:
                   - source_id: go-124-notes
@@ -184,11 +185,11 @@ nodes:
             children:
               - kind: linter_rule
                 id: lint-thelper
-                target: golangci-lint
-                rule: thelper
+                tool: golangci-lint
+                rule_id: golang.thelper
                 cost_class: fast
-                scope: file
-                autofixable: false
+                scope: package
+                autofix: none
                 tags:
                   - testing
                 skill_projection: omit
@@ -204,11 +205,11 @@ nodes:
                     - thelper
               - kind: linter_rule
                 id: lint-tparallel
-                target: golangci-lint
-                rule: tparallel
+                tool: golangci-lint
+                rule_id: golang.tparallel
                 cost_class: fast
-                scope: file
-                autofixable: false
+                scope: package
+                autofix: none
                 tags:
                   - testing
                 skill_projection: agent_reason
@@ -222,11 +223,11 @@ nodes:
                     - tparallel
               - kind: linter_rule
                 id: lint-usetesting
-                target: golangci-lint
-                rule: usetesting
+                tool: golangci-lint
+                rule_id: golang.usetesting
                 cost_class: fast
-                scope: file
-                autofixable: true
+                scope: package
+                autofix: safe
                 tags:
                   - testing
                 skill_projection: omit
@@ -263,3 +264,11 @@ nodes:
                   - `golang-concurrency`: goroutine lifecycles, `errgroup`, and cancellation causes tested under `-race` and `synctest`.
                   - `golang-performance`: analyzing benchmark runs with `benchstat` and profiling allocations with `pprof`.
                   - `golang-tooling`: configuring `golangci-lint` v2 and running checks in Nix derivations.
+              - kind: prose
+                id: model-tiers-links
+                origin: original
+                body: "- Smaller-model tiers: [model-tiers/standard.md](model-tiers/standard.md) and [model-tiers/compact.md](model-tiers/compact.md)."
+                profile_modes:
+                  compact: omit
+                  standard: omit
+                  frontier: full

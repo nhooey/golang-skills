@@ -175,7 +175,7 @@ author_clusters:
 first_party_frontier:
   counts:
     derived: 9
-    original: 4
+    original: 5
     untraced: 12
   derived:
     - http-client-hygiene
@@ -189,6 +189,7 @@ first_party_frontier:
     - structured-slog
   original:
     - absorbed-http-headers-before-write
+    - model-tiers-links
     - rejected-default-http-listen
     - rejected-sql-sprintf
     - related-skills-list
@@ -209,18 +210,13 @@ ledgers: []
 nodes:
   - agent_reasons: []
     citation_reasons: []
-    classifier_reason:
-      audience: maintainer
-      text: Omitted from profile "frontier" because concept is marked model_absorbed.
     declared_disposition: included
-    disposition: omitted
+    disposition: included
     id: absorbed-http-headers-before-write
     kind: prose
     maintainer_reasons:
       - audience: maintainer
         text: Basic net/http header ordering is absorbed by frontier models.
-      - audience: maintainer
-        text: Omitted from profile "frontier" because concept is marked model_absorbed.
     non_included_citations: []
     origin: original
     rejected_alternatives: []
@@ -407,6 +403,16 @@ nodes:
     rejected_alternatives: []
   - agent_reasons: []
     citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: model-tiers-links
+    kind: prose
+    maintainer_reasons: []
+    non_included_citations: []
+    origin: original
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
     citations:
       - mode: cite
         notes: os.Root directory-scoped filesystem operations introduced in Go 1.24.
@@ -580,13 +586,6 @@ witnesses:
     visibility: public
     witness_id: w-go-http-pkg
     work_id: go-http-pkg
-  w-go-security:
-    kind: web_doc
-    title: Go Security Documentation
-    url: https://go.dev/security/
-    visibility: public
-    witness_id: w-go-security
-    work_id: go-security-best-practices
   w-go-slog-pkg:
     kind: web_doc
     title: log/slog package documentation
@@ -615,12 +614,6 @@ works:
     title: Go standard library net/http package documentation
     url: https://pkg.go.dev/net/http
     work_id: go-http-pkg
-  go-security-best-practices:
-    authors:
-      - The Go Authors
-    title: Go Security Documentation
-    url: https://go.dev/security/
-    work_id: go-security-best-practices
   go-slog-pkg:
     authors:
       - The Go Authors

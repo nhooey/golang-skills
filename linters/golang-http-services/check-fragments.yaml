@@ -1,0 +1,69 @@
+catalog_id: golang-http-services
+checks:
+  - autofix: none
+    cost_class: fast
+    determinism: deterministic
+    fragment:
+      enable:
+        - bodyclose
+    kind: linter_rule
+    modality: deterministic
+    rule_id: golang.bodyclose
+    sandbox_safe: true
+    scope: package
+    tags:
+      - http
+      - resources
+    tool: golangci-lint
+    traces_to:
+      - http-client-hygiene
+  - autofix: none
+    cost_class: medium
+    determinism: deterministic
+    fragment:
+      enable:
+        - gosec
+    kind: linter_rule
+    modality: deterministic
+    rule_id: golang.gosec
+    sandbox_safe: true
+    scope: package
+    tags:
+      - security
+    tool: golangci-lint
+  - autofix: none
+    cost_class: fast
+    determinism: deterministic
+    fragment:
+      enable:
+        - rowserrcheck
+    kind: linter_rule
+    modality: deterministic
+    rule_id: golang.rowserrcheck
+    sandbox_safe: true
+    scope: package
+    tags:
+      - correctness
+      - sql
+    tool: golangci-lint
+    traces_to:
+      - parameterized-sql-and-rows
+  - autofix: none
+    cost_class: fast
+    determinism: deterministic
+    fragment:
+      enable:
+        - sqlclosecheck
+    kind: linter_rule
+    modality: deterministic
+    rule_id: golang.sqlclosecheck
+    sandbox_safe: true
+    scope: package
+    tags:
+      - resources
+      - sql
+    tool: golangci-lint
+    traces_to:
+      - parameterized-sql-and-rows
+provenance_ref: provenance.yaml
+schema_version: '1.0'

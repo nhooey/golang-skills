@@ -10,17 +10,15 @@ frontmatter:
   applies_to:
     - "**/*.go"
 profile_defs:
-  legacy:
-    description: Detailed concurrency rules for older models
+  compact:
+    description: Detailed concurrency rules for compact models
     default_mode: full
-  small:
-    description: Compact concurrency cues for smaller models
+  standard:
+    description: Compact concurrency cues for standard models
     default_mode: cue
   frontier:
     description: Lean frontier concurrency invariants
     default_mode: full
-hook_triggers:
-  - golangci-lint
 id: golang-concurrency
 title: Go concurrency
 nodes:
@@ -47,8 +45,8 @@ nodes:
                     Wait for spawned goroutines to finish before returning from the owning function or closing shared resources.
                 cue: "- **Own every goroutine exit:** Keep library APIs synchronous, give every goroutine a cancellation path, and wait for exit before returning."
                 profile_modes:
-                  legacy: full
-                  small: cue
+                  compact: full
+                  standard: cue
                   frontier: full
                 citations:
                   - source_id: uber-go-style
@@ -67,8 +65,8 @@ nodes:
                     Inspect `context.Cause(gctx)` inside workers to log or react to the triggering error instead of generic `context.Canceled`, and never reuse `gctx` after `g.Wait()` returns because `Wait` cancels it.
                 cue: "- **Bounded `errgroup`:** Use `errgroup.WithContext` + `SetLimit`, read `context.Cause(gctx)` in workers, and never reuse `gctx` after `g.Wait()`."
                 profile_modes:
-                  legacy: full
-                  small: cue
+                  compact: full
+                  standard: cue
                   frontier: full
                 citations:
                   - source_id: go-errgroup-pkg
@@ -89,8 +87,8 @@ nodes:
                 body: "- **Prefer `wg.Go(fn)` for non-fallible waits (Go 1.25+):** Use `sync.WaitGroup.Go` instead of manual `wg.Add(1)` / `defer wg.Done()` pairs to eliminate counter-mismatch bugs."
                 cue: "- **Use `wg.Go(fn)` (Go 1.25+):** Replace manual `wg.Add(1)` / `defer wg.Done()` pairs with `sync.WaitGroup.Go`."
                 profile_modes:
-                  legacy: full
-                  small: cue
+                  compact: full
+                  standard: cue
                   frontier: full
                 citations:
                   - source_id: go-125-notes
@@ -122,8 +120,8 @@ nodes:
                     Use `stop := context.AfterFunc(ctx, cleanup); defer stop()` to unblock resources on cancellation instead of spawning a helper goroutine waiting on `<-ctx.Done()`.
                 cue: "- **Cancellation causes and `AfterFunc`:** Propagate causes with `WithCancelCause` / `context.Cause`, and replace cleanup goroutines with `stop := context.AfterFunc(ctx, fn); defer stop()`."
                 profile_modes:
-                  legacy: full
-                  small: cue
+                  compact: full
+                  standard: cue
                   frontier: full
                 citations:
                   - source_id: go-context-pkg
@@ -137,8 +135,8 @@ nodes:
                 body: "- **Keep `context.Context` explicit and value-lean:** Pass `ctx` as the first parameter (`ctx context.Context`), always `defer cancel()` immediately after creating a cancellable context, and restrict `context.Value` to request-scoped telemetry or auth tokens keyed by unexported empty-struct types."
                 cue: "- **Context placement and keys:** Pass `ctx` first, `defer cancel()` immediately, and use unexported struct keys only for request-scoped metadata."
                 profile_modes:
-                  legacy: full
-                  small: cue
+                  compact: full
+                  standard: cue
                   frontier: cue
                 citations:
                   - source_id: google-go-decisions
@@ -162,8 +160,8 @@ nodes:
                     Size channels to zero (unbuffered) or one unless a measured bound justifies more, close channels only from the single sender, and always include `<-ctx.Done()` in blocking sends and receives.
                 cue: "- **Channels vs. mutexes:** Guard state with unexported zero-value mutexes; size channels 0 or 1, close only from the sender, and select on `<-ctx.Done()`."
                 profile_modes:
-                  legacy: full
-                  small: cue
+                  compact: full
+                  standard: cue
                   frontier: full
                 citations:
                   - source_id: uber-go-style
@@ -190,11 +188,11 @@ nodes:
             children:
               - kind: linter_rule
                 id: lint-contextcheck
-                target: golangci-lint
-                rule: contextcheck
+                tool: golangci-lint
+                rule_id: golang.contextcheck
                 cost_class: medium
-                scope: project
-                autofixable: false
+                scope: package
+                autofix: none
                 tags:
                   - concurrency
                   - context
@@ -209,11 +207,11 @@ nodes:
                     - contextcheck
               - kind: linter_rule
                 id: lint-containedctx
-                target: golangci-lint
-                rule: containedctx
+                tool: golangci-lint
+                rule_id: golang.containedctx
                 cost_class: fast
-                scope: file
-                autofixable: false
+                scope: package
+                autofix: none
                 tags:
                   - concurrency
                   - context
@@ -230,11 +228,11 @@ nodes:
                     - containedctx
               - kind: linter_rule
                 id: lint-fatcontext
-                target: golangci-lint
-                rule: fatcontext
+                tool: golangci-lint
+                rule_id: golang.fatcontext
                 cost_class: fast
-                scope: file
-                autofixable: false
+                scope: package
+                autofix: none
                 tags:
                   - concurrency
                   - context
@@ -249,11 +247,11 @@ nodes:
                     - fatcontext
               - kind: linter_rule
                 id: lint-noctx
-                target: golangci-lint
-                rule: noctx
+                tool: golangci-lint
+                rule_id: golang.noctx
                 cost_class: fast
-                scope: project
-                autofixable: false
+                scope: package
+                autofix: none
                 tags:
                   - concurrency
                   - context
@@ -268,11 +266,11 @@ nodes:
                     - noctx
               - kind: linter_rule
                 id: lint-govet-copylocks
-                target: golangci-lint
-                rule: govet
+                tool: golangci-lint
+                rule_id: golang.govet
                 cost_class: fast
-                scope: project
-                autofixable: false
+                scope: package
+                autofix: none
                 tags:
                   - concurrency
                   - correctness
@@ -308,3 +306,11 @@ nodes:
                   - `golang-testing`: deterministic concurrency testing with `testing/synctest` and `-race`.
                   - `golang-http-services`: graceful HTTP shutdown, request context propagation, and client timeouts.
                   - `golang-performance`: mutex/block profiling with `pprof` and contention analysis.
+              - kind: prose
+                id: model-tiers-links
+                origin: original
+                body: "- Smaller-model tiers: [model-tiers/standard.md](model-tiers/standard.md) and [model-tiers/compact.md](model-tiers/compact.md)."
+                profile_modes:
+                  compact: omit
+                  standard: omit
+                  frontier: full
