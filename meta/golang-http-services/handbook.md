@@ -24,13 +24,13 @@ Hardened `net/http` servers and clients, structured `log/slog` observability, pa
 
 ## Linter-enforced invariants
 
-- **`bodyclose`** (`golangci-lint`)
+- **`golang.bodyclose`** (`golangci-lint`)
   - Close every `http.Response.Body` to prevent file-descriptor and connection leaks.
-- **`sqlclosecheck`** (`golangci-lint`)
+- **`golang.sqlclosecheck`** (`golangci-lint`)
   - Close `sql.Rows` and `sql.Stmt` handles to avoid database connection pool exhaustion.
-- **`rowserrcheck`** (`golangci-lint`)
+- **`golang.rowserrcheck`** (`golangci-lint`)
   - Check `rows.Err()` after iterating `sql.Rows` so mid-stream scan/network failures are not swallowed.
-- **`gosec`** (`golangci-lint`)
+- **`golang.gosec`** (`golangci-lint`)
   - **Guard security boundaries statically:** Avoid weak crypto primitives, hardcoded secrets, unvalidated file/exec inputs, and missing TLS or HTTP timeouts.
 
 ## Related skills
@@ -39,3 +39,4 @@ Hardened `net/http` servers and clients, structured `log/slog` observability, pa
 - `golang-concurrency`: context cancellation causes, `errgroup`, and goroutine exit ownership.
 - `golang-testing`: testing HTTP handlers with `httptest` and narrow storage fakes.
 - `golang-tooling`: `govulncheck` call-graph scanning and `golangci-lint` v2 configuration.
+- Smaller-model tiers: [model-tiers/standard.md](model-tiers/standard.md) and [model-tiers/compact.md](model-tiers/compact.md).

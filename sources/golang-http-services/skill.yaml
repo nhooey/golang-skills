@@ -10,17 +10,15 @@ frontmatter:
   applies_to:
     - "**/*.go"
 profile_defs:
-  legacy:
-    description: Detailed HTTP and service boundary rules for older models
+  compact:
+    description: Detailed HTTP and service boundary rules for compact models
     default_mode: full
-  small:
-    description: Compact HTTP service cues for smaller models
+  standard:
+    description: Compact HTTP service cues for standard models
     default_mode: cue
   frontier:
     description: Lean frontier Go HTTP and boundary invariants
     default_mode: full
-hook_triggers:
-  - golangci-lint
 id: golang-http-services
 title: Go HTTP services and I/O boundaries
 nodes:
@@ -47,8 +45,8 @@ nodes:
                     Use `http.NewServeMux()` with Go 1.22+ method and wildcard patterns (`"GET /items/{id}"`, `r.PathValue("id")`) before adding a third-party router.
                 cue: "- **Explicit `http.Server` timeouts and `ServeMux`:** Set `ReadHeaderTimeout`, `ReadTimeout`, `WriteTimeout`, and `IdleTimeout` on `&http.Server{}` (never bare `http.ListenAndServe`), and use stdlib `ServeMux` method/wildcard routes."
                 profile_modes:
-                  legacy: full
-                  small: cue
+                  compact: full
+                  standard: cue
                   frontier: full
                 citations:
                   - source_id: go-http-pkg
@@ -71,8 +69,8 @@ nodes:
                     Trap `SIGINT` and `SIGTERM` via `signal.NotifyContext`, treat `errors.Is(err, http.ErrServerClosed)` as clean stop, and drain in-flight requests with `srv.Shutdown(shutdownCtx)` under a bounded deadline.
                 cue: "- **Body bounds and graceful shutdown:** Wrap `r.Body` in `http.MaxBytesReader`, trap signals with `signal.NotifyContext`, and drain with deadline-bound `srv.Shutdown(ctx)`."
                 profile_modes:
-                  legacy: full
-                  small: cue
+                  compact: full
+                  standard: cue
                   frontier: full
                 citations:
                   - source_id: go-http-pkg
@@ -111,8 +109,8 @@ nodes:
                   - **Configure dedicated `http.Client` instances and drain bodies:** Never use `http.DefaultClient` (zero timeout) in services; reuse a configured `*http.Client` with explicit `Timeout` or transport timeouts, build requests with `http.NewRequestWithContext`, and `defer resp.Body.Close()` after draining unread bytes (`io.Copy(io.Discard, io.LimitReader(resp.Body, ...))`) so HTTP/1.1 keep-alive connections return to the pool.
                 cue: "- **Dedicated `http.Client` and body draining:** Reuse a configured `*http.Client` with timeouts, use `http.NewRequestWithContext`, and drain + close `resp.Body`."
                 profile_modes:
-                  legacy: full
-                  small: cue
+                  compact: full
+                  standard: cue
                   frontier: full
                 citations:
                   - source_id: go-http-pkg
@@ -128,8 +126,8 @@ nodes:
                     Inject `*slog.Logger` rather than mutating global logger state inside libraries.
                 cue: "- **Structured `log/slog`:** Inject `*slog.Logger`, use `*Context` methods with typed attributes, and keep secrets out of logs."
                 profile_modes:
-                  legacy: full
-                  small: cue
+                  compact: full
+                  standard: cue
                   frontier: cue
                 citations:
                   - source_id: go-slog-pkg
@@ -151,8 +149,8 @@ nodes:
                 body: "- **Jail untrusted file paths with `os.OpenRoot` / `os.Root` (Go 1.24+):** Scope user-supplied relative paths through an `*os.Root` instead of manual `filepath.Clean` + `strings.HasPrefix` checks so `..` segments and symlinks cannot escape the directory tree."
                 cue: "- **Prevent path traversal with `os.Root` (Go 1.24+):** Open untrusted paths via `os.OpenRoot` rather than manual `filepath.Clean` prefix checks."
                 profile_modes:
-                  legacy: full
-                  small: cue
+                  compact: full
+                  standard: cue
                   frontier: full
                 citations:
                   - source_id: go-124-notes
@@ -168,8 +166,8 @@ nodes:
                     Always `defer rows.Close()` immediately after checking the query error and check `rows.Err()` after the `rows.Next()` loop finishes.
                 cue: "- **Safe `database/sql`:** Always use placeholder parameters with `*Context` methods, `defer rows.Close()`, and check `rows.Err()` after iteration."
                 profile_modes:
-                  legacy: full
-                  small: cue
+                  compact: full
+                  standard: cue
                   frontier: full
                 citations:
                   - source_id: go-sql-pkg
@@ -193,11 +191,11 @@ nodes:
             children:
               - kind: linter_rule
                 id: lint-bodyclose
-                target: golangci-lint
-                rule: bodyclose
+                tool: golangci-lint
+                rule_id: golang.bodyclose
                 cost_class: fast
-                scope: project
-                autofixable: false
+                scope: package
+                autofix: none
                 tags:
                   - http
                   - resources
@@ -214,11 +212,11 @@ nodes:
                     - bodyclose
               - kind: linter_rule
                 id: lint-sqlclosecheck
-                target: golangci-lint
-                rule: sqlclosecheck
+                tool: golangci-lint
+                rule_id: golang.sqlclosecheck
                 cost_class: fast
-                scope: project
-                autofixable: false
+                scope: package
+                autofix: none
                 tags:
                   - sql
                   - resources
@@ -235,11 +233,11 @@ nodes:
                     - sqlclosecheck
               - kind: linter_rule
                 id: lint-rowserrcheck
-                target: golangci-lint
-                rule: rowserrcheck
+                tool: golangci-lint
+                rule_id: golang.rowserrcheck
                 cost_class: fast
-                scope: project
-                autofixable: false
+                scope: package
+                autofix: none
                 tags:
                   - sql
                   - correctness
@@ -256,11 +254,11 @@ nodes:
                     - rowserrcheck
               - kind: linter_rule
                 id: lint-gosec
-                target: golangci-lint
-                rule: gosec
+                tool: golangci-lint
+                rule_id: golang.gosec
                 cost_class: medium
-                scope: project
-                autofixable: false
+                scope: package
+                autofix: none
                 tags:
                   - security
                 skill_projection: agent_reason
@@ -288,3 +286,11 @@ nodes:
                   - `golang-concurrency`: context cancellation causes, `errgroup`, and goroutine exit ownership.
                   - `golang-testing`: testing HTTP handlers with `httptest` and narrow storage fakes.
                   - `golang-tooling`: `govulncheck` call-graph scanning and `golangci-lint` v2 configuration.
+              - kind: prose
+                id: model-tiers-links
+                origin: original
+                body: "- Smaller-model tiers: [model-tiers/standard.md](model-tiers/standard.md) and [model-tiers/compact.md](model-tiers/compact.md)."
+                profile_modes:
+                  compact: omit
+                  standard: omit
+                  frontier: full

@@ -1,0 +1,54 @@
+catalog_id: golang-tooling
+checks:
+  - autofix: none
+    cost_class: fast
+    determinism: deterministic
+    fragment:
+      enable:
+        - nolintlint
+      settings:
+        nolintlint:
+          require-explanation: true
+          require-specific: true
+    kind: linter_rule
+    modality: deterministic
+    rule_id: golang.nolintlint
+    sandbox_safe: true
+    scope: package
+    tags:
+      - hygiene
+      - tooling
+    tool: golangci-lint
+    traces_to:
+      - golangci-lint-v2-schema
+  - autofix: none
+    cost_class: fast
+    determinism: deterministic
+    fragment:
+      default: standard
+      enable:
+        - staticcheck
+      exclusions:
+        presets:
+          - common-false-positives
+          - std-error-handling
+      formatters:
+        enable:
+          - gofmt
+          - goimports
+        settings:
+          gofmt:
+            simplify: true
+    kind: linter_rule
+    modality: deterministic
+    rule_id: golang.staticcheck
+    sandbox_safe: true
+    scope: package
+    tags:
+      - baseline
+      - tooling
+    tool: golangci-lint
+    traces_to:
+      - golangci-lint-v2-schema
+provenance_ref: provenance.yaml
+schema_version: '1.0'

@@ -254,7 +254,7 @@ author_clusters:
 first_party_frontier:
   counts:
     derived: 6
-    original: 3
+    original: 4
     untraced: 10
   derived:
     - benchstat-workflow
@@ -265,6 +265,7 @@ first_party_frontier:
     - pprof-and-trace
   original:
     - absorbed-string-concat-loop
+    - model-tiers-links
     - rejected-unmeasured-unsafe
     - related-skills-list
   untraced:
@@ -282,18 +283,13 @@ ledgers: []
 nodes:
   - agent_reasons: []
     citation_reasons: []
-    classifier_reason:
-      audience: maintainer
-      text: Omitted from profile "frontier" because concept is marked model_absorbed.
     declared_disposition: included
-    disposition: omitted
+    disposition: included
     id: absorbed-string-concat-loop
     kind: prose
     maintainer_reasons:
       - audience: maintainer
         text: Basic string-concatenation loop avoidance is absorbed by frontier models.
-      - audience: maintainer
-        text: Omitted from profile "frontier" because concept is marked model_absorbed.
     non_included_citations: []
     origin: original
     rejected_alternatives: []
@@ -472,6 +468,16 @@ nodes:
     kind: combine
     maintainer_reasons: []
     non_included_citations: []
+    rejected_alternatives: []
+  - agent_reasons: []
+    citation_reasons: []
+    declared_disposition: included
+    disposition: included
+    id: model-tiers-links
+    kind: prose
+    maintainer_reasons: []
+    non_included_citations: []
+    origin: original
     rejected_alternatives: []
   - agent_reasons: []
     citation_reasons: []

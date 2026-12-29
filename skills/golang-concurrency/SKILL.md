@@ -44,3 +44,4 @@ Structured goroutine ownership, explicit cancellation causes, bounded concurrenc
 - `golang-testing`: deterministic concurrency testing with `testing/synctest` and `-race`.
 - `golang-http-services`: graceful HTTP shutdown, request context propagation, and client timeouts.
 - `golang-performance`: mutex/block profiling with `pprof` and contention analysis.
+- Smaller-model tiers: [model-tiers/standard.md](model-tiers/standard.md) and [model-tiers/compact.md](model-tiers/compact.md).

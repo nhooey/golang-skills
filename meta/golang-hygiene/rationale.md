@@ -2,6 +2,10 @@
 
 ## Included maintainer rationale
 
+- **`absorbed-basic-err-check`**:
+  - **maintainer:** Standard Go guard-clause idiom absorbed by frontier models.
+- **`absorbed-gofmt-and-loopvar`**:
+  - **maintainer:** Absorbed baseline formatting and Go 1.22 loop semantics.
 - **`lint-copyloopvar`**:
   - **maintainer:** Enforced mechanically via golangci-lint copyloopvar.
 - **`lint-errcheck`**:
@@ -25,15 +29,6 @@
 - **`pure-core-thin-shell`**:
   - **maintainer:** Keeps unit tests fast and deterministic without mocks or global overrides.
 
-## Omitted items
-
-- **`absorbed-basic-err-check`** (declared `included`):
-  - **classifier:** Omitted from profile "frontier" because concept is marked model_absorbed.
-  - **maintainer:** Standard Go guard-clause idiom absorbed by frontier models.
-- **`absorbed-gofmt-and-loopvar`** (declared `included`):
-  - **classifier:** Omitted from profile "frontier" because concept is marked model_absorbed.
-  - **maintainer:** Absorbed baseline formatting and Go 1.22 loop semantics.
-
 ## Rejected items
 
 - **`rejected-init-io`**:
@@ -49,7 +44,7 @@
 
 ## Profile coverage matrix
 
-| Node | complete | legacy | small | frontier | linters |
+| Node | complete | compact | standard | frontier | linters |
 | --- | --- | --- | --- | --- | --- |
 | `sec-root` | full | full | full | full | — |
 | `sec-architecture` | full | full | full | full | — |
@@ -86,3 +81,4 @@
 | `sec-related` | full | full | full | full | — |
 | `list-related` | full | full | full | full | — |
 | `related-skills-list` | full | full | full | full | — |
+| `model-tiers-links` | full | omit | omit | full | — |

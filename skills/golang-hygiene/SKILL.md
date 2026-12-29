@@ -49,3 +49,4 @@ Idiomatic Go design grounded in a pure core over explicit values, narrow consume
 - `golang-http-services`: `net/http` servers/clients, `log/slog`, `database/sql`, and `os.Root`.
 - `golang-performance`: `pprof`, `benchstat`, escape analysis, and allocation tuning.
 - `golang-tooling`: `go.mod`, `golangci-lint` v2, `govulncheck`, and Nix `buildGoModule`.
+- Smaller-model tiers: [model-tiers/standard.md](model-tiers/standard.md) and [model-tiers/compact.md](model-tiers/compact.md).

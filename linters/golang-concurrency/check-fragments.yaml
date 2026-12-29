@@ -1,0 +1,88 @@
+catalog_id: golang-concurrency
+checks:
+  - autofix: none
+    cost_class: fast
+    determinism: deterministic
+    fragment:
+      enable:
+        - containedctx
+    kind: linter_rule
+    modality: deterministic
+    rule_id: golang.containedctx
+    sandbox_safe: true
+    scope: package
+    tags:
+      - concurrency
+      - context
+    tool: golangci-lint
+    traces_to:
+      - context-first-arg-no-values
+  - autofix: none
+    cost_class: medium
+    determinism: deterministic
+    fragment:
+      enable:
+        - contextcheck
+    kind: linter_rule
+    modality: deterministic
+    rule_id: golang.contextcheck
+    sandbox_safe: true
+    scope: package
+    tags:
+      - concurrency
+      - context
+    tool: golangci-lint
+  - autofix: none
+    cost_class: fast
+    determinism: deterministic
+    fragment:
+      enable:
+        - fatcontext
+    kind: linter_rule
+    modality: deterministic
+    rule_id: golang.fatcontext
+    sandbox_safe: true
+    scope: package
+    tags:
+      - concurrency
+      - context
+    tool: golangci-lint
+  - autofix: none
+    cost_class: fast
+    determinism: deterministic
+    fragment:
+      enable:
+        - govet
+      settings:
+        govet:
+          disable:
+            - fieldalignment
+          enable-all: true
+    kind: linter_rule
+    modality: deterministic
+    rule_id: golang.govet
+    sandbox_safe: true
+    scope: package
+    tags:
+      - concurrency
+      - correctness
+    tool: golangci-lint
+    traces_to:
+      - channels-vs-mutexes
+  - autofix: none
+    cost_class: fast
+    determinism: deterministic
+    fragment:
+      enable:
+        - noctx
+    kind: linter_rule
+    modality: deterministic
+    rule_id: golang.noctx
+    sandbox_safe: true
+    scope: package
+    tags:
+      - concurrency
+      - context
+    tool: golangci-lint
+provenance_ref: provenance.yaml
+schema_version: '1.0'

@@ -1,0 +1,58 @@
+catalog_id: golang-performance
+checks:
+  - autofix: none
+    cost_class: fast
+    determinism: deterministic
+    fragment:
+      enable:
+        - makezero
+    kind: linter_rule
+    modality: deterministic
+    rule_id: golang.makezero
+    sandbox_safe: true
+    scope: package
+    tags:
+      - allocations
+      - correctness
+    tool: golangci-lint
+  - autofix: safe
+    cost_class: fast
+    determinism: deterministic
+    fragment:
+      enable:
+        - perfsprint
+    kind: linter_rule
+    modality: deterministic
+    rule_id: golang.perfsprint
+    sandbox_safe: true
+    scope: package
+    tags:
+      - allocations
+      - performance
+    tool: golangci-lint
+    traces_to:
+      - escape-analysis-and-buffers
+  - autofix: none
+    cost_class: fast
+    determinism: deterministic
+    fragment:
+      enable:
+        - prealloc
+      settings:
+        prealloc:
+          for-loops: false
+          range-loops: true
+          simple: true
+    kind: linter_rule
+    modality: deterministic
+    rule_id: golang.prealloc
+    sandbox_safe: true
+    scope: package
+    tags:
+      - allocations
+      - performance
+    tool: golangci-lint
+    traces_to:
+      - escape-analysis-and-buffers
+provenance_ref: provenance.yaml
+schema_version: '1.0'

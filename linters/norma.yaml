@@ -1,0 +1,15 @@
+schema_version: "1.0"
+catalogs:
+  - id: golang-skills
+    path: check-fragments.yaml
+targets:
+  harnesses: []
+  forge: local-nix
+  git_runner: lefthook
+defaults:
+  on_capability_gap: degrade_to_advisory
+rules:
+  golang.gosec:
+    stages:
+      - pre-push
+      - nix-check

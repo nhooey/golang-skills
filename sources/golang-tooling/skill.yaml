@@ -14,17 +14,15 @@ frontmatter:
     - "**/.golangci.yml"
     - "**/*.nix"
 profile_defs:
-  legacy:
-    description: Detailed Go tooling and Nix build rules for older models
+  compact:
+    description: Detailed Go tooling and Nix build rules for compact models
     default_mode: full
-  small:
-    description: Compact tooling cues for smaller models
+  standard:
+    description: Compact tooling cues for standard models
     default_mode: cue
   frontier:
     description: Lean frontier Go tooling invariants
     default_mode: full
-hook_triggers:
-  - golangci-lint
 id: golang-tooling
 title: Go tooling, linting, and Nix packaging
 nodes:
@@ -51,8 +49,8 @@ nodes:
                     Keep non-Go tools in your Nix dev shell rather than `go.mod`.
                 cue: "- **Use `go.mod` `tool` directives (Go 1.24+):** Add Go tools with `go get -tool` and run via `go tool` (including `//go:generate`) instead of `tools.go` or global `go install`."
                 profile_modes:
-                  legacy: full
-                  small: cue
+                  compact: full
+                  standard: cue
                   frontier: full
                 citations:
                   - source_id: go-124-notes
@@ -73,8 +71,8 @@ nodes:
                 body: "- **Scope `go.work` intentionally:** Commit `go.work` only in tightly coupled multi-module monorepos where every contributor shares the same module layout; keep ad-hoc cross-repo `go.work` files untracked and gitignored."
                 cue: "- **`go.work` discipline:** Commit `go.work` only for coupled monorepos; gitignore ad-hoc local workspaces."
                 profile_modes:
-                  legacy: full
-                  small: cue
+                  compact: full
+                  standard: cue
                   frontier: cue
                 citations:
                   - source_id: go-modules-ref
@@ -106,8 +104,8 @@ nodes:
                     Run `golangci-lint migrate` when upgrading existing v1 configs.
                 cue: "- **`golangci-lint` v2 schema:** Set `version: \"2\"`, `linters.default: standard`, `linters.exclusions.presets`, top-level `formatters`, and `run.relative-path-mode: cfg` (no v1 `disable-all`)."
                 profile_modes:
-                  legacy: full
-                  small: cue
+                  compact: full
+                  standard: cue
                   frontier: full
                 citations:
                   - source_id: golangci-lint-v2
@@ -123,8 +121,8 @@ nodes:
                     Use `go fix` / `modernize` analyzers to adopt newer Go standard library APIs mechanically.
                 cue: "- **Static + reachability gates:** Run `go vet ./...`, `govulncheck ./...` (call-graph reachability), and `modernize` checks."
                 profile_modes:
-                  legacy: full
-                  small: cue
+                  compact: full
+                  standard: cue
                   frontier: cue
                 citations:
                   - source_id: govulncheck-docs
@@ -164,8 +162,8 @@ nodes:
                     Keep compiled repo packages out of `devShells.default` so `nix develop` stays instant across edits.
                 cue: "- **Nix `buildGoModule` hygiene:** Pin `subPackages`, `proxyVendor = true` + `vendorHash`, `env.CGO_ENABLED = 0` for pure Go, `ldflags = [ \"-s\" \"-w\" ]`, and `-trimpath`; keep repo binaries out of `devShells.default`."
                 profile_modes:
-                  legacy: full
-                  small: cue
+                  compact: full
+                  standard: cue
                   frontier: full
                 citations:
                   - source_id: nixpkgs-go-manual
@@ -181,11 +179,11 @@ nodes:
             children:
               - kind: linter_rule
                 id: lint-staticcheck-baseline
-                target: golangci-lint
-                rule: staticcheck
+                tool: golangci-lint
+                rule_id: golang.staticcheck
                 cost_class: fast
-                scope: project
-                autofixable: false
+                scope: package
+                autofix: none
                 tags:
                   - tooling
                   - baseline
@@ -201,22 +199,24 @@ nodes:
                   default: standard
                   enable:
                     - staticcheck
-                  exclusions_presets:
-                    - common-false-positives
-                    - std-error-handling
-                  formatters_enable:
-                    - gofmt
-                    - goimports
-                  formatters_settings:
-                    gofmt:
-                      simplify: true
+                  exclusions:
+                    presets:
+                      - common-false-positives
+                      - std-error-handling
+                  formatters:
+                    enable:
+                      - gofmt
+                      - goimports
+                    settings:
+                      gofmt:
+                        simplify: true
               - kind: linter_rule
                 id: lint-nolintlint
-                target: golangci-lint
-                rule: nolintlint
+                tool: golangci-lint
+                rule_id: golang.nolintlint
                 cost_class: fast
-                scope: file
-                autofixable: false
+                scope: package
+                autofix: none
                 tags:
                   - tooling
                   - hygiene
@@ -251,3 +251,11 @@ nodes:
                   - `golang-testing`: test suites, `-race`, and `usetesting` / `thelper` checks.
                   - `golang-performance`: `benchstat` and `pprof` profiling workflows.
                   - `nix-flakes`: flake structure, `flake-parts` partitions, `devshell`, and `treefmt-nix` conventions.
+              - kind: prose
+                id: model-tiers-links
+                origin: original
+                body: "- Smaller-model tiers: [model-tiers/standard.md](model-tiers/standard.md) and [model-tiers/compact.md](model-tiers/compact.md)."
+                profile_modes:
+                  compact: omit
+                  standard: omit
+                  frontier: full

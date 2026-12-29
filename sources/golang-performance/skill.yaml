@@ -10,17 +10,15 @@ frontmatter:
   applies_to:
     - "**/*.go"
 profile_defs:
-  legacy:
-    description: Detailed performance profiling workflow for older models
+  compact:
+    description: Detailed performance profiling workflow for compact models
     default_mode: full
-  small:
-    description: Compact performance cues for smaller models
+  standard:
+    description: Compact performance cues for standard models
     default_mode: cue
   frontier:
     description: Lean frontier Go performance invariants
     default_mode: full
-hook_triggers:
-  - golangci-lint
 id: golang-performance
 title: Go performance and profiling
 nodes:
@@ -47,8 +45,8 @@ nodes:
                     Keep an optimization only when `ns/op`, `B/op`, or `allocs/op` shows a statistically significant win rather than noise (`~`).
                 cue: "- **Statistically validate with `benchstat`:** Compare `-benchmem -count=10` runs before and after with `benchstat`; revert changes that lack a significant win."
                 profile_modes:
-                  legacy: full
-                  small: cue
+                  compact: full
+                  standard: cue
                   frontier: full
                 citations:
                   - source_id: go-benchstat
@@ -71,8 +69,8 @@ nodes:
                     Never expose `net/http/pprof` on a public listener; bind debug endpoints to loopback only.
                 cue: "- **Match profile to symptom:** Use `pprof` (`alloc_objects`/`alloc_space` for GC churn, `mutex`/`block` for contention, `trace` for scheduler stalls) and bind `net/http/pprof` to loopback only."
                 profile_modes:
-                  legacy: full
-                  small: cue
+                  compact: full
+                  standard: cue
                   frontier: full
                 citations:
                   - source_id: go-diagnostics
@@ -104,8 +102,8 @@ nodes:
                     Prefer `strconv` over `fmt.Sprintf`, reuse buffers via `strings.Builder` or `bytes.Buffer`, and reach for `sync.Pool` only for measured high-churn allocations—always resetting pooled values before `Put` and dropping oversized buffers.
                 cue: "- **Control escapes and buffers:** Inspect `go build -gcflags=\"-m\"`, use `strconv` and `strings.Builder` on hot paths, and restrict `sync.Pool` to measured high-churn buffers (reset before `Put`)."
                 profile_modes:
-                  legacy: full
-                  small: cue
+                  compact: full
+                  standard: cue
                   frontier: full
                 citations:
                   - source_id: uber-go-style
@@ -121,8 +119,8 @@ nodes:
                     Set `GOMEMLIMIT` in memory-constrained containers (leaving headroom for non-heap memory) and adjust `GOGC` only with live heap/CPU telemetry; rely on Go 1.24+ Swiss Table maps and Go 1.25-1.26 small-object allocator improvements instead of hand-rolling custom hash tables.
                 cue: "- **Lower GC scan cost and tune carefully:** Prefer pointer-free `[]T` slices, set container `GOMEMLIMIT` with headroom, and rely on modern Go 1.24-1.26 map/runtime optimizations."
                 profile_modes:
-                  legacy: full
-                  small: cue
+                  compact: full
+                  standard: cue
                   frontier: full
                 citations:
                   - source_id: go-gc-guide
@@ -152,11 +150,11 @@ nodes:
             children:
               - kind: linter_rule
                 id: lint-prealloc
-                target: golangci-lint
-                rule: prealloc
+                tool: golangci-lint
+                rule_id: golang.prealloc
                 cost_class: fast
-                scope: file
-                autofixable: false
+                scope: package
+                autofix: none
                 tags:
                   - performance
                   - allocations
@@ -178,11 +176,11 @@ nodes:
                       simple: true
               - kind: linter_rule
                 id: lint-perfsprint
-                target: golangci-lint
-                rule: perfsprint
+                tool: golangci-lint
+                rule_id: golang.perfsprint
                 cost_class: fast
-                scope: file
-                autofixable: true
+                scope: package
+                autofix: safe
                 tags:
                   - performance
                   - allocations
@@ -199,11 +197,11 @@ nodes:
                     - perfsprint
               - kind: linter_rule
                 id: lint-makezero
-                target: golangci-lint
-                rule: makezero
+                tool: golangci-lint
+                rule_id: golang.makezero
                 cost_class: fast
-                scope: file
-                autofixable: false
+                scope: package
+                autofix: none
                 tags:
                   - correctness
                   - allocations
@@ -232,3 +230,11 @@ nodes:
                   - `golang-concurrency`: diagnosing lock contention and goroutine fan-out overhead.
                   - `golang-hygiene`: value semantics, boundary copies, and zero-value data design.
                   - `golang-tooling`: `golangci-lint` v2 performance linters and build flags.
+              - kind: prose
+                id: model-tiers-links
+                origin: original
+                body: "- Smaller-model tiers: [model-tiers/standard.md](model-tiers/standard.md) and [model-tiers/compact.md](model-tiers/compact.md)."
+                profile_modes:
+                  compact: omit
+                  standard: omit
+                  frontier: full

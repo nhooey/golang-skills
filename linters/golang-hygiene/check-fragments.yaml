@@ -1,0 +1,162 @@
+catalog_id: golang-hygiene
+checks:
+  - autofix: safe
+    cost_class: fast
+    determinism: deterministic
+    fragment:
+      enable:
+        - copyloopvar
+    kind: linter_rule
+    modality: deterministic
+    rule_id: golang.copyloopvar
+    sandbox_safe: true
+    scope: package
+    tags:
+      - style
+    tool: golangci-lint
+  - autofix: none
+    cost_class: fast
+    determinism: deterministic
+    fragment:
+      enable:
+        - errcheck
+      settings:
+        errcheck:
+          check-blank: true
+          check-type-assertions: true
+    kind: linter_rule
+    modality: deterministic
+    rule_id: golang.errcheck
+    sandbox_safe: true
+    scope: package
+    tags:
+      - correctness
+      - errors
+    tool: golangci-lint
+  - autofix: safe
+    cost_class: fast
+    determinism: deterministic
+    fragment:
+      enable:
+        - errorlint
+    kind: linter_rule
+    modality: deterministic
+    rule_id: golang.errorlint
+    sandbox_safe: true
+    scope: package
+    tags:
+      - correctness
+      - errors
+    tool: golangci-lint
+    traces_to:
+      - wrap-and-inspect-errors
+  - autofix: none
+    cost_class: fast
+    determinism: deterministic
+    fragment:
+      enable:
+        - exhaustive
+      settings:
+        exhaustive:
+          default-signifies-exhaustive: true
+    kind: linter_rule
+    modality: deterministic
+    rule_id: golang.exhaustive
+    sandbox_safe: true
+    scope: package
+    tags:
+      - correctness
+      - enums
+    tool: golangci-lint
+  - autofix: none
+    cost_class: medium
+    determinism: deterministic
+    fragment:
+      enable:
+        - gocritic
+    kind: linter_rule
+    modality: deterministic
+    rule_id: golang.gocritic
+    sandbox_safe: true
+    scope: package
+    tags:
+      - correctness
+      - style
+    tool: golangci-lint
+  - autofix: safe
+    cost_class: fast
+    determinism: deterministic
+    fragment:
+      enable:
+        - intrange
+    kind: linter_rule
+    modality: deterministic
+    rule_id: golang.intrange
+    sandbox_safe: true
+    scope: package
+    tags:
+      - style
+    tool: golangci-lint
+  - autofix: safe
+    cost_class: fast
+    determinism: deterministic
+    fragment:
+      enable:
+        - modernize
+    kind: linter_rule
+    modality: deterministic
+    rule_id: golang.modernize
+    sandbox_safe: true
+    scope: package
+    tags:
+      - stdlib
+      - style
+    tool: golangci-lint
+    traces_to:
+      - modern-stdlib-helpers
+  - autofix: none
+    cost_class: fast
+    determinism: deterministic
+    fragment:
+      enable:
+        - nilerr
+    kind: linter_rule
+    modality: deterministic
+    rule_id: golang.nilerr
+    sandbox_safe: true
+    scope: package
+    tags:
+      - correctness
+      - errors
+    tool: golangci-lint
+  - autofix: none
+    cost_class: fast
+    determinism: deterministic
+    fragment:
+      enable:
+        - nilnil
+    kind: linter_rule
+    modality: deterministic
+    rule_id: golang.nilnil
+    sandbox_safe: true
+    scope: package
+    tags:
+      - api
+      - errors
+    tool: golangci-lint
+  - autofix: none
+    cost_class: fast
+    determinism: deterministic
+    fragment:
+      enable:
+        - revive
+    kind: linter_rule
+    modality: deterministic
+    rule_id: golang.revive
+    sandbox_safe: true
+    scope: package
+    tags:
+      - style
+    tool: golangci-lint
+provenance_ref: provenance.yaml
+schema_version: '1.0'

@@ -2,18 +2,14 @@
 
 ## Included maintainer rationale
 
+- **`absorbed-string-concat-loop`**:
+  - **maintainer:** Basic string-concatenation loop avoidance is absorbed by frontier models.
 - **`lint-makezero`**:
   - **maintainer:** Enforced mechanically via golangci-lint makezero.
 - **`lint-perfsprint`**:
   - **maintainer:** Enforced mechanically via golangci-lint perfsprint.
 - **`lint-prealloc`**:
   - **maintainer:** Enforced mechanically via golangci-lint prealloc.
-
-## Omitted items
-
-- **`absorbed-string-concat-loop`** (declared `included`):
-  - **classifier:** Omitted from profile "frontier" because concept is marked model_absorbed.
-  - **maintainer:** Basic string-concatenation loop avoidance is absorbed by frontier models.
 
 ## Rejected items
 
@@ -28,7 +24,7 @@
 
 ## Profile coverage matrix
 
-| Node | complete | legacy | small | frontier | linters |
+| Node | complete | compact | standard | frontier | linters |
 | --- | --- | --- | --- | --- | --- |
 | `sec-root` | full | full | full | full | — |
 | `sec-measure` | full | full | full | full | — |
@@ -49,3 +45,4 @@
 | `sec-related` | full | full | full | full | — |
 | `list-related` | full | full | full | full | — |
 | `related-skills-list` | full | full | full | full | — |
+| `model-tiers-links` | full | omit | omit | full | — |

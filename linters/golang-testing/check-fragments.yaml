@@ -1,0 +1,57 @@
+catalog_id: golang-testing
+checks:
+  - autofix: none
+    cost_class: fast
+    determinism: deterministic
+    fragment:
+      enable:
+        - thelper
+    kind: linter_rule
+    modality: deterministic
+    rule_id: golang.thelper
+    sandbox_safe: true
+    scope: package
+    tags:
+      - testing
+    tool: golangci-lint
+    traces_to:
+      - modern-testing-helpers
+  - autofix: none
+    cost_class: fast
+    determinism: deterministic
+    fragment:
+      enable:
+        - tparallel
+    kind: linter_rule
+    modality: deterministic
+    rule_id: golang.tparallel
+    sandbox_safe: true
+    scope: package
+    tags:
+      - testing
+    tool: golangci-lint
+  - autofix: safe
+    cost_class: fast
+    determinism: deterministic
+    fragment:
+      enable:
+        - usetesting
+      settings:
+        usetesting:
+          context-background: true
+          context-todo: true
+          os-chdir: true
+          os-setenv: true
+          os-temp-dir: true
+    kind: linter_rule
+    modality: deterministic
+    rule_id: golang.usetesting
+    sandbox_safe: true
+    scope: package
+    tags:
+      - testing
+    tool: golangci-lint
+    traces_to:
+      - modern-testing-helpers
+provenance_ref: provenance.yaml
+schema_version: '1.0'

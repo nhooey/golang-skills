@@ -38,3 +38,4 @@ Measurement-driven Go optimization using `benchstat`, `pprof`, escape analysis, 
 - `golang-concurrency`: diagnosing lock contention and goroutine fan-out overhead.
 - `golang-hygiene`: value semantics, boundary copies, and zero-value data design.
 - `golang-tooling`: `golangci-lint` v2 performance linters and build flags.
+- Smaller-model tiers: [model-tiers/standard.md](model-tiers/standard.md) and [model-tiers/compact.md](model-tiers/compact.md).

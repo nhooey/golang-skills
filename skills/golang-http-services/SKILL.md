@@ -42,3 +42,4 @@ Hardened `net/http` servers and clients, structured `log/slog` observability, pa
 - `golang-concurrency`: context cancellation causes, `errgroup`, and goroutine exit ownership.
 - `golang-testing`: testing HTTP handlers with `httptest` and narrow storage fakes.
 - `golang-tooling`: `govulncheck` call-graph scanning and `golangci-lint` v2 configuration.
+- Smaller-model tiers: [model-tiers/standard.md](model-tiers/standard.md) and [model-tiers/compact.md](model-tiers/compact.md).

@@ -25,12 +25,6 @@ works:
       - The Go Authors
     year: 2025
     url: https://go.dev/doc/go1.24
-  go-security-best-practices:
-    work_id: go-security-best-practices
-    title: Go Security Documentation
-    authors:
-      - The Go Authors
-    url: https://go.dev/security/
 sources:
   go-http-pkg:
     witness:
@@ -63,12 +57,4 @@ sources:
       work_id: go-124-release-notes
       url: https://go.dev/doc/go1.24
       title: Go 1.24 Release Notes
-      visibility: public
-  go-security:
-    witness:
-      witness_id: w-go-security
-      kind: web_doc
-      work_id: go-security-best-practices
-      url: https://go.dev/security/
-      title: Go Security Documentation
       visibility: public

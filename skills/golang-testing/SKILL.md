@@ -40,3 +40,4 @@ Deterministic Go tests using table-driven subtests, modern `testing` lifecycle h
 - `golang-concurrency`: goroutine lifecycles, `errgroup`, and cancellation causes tested under `-race` and `synctest`.
 - `golang-performance`: analyzing benchmark runs with `benchstat` and profiling allocations with `pprof`.
 - `golang-tooling`: configuring `golangci-lint` v2 and running checks in Nix derivations.
+- Smaller-model tiers: [model-tiers/standard.md](model-tiers/standard.md) and [model-tiers/compact.md](model-tiers/compact.md).
