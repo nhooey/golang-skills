@@ -24,13 +24,15 @@
       perSkillPackages = builtins.filter (name: pkgs.lib.hasPrefix "agent-skill-nhooey-golang-" name) (
         builtins.attrNames self.packages.${system}
       );
+      aggregateCheckFragments = allSkills.passthru.checkFragmentsBySkill;
+      expectedSkillNames = map (pkgs.lib.removePrefix "agent-skill-nhooey-") perSkillPackages;
     in
     {
       # Build every skill package and the aggregate under `nix flake check`,
       # alongside mechanical skill checks (layout, descriptions, lint, shipped
       # links, startup token budget, public leak guard, lock deduplication,
       # `.agents/skills.yaml` schema validation, compiled parity, and
-      # `passthru.checkFragments` integrity).
+      # `passthru.checkFragments` / `checkFragmentsBySkill` integrity).
       checks = removeAttrs self.packages.${system} [ "default" ] // {
         compiled-skills-parity =
           pkgs.runCommand "compiled-skills-parity"
@@ -42,7 +44,6 @@
                 pkgs.diffutils
                 pkgs.golangci-lint
                 pkgs.yamlfmt
-                pkgs.yq-go
               ];
               NORMA_HARNESS_SPECS = "${normaHarnessSpecs}";
               NORMA_SCHEMAS = "${normaSchemas}";
@@ -52,6 +53,10 @@
               touch "$out"
             '';
         passthru-check-fragments =
+          assert !(allSkills.passthru ? checkFragments);
+          assert
+            builtins.sort builtins.lessThan (builtins.attrNames aggregateCheckFragments)
+            == builtins.sort builtins.lessThan expectedSkillNames;
           pkgs.runCommand "passthru-check-fragments"
             {
               nativeBuildInputs = [ pkgs.check-jsonschema ];
@@ -61,9 +66,17 @@
                 [
                   "set -euo pipefail"
                   ''schema="${normaSchemas}/check-fragments.schema.json"''
-                  ''test -f "${allSkills.passthru.checkFragments}"''
-                  ''check-jsonschema --schemafile "$schema" "${allSkills.passthru.checkFragments}"''
                 ]
+                ++ map (
+                  skillName:
+                  let
+                    frag = aggregateCheckFragments.${skillName};
+                  in
+                  ''
+                    test -f "${frag}"
+                    check-jsonschema --schemafile "$schema" "${frag}"
+                  ''
+                ) expectedSkillNames
                 ++ map (
                   name:
                   let
@@ -137,7 +150,6 @@
           pkgs.check-jsonschema
           pkgs.golangci-lint
           pkgs.yamlfmt
-          pkgs.yq-go
         ];
         env = [
           {

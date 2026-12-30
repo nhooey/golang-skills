@@ -1,7 +1,17 @@
 schema_version: "1.0"
 catalogs:
-  - id: golang-skills
-    path: check-fragments.yaml
+  - id: golang-concurrency
+    path: golang-concurrency/check-fragments.yaml
+  - id: golang-http-services
+    path: golang-http-services/check-fragments.yaml
+  - id: golang-hygiene
+    path: golang-hygiene/check-fragments.yaml
+  - id: golang-performance
+    path: golang-performance/check-fragments.yaml
+  - id: golang-testing
+    path: golang-testing/check-fragments.yaml
+  - id: golang-tooling
+    path: golang-tooling/check-fragments.yaml
 targets:
   harnesses: []
   forge: local-nix

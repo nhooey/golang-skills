@@ -175,7 +175,7 @@ author_clusters:
 first_party_frontier:
   counts:
     derived: 9
-    original: 5
+    original: 4
     untraced: 12
   derived:
     - http-client-hygiene
@@ -189,7 +189,6 @@ first_party_frontier:
     - structured-slog
   original:
     - absorbed-http-headers-before-write
-    - model-tiers-links
     - rejected-default-http-listen
     - rejected-sql-sprintf
     - related-skills-list
@@ -210,13 +209,18 @@ ledgers: []
 nodes:
   - agent_reasons: []
     citation_reasons: []
+    classifier_reason:
+      audience: maintainer
+      text: Omitted from profile "frontier" because concept is marked model_absorbed.
     declared_disposition: included
-    disposition: included
+    disposition: omitted
     id: absorbed-http-headers-before-write
     kind: prose
     maintainer_reasons:
       - audience: maintainer
         text: Basic net/http header ordering is absorbed by frontier models.
+      - audience: maintainer
+        text: Omitted from profile "frontier" because concept is marked model_absorbed.
     non_included_citations: []
     origin: original
     rejected_alternatives: []
@@ -276,7 +280,7 @@ nodes:
           - w-go-http-pkg
   - agent_reasons:
       - audience: agent
-        text: Close every `http.Response.Body` to prevent file-descriptor and connection leaks.
+        text: '**Close every `http.Response.Body`:** Always close response bodies to prevent file-descriptor and connection leaks.'
     citation_reasons: []
     declared_disposition: included
     disposition: included
@@ -286,7 +290,6 @@ nodes:
       - audience: maintainer
         text: Enforced mechanically via golangci-lint bodyclose.
     non_included_citations: []
-    omitted_by_renderer: true
     rejected_alternatives: []
     traces_to:
       - http-client-hygiene
@@ -305,7 +308,7 @@ nodes:
     rejected_alternatives: []
   - agent_reasons:
       - audience: agent
-        text: Check `rows.Err()` after iterating `sql.Rows` so mid-stream scan/network failures are not swallowed.
+        text: '**Check `rows.Err()` after iteration:** Inspect `rows.Err()` after `rows.Next()` loops so mid-stream scan or network failures are not swallowed.'
     citation_reasons: []
     declared_disposition: included
     disposition: included
@@ -315,13 +318,12 @@ nodes:
       - audience: maintainer
         text: Enforced mechanically via golangci-lint rowserrcheck.
     non_included_citations: []
-    omitted_by_renderer: true
     rejected_alternatives: []
     traces_to:
       - parameterized-sql-and-rows
   - agent_reasons:
       - audience: agent
-        text: Close `sql.Rows` and `sql.Stmt` handles to avoid database connection pool exhaustion.
+        text: '**Close `sql.Rows` and `sql.Stmt` handles:** Defer closing query and statement handles to avoid connection pool exhaustion.'
     citation_reasons: []
     declared_disposition: included
     disposition: included
@@ -331,7 +333,6 @@ nodes:
       - audience: maintainer
         text: Enforced mechanically via golangci-lint sqlclosecheck.
     non_included_citations: []
-    omitted_by_renderer: true
     rejected_alternatives: []
     traces_to:
       - parameterized-sql-and-rows
@@ -400,16 +401,6 @@ nodes:
     maintainer_reasons: []
     non_included_citations: []
     origin: derived
-    rejected_alternatives: []
-  - agent_reasons: []
-    citation_reasons: []
-    declared_disposition: included
-    disposition: included
-    id: model-tiers-links
-    kind: prose
-    maintainer_reasons: []
-    non_included_citations: []
-    origin: original
     rejected_alternatives: []
   - agent_reasons: []
     citation_reasons: []
@@ -563,7 +554,6 @@ nodes:
     origin: derived
     rejected_alternatives: []
 schema_version: 1
-synthesis: []
 traces_to:
   - from: lint-bodyclose
     to: http-client-hygiene

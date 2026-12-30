@@ -38,9 +38,16 @@ Idiomatic Go design grounded in a pure core over explicit values, narrow consume
 
 ## Linter-enforced invariants
 
+- **Check every returned error and type assertion:** Handle or explicitly document failures instead of discarding them silently.
+- **Wrap and match errors consistently:** Use `%w` in `fmt.Errorf` and inspect chains with `errors.Is`/`errors.As` instead of `==` or type assertions.
 - **Never return `nil` when `err != nil`:** If an error is intentionally ignored after recovery, document why explicitly instead of masking it.
 - **Avoid returning `(nil, nil)`:** Return a sentinel error such as `ErrNotFound` or a `(T, bool)` signature so callers do not dereference nil results.
 - **Keep enum `switch` statements exhaustive:** Handle every defined enum constant or provide an explicit `default` error branch.
+- **Use modern stdlib helpers:** Prefer `slices`, `maps`, `min`/`max`, `any`, and `strings.Cut` over hand-rolled loops.
+- **Drop redundant loop copies:** Omit `v := v` loop-variable shadows on Go 1.22+.
+- **Use integer range loops:** Prefer `for i := range n` over three-clause integer loops on Go 1.22+.
+- **Follow idiomatic naming and control flow:** Keep receiver types consistent, avoid stutter, and simplify control flow.
+- **Avoid common Go footguns:** Guard against append-to-different-slice aliasing and suspicious boolean logic.
 
 ## Related skills
 
@@ -49,4 +56,3 @@ Idiomatic Go design grounded in a pure core over explicit values, narrow consume
 - `golang-http-services`: `net/http` servers/clients, `log/slog`, `database/sql`, and `os.Root`.
 - `golang-performance`: `pprof`, `benchstat`, escape analysis, and allocation tuning.
 - `golang-tooling`: `go.mod`, `golangci-lint` v2, `govulncheck`, and Nix `buildGoModule`.
-- Smaller-model tiers: [model-tiers/standard.md](model-tiers/standard.md) and [model-tiers/compact.md](model-tiers/compact.md).

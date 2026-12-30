@@ -187,12 +187,11 @@ nodes:
                 tags:
                   - tooling
                   - baseline
-                skill_projection: omit
                 traces_to:
                   - golangci-lint-v2-schema
                 reasons:
                   - audience: agent
-                    text: Run `staticcheck` on top of the `standard` linter baseline and standard `gofmt`/`goimports` formatters.
+                    text: "**Keep `staticcheck` and standard formatters green:** Run `staticcheck` on top of the `standard` linter baseline with `gofmt` and `goimports`."
                   - audience: maintainer
                     text: Establishes golangci-lint v2 baseline (default standard, exclusions presets, gofmt/goimports formatters, and staticcheck).
                 fragment:
@@ -251,11 +250,3 @@ nodes:
                   - `golang-testing`: test suites, `-race`, and `usetesting` / `thelper` checks.
                   - `golang-performance`: `benchstat` and `pprof` profiling workflows.
                   - `nix-flakes`: flake structure, `flake-parts` partitions, `devshell`, and `treefmt-nix` conventions.
-              - kind: prose
-                id: model-tiers-links
-                origin: original
-                body: "- Smaller-model tiers: [model-tiers/standard.md](model-tiers/standard.md) and [model-tiers/compact.md](model-tiers/compact.md)."
-                profile_modes:
-                  compact: omit
-                  standard: omit
-                  frontier: full

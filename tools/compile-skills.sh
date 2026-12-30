@@ -5,9 +5,10 @@ usage() {
 	cat <<'EOF'
 Usage: compile-skills.sh [--repo <dir>] [--check]
 
-Recompile all Go skills from sources/golang-*/ via agent-skills-citena,
-merge per-skill check-fragments.yaml catalogs, compose linters/.golangci.yaml
-via norma, and validate all check-fragments.yaml and .golangci.yaml outputs.
+Recompile all Go skills from sources/golang-*/ via agent-skills-citena
+(frontier profile), compose linters/.golangci.yaml via norma from the
+per-skill check-fragments.yaml catalogs, and validate all check-fragments.yaml
+and .golangci.yaml outputs.
 
 Options:
   --repo <dir>  Repository root (default: parent of tools/)
@@ -85,20 +86,10 @@ for skill in "${skills[@]}"; do
 
 	agent-skills-citena build \
 		--project "$skill_src" \
-		--out "$raw_dir" \
-		--all-profiles
+		--out "$raw_dir"
 
 	mkdir -p "$out_root/skills/$skill"
 	cp -- "$raw_dir/SKILL.md" "$out_root/skills/$skill/SKILL.md"
-
-	if [ -d "$raw_dir/model-tiers" ]; then
-		mkdir -p "$out_root/skills/$skill/model-tiers"
-		shopt -s nullglob
-		for tier_file in "$raw_dir/model-tiers"/*.md; do
-			cp -- "$tier_file" "$out_root/skills/$skill/model-tiers/$(basename -- "$tier_file")"
-		done
-		shopt -u nullglob
-	fi
 
 	mkdir -p "$out_root/meta/$skill"
 	for meta_file in handbook.md provenance.yaml rationale.md; do
@@ -116,17 +107,14 @@ for skill in "${skills[@]}"; do
 	per_skill_fragments+=("$out_root/linters/$skill/check-fragments.yaml")
 done
 
-yq eval-all \
-	'. as $item ireduce ([]; . + $item.checks) | sort_by(.rule_id) | {"schema_version": "1.0", "catalog_id": "golang-skills", "checks": .}' \
-	--output-format yaml \
-	"${per_skill_fragments[@]}" >"$out_root/linters/check-fragments.yaml"
-
 norma_args=(
 	resolve
 	--policy "$repo_root/linters/norma.yaml"
-	--catalog "$out_root/linters/check-fragments.yaml"
 	--out norma
 )
+for frag in "${per_skill_fragments[@]}"; do
+	norma_args+=(--catalog "$frag")
+done
 if [ -n "${NORMA_HARNESS_SPECS:-}" ]; then
 	norma_args+=(--harness-specs "$NORMA_HARNESS_SPECS")
 fi
@@ -151,9 +139,7 @@ if [ -n "${NORMA_SCHEMAS:-}" ]; then
 		printf 'Expected schema file at %s\n' "$schema_file" >&2
 		exit 1
 	fi
-	check-jsonschema --schemafile "$schema_file" \
-		"$out_root/linters/check-fragments.yaml" \
-		"${per_skill_fragments[@]}"
+	check-jsonschema --schemafile "$schema_file" "${per_skill_fragments[@]}"
 fi
 
 if command -v golangci-lint >/dev/null 2>&1; then
@@ -178,14 +164,4 @@ for skill in "${skills[@]}"; do
 	cp -R -- "$out_root/linters/$skill" "$repo_root/linters/$skill"
 done
 
-cp -- "$out_root/linters/check-fragments.yaml" "$repo_root/linters/check-fragments.yaml"
 cp -- "$out_root/linters/.golangci.yaml" "$repo_root/linters/.golangci.yaml"
-
-# Remove legacy v1 linter files if present.
-for legacy_file in \
-	"$repo_root/linters/check-fragments.json" \
-	"$repo_root/linters/hook-triggers.json"; do
-	if [ -e "$legacy_file" ]; then
-		rm -- "$legacy_file"
-	fi
-done

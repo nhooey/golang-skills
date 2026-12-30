@@ -158,12 +158,11 @@ nodes:
                 tags:
                   - performance
                   - allocations
-                skill_projection: omit
                 traces_to:
                   - escape-analysis-and-buffers
                 reasons:
                   - audience: agent
-                    text: Preallocate slices with `make([]T, 0, len(src))` when the final capacity is known before appending in a loop.
+                    text: "**Preallocate known-capacity slices:** Use `make([]T, 0, len(src))` when the final length is known before appending in a loop."
                   - audience: maintainer
                     text: Enforced mechanically via golangci-lint prealloc.
                 fragment:
@@ -184,12 +183,11 @@ nodes:
                 tags:
                   - performance
                   - allocations
-                skill_projection: omit
                 traces_to:
                   - escape-analysis-and-buffers
                 reasons:
                   - audience: agent
-                    text: Replace trivial `fmt.Sprintf` calls with faster `strconv` or `errors.New` equivalents.
+                    text: "**Avoid trivial `fmt.Sprintf` allocations:** Replace simple string formatting with `strconv` or `errors.New`."
                   - audience: maintainer
                     text: Enforced mechanically via golangci-lint perfsprint.
                 fragment:
@@ -230,11 +228,3 @@ nodes:
                   - `golang-concurrency`: diagnosing lock contention and goroutine fan-out overhead.
                   - `golang-hygiene`: value semantics, boundary copies, and zero-value data design.
                   - `golang-tooling`: `golangci-lint` v2 performance linters and build flags.
-              - kind: prose
-                id: model-tiers-links
-                origin: original
-                body: "- Smaller-model tiers: [model-tiers/standard.md](model-tiers/standard.md) and [model-tiers/compact.md](model-tiers/compact.md)."
-                profile_modes:
-                  compact: omit
-                  standard: omit
-                  frontier: full

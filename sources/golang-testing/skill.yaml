@@ -192,12 +192,11 @@ nodes:
                 autofix: none
                 tags:
                   - testing
-                skill_projection: omit
                 traces_to:
                   - modern-testing-helpers
                 reasons:
                   - audience: agent
-                    text: Call `t.Helper()` at the start of every test helper function taking `*testing.T`, `*testing.B`, or `*testing.F`.
+                    text: "**Mark every test helper:** Call `t.Helper()` at the start of helper functions taking `*testing.T`, `*testing.B`, or `*testing.F`."
                   - audience: maintainer
                     text: Enforced mechanically via golangci-lint thelper.
                 fragment:
@@ -230,12 +229,11 @@ nodes:
                 autofix: safe
                 tags:
                   - testing
-                skill_projection: omit
                 traces_to:
                   - modern-testing-helpers
                 reasons:
                   - audience: agent
-                    text: Use `t.Context()`, `t.TempDir()`, `t.Setenv()`, and `t.Chdir()` instead of process-global `os.*` or `context.Background()` calls in tests.
+                    text: "**Prefer `testing.T` scoped helpers:** Use `t.Context()`, `t.TempDir()`, `t.Setenv()`, and `t.Chdir()` instead of process-global `os.*` or `context.Background()` calls in tests."
                   - audience: maintainer
                     text: Enforced mechanically via golangci-lint usetesting.
                 fragment:
@@ -264,11 +262,3 @@ nodes:
                   - `golang-concurrency`: goroutine lifecycles, `errgroup`, and cancellation causes tested under `-race` and `synctest`.
                   - `golang-performance`: analyzing benchmark runs with `benchstat` and profiling allocations with `pprof`.
                   - `golang-tooling`: configuring `golangci-lint` v2 and running checks in Nix derivations.
-              - kind: prose
-                id: model-tiers-links
-                origin: original
-                body: "- Smaller-model tiers: [model-tiers/standard.md](model-tiers/standard.md) and [model-tiers/compact.md](model-tiers/compact.md)."
-                profile_modes:
-                  compact: omit
-                  standard: omit
-                  frontier: full

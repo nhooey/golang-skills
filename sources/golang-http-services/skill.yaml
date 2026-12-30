@@ -199,12 +199,11 @@ nodes:
                 tags:
                   - http
                   - resources
-                skill_projection: omit
                 traces_to:
                   - http-client-hygiene
                 reasons:
                   - audience: agent
-                    text: Close every `http.Response.Body` to prevent file-descriptor and connection leaks.
+                    text: "**Close every `http.Response.Body`:** Always close response bodies to prevent file-descriptor and connection leaks."
                   - audience: maintainer
                     text: Enforced mechanically via golangci-lint bodyclose.
                 fragment:
@@ -220,12 +219,11 @@ nodes:
                 tags:
                   - sql
                   - resources
-                skill_projection: omit
                 traces_to:
                   - parameterized-sql-and-rows
                 reasons:
                   - audience: agent
-                    text: Close `sql.Rows` and `sql.Stmt` handles to avoid database connection pool exhaustion.
+                    text: "**Close `sql.Rows` and `sql.Stmt` handles:** Defer closing query and statement handles to avoid connection pool exhaustion."
                   - audience: maintainer
                     text: Enforced mechanically via golangci-lint sqlclosecheck.
                 fragment:
@@ -241,12 +239,11 @@ nodes:
                 tags:
                   - sql
                   - correctness
-                skill_projection: omit
                 traces_to:
                   - parameterized-sql-and-rows
                 reasons:
                   - audience: agent
-                    text: Check `rows.Err()` after iterating `sql.Rows` so mid-stream scan/network failures are not swallowed.
+                    text: "**Check `rows.Err()` after iteration:** Inspect `rows.Err()` after `rows.Next()` loops so mid-stream scan or network failures are not swallowed."
                   - audience: maintainer
                     text: Enforced mechanically via golangci-lint rowserrcheck.
                 fragment:
@@ -286,11 +283,3 @@ nodes:
                   - `golang-concurrency`: context cancellation causes, `errgroup`, and goroutine exit ownership.
                   - `golang-testing`: testing HTTP handlers with `httptest` and narrow storage fakes.
                   - `golang-tooling`: `govulncheck` call-graph scanning and `golangci-lint` v2 configuration.
-              - kind: prose
-                id: model-tiers-links
-                origin: original
-                body: "- Smaller-model tiers: [model-tiers/standard.md](model-tiers/standard.md) and [model-tiers/compact.md](model-tiers/compact.md)."
-                profile_modes:
-                  compact: omit
-                  standard: omit
-                  frontier: full

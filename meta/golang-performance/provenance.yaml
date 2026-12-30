@@ -254,7 +254,7 @@ author_clusters:
 first_party_frontier:
   counts:
     derived: 6
-    original: 4
+    original: 3
     untraced: 10
   derived:
     - benchstat-workflow
@@ -265,7 +265,6 @@ first_party_frontier:
     - pprof-and-trace
   original:
     - absorbed-string-concat-loop
-    - model-tiers-links
     - rejected-unmeasured-unsafe
     - related-skills-list
   untraced:
@@ -283,13 +282,18 @@ ledgers: []
 nodes:
   - agent_reasons: []
     citation_reasons: []
+    classifier_reason:
+      audience: maintainer
+      text: Omitted from profile "frontier" because concept is marked model_absorbed.
     declared_disposition: included
-    disposition: included
+    disposition: omitted
     id: absorbed-string-concat-loop
     kind: prose
     maintainer_reasons:
       - audience: maintainer
         text: Basic string-concatenation loop avoidance is absorbed by frontier models.
+      - audience: maintainer
+        text: Omitted from profile "frontier" because concept is marked model_absorbed.
     non_included_citations: []
     origin: original
     rejected_alternatives: []
@@ -403,7 +407,7 @@ nodes:
     rejected_alternatives: []
   - agent_reasons:
       - audience: agent
-        text: Replace trivial `fmt.Sprintf` calls with faster `strconv` or `errors.New` equivalents.
+        text: '**Avoid trivial `fmt.Sprintf` allocations:** Replace simple string formatting with `strconv` or `errors.New`.'
     citation_reasons: []
     declared_disposition: included
     disposition: included
@@ -413,13 +417,12 @@ nodes:
       - audience: maintainer
         text: Enforced mechanically via golangci-lint perfsprint.
     non_included_citations: []
-    omitted_by_renderer: true
     rejected_alternatives: []
     traces_to:
       - escape-analysis-and-buffers
   - agent_reasons:
       - audience: agent
-        text: Preallocate slices with `make([]T, 0, len(src))` when the final capacity is known before appending in a loop.
+        text: '**Preallocate known-capacity slices:** Use `make([]T, 0, len(src))` when the final length is known before appending in a loop.'
     citation_reasons: []
     declared_disposition: included
     disposition: included
@@ -429,7 +432,6 @@ nodes:
       - audience: maintainer
         text: Enforced mechanically via golangci-lint prealloc.
     non_included_citations: []
-    omitted_by_renderer: true
     rejected_alternatives: []
     traces_to:
       - escape-analysis-and-buffers
@@ -468,16 +470,6 @@ nodes:
     kind: combine
     maintainer_reasons: []
     non_included_citations: []
-    rejected_alternatives: []
-  - agent_reasons: []
-    citation_reasons: []
-    declared_disposition: included
-    disposition: included
-    id: model-tiers-links
-    kind: prose
-    maintainer_reasons: []
-    non_included_citations: []
-    origin: original
     rejected_alternatives: []
   - agent_reasons: []
     citation_reasons: []
@@ -568,7 +560,6 @@ nodes:
     non_included_citations: []
     rejected_alternatives: []
 schema_version: 1
-synthesis: []
 traces_to:
   - from: lint-perfsprint
     to: escape-analysis-and-buffers

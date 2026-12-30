@@ -47,7 +47,8 @@
 
       # Every skill under ./skills packaged into per-skill derivations plus the
       # owner+topic aggregate `agent-skills-nhooey-golang-all` (also `default`),
-      # attaching `passthru.checkFragments` discovered from `./linters`.
+      # attaching per-skill `passthru.checkFragments` and aggregate
+      # `passthru.checkFragmentsBySkill` discovered from `./linters`.
       base = agent-skills-nix.lib.mkAllSkillsFlake {
         inherit nixpkgs;
         source = import ./source.nix;
@@ -55,10 +56,7 @@
         packagePrefix = "agent-skill-";
         descriptions = skillDescriptions;
         checkFragments = agent-skills-nix.lib.discoverCheckFragments ./linters;
-        extraDirs = [
-          "harness"
-          "model-tiers"
-        ];
+        extraDirs = [ "harness" ];
         name = "agent-skills-nhooey-golang-all";
       };
     in

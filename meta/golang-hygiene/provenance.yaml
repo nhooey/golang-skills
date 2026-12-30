@@ -285,7 +285,7 @@ author_clusters:
 first_party_frontier:
   counts:
     derived: 9
-    original: 8
+    original: 7
     untraced: 19
   derived:
     - avoid-init-and-globals
@@ -300,7 +300,6 @@ first_party_frontier:
   original:
     - absorbed-basic-err-check
     - absorbed-gofmt-and-loopvar
-    - model-tiers-links
     - pure-core-thin-shell
     - rejected-init-io
     - rejected-string-error-matching
@@ -330,25 +329,35 @@ ledgers: []
 nodes:
   - agent_reasons: []
     citation_reasons: []
+    classifier_reason:
+      audience: maintainer
+      text: Omitted from profile "frontier" because concept is marked model_absorbed.
     declared_disposition: included
-    disposition: included
+    disposition: omitted
     id: absorbed-basic-err-check
     kind: prose
     maintainer_reasons:
       - audience: maintainer
         text: Standard Go guard-clause idiom absorbed by frontier models.
+      - audience: maintainer
+        text: Omitted from profile "frontier" because concept is marked model_absorbed.
     non_included_citations: []
     origin: original
     rejected_alternatives: []
   - agent_reasons: []
     citation_reasons: []
+    classifier_reason:
+      audience: maintainer
+      text: Omitted from profile "frontier" because concept is marked model_absorbed.
     declared_disposition: included
-    disposition: included
+    disposition: omitted
     id: absorbed-gofmt-and-loopvar
     kind: prose
     maintainer_reasons:
       - audience: maintainer
         text: Absorbed baseline formatting and Go 1.22 loop semantics.
+      - audience: maintainer
+        text: Omitted from profile "frontier" because concept is marked model_absorbed.
     non_included_citations: []
     origin: original
     rejected_alternatives: []
@@ -449,7 +458,7 @@ nodes:
     rejected_alternatives: []
   - agent_reasons:
       - audience: agent
-        text: Omit redundant `v := v` loop-variable copies on Go 1.22+.
+        text: '**Drop redundant loop copies:** Omit `v := v` loop-variable shadows on Go 1.22+.'
     citation_reasons: []
     declared_disposition: included
     disposition: included
@@ -459,11 +468,10 @@ nodes:
       - audience: maintainer
         text: Enforced mechanically via golangci-lint copyloopvar.
     non_included_citations: []
-    omitted_by_renderer: true
     rejected_alternatives: []
   - agent_reasons:
       - audience: agent
-        text: Check every returned error and type assertion instead of discarding failures silently.
+        text: '**Check every returned error and type assertion:** Handle or explicitly document failures instead of discarding them silently.'
     citation_reasons: []
     declared_disposition: included
     disposition: included
@@ -473,11 +481,10 @@ nodes:
       - audience: maintainer
         text: Enforced mechanically via golangci-lint errcheck with check-type-assertions and check-blank.
     non_included_citations: []
-    omitted_by_renderer: true
     rejected_alternatives: []
   - agent_reasons:
       - audience: agent
-        text: Use `%w` in `fmt.Errorf` and inspect errors with `errors.Is`/`errors.As` rather than `==` or type assertions.
+        text: '**Wrap and match errors consistently:** Use `%w` in `fmt.Errorf` and inspect chains with `errors.Is`/`errors.As` instead of `==` or type assertions.'
     citation_reasons: []
     declared_disposition: included
     disposition: included
@@ -487,7 +494,6 @@ nodes:
       - audience: maintainer
         text: Enforced mechanically via golangci-lint errorlint.
     non_included_citations: []
-    omitted_by_renderer: true
     rejected_alternatives: []
     traces_to:
       - wrap-and-inspect-errors
@@ -506,7 +512,7 @@ nodes:
     rejected_alternatives: []
   - agent_reasons:
       - audience: agent
-        text: Avoid common Go footguns such as append-to-different-slice aliasing and suspicious boolean logic.
+        text: '**Avoid common Go footguns:** Guard against append-to-different-slice aliasing and suspicious boolean logic.'
     citation_reasons: []
     declared_disposition: included
     disposition: included
@@ -516,11 +522,10 @@ nodes:
       - audience: maintainer
         text: Enforced mechanically via golangci-lint gocritic.
     non_included_citations: []
-    omitted_by_renderer: true
     rejected_alternatives: []
   - agent_reasons:
       - audience: agent
-        text: Prefer `for i := range n` over three-clause integer loops on Go 1.22+.
+        text: '**Use integer range loops:** Prefer `for i := range n` over three-clause integer loops on Go 1.22+.'
     citation_reasons: []
     declared_disposition: included
     disposition: included
@@ -530,11 +535,10 @@ nodes:
       - audience: maintainer
         text: Enforced mechanically via golangci-lint intrange.
     non_included_citations: []
-    omitted_by_renderer: true
     rejected_alternatives: []
   - agent_reasons:
       - audience: agent
-        text: Prefer modern standard library functions (`slices`, `maps`, `min`/`max`, `any`, `strings.Cut`) over hand-rolled loops.
+        text: '**Use modern stdlib helpers:** Prefer `slices`, `maps`, `min`/`max`, `any`, and `strings.Cut` over hand-rolled loops.'
     citation_reasons: []
     declared_disposition: included
     disposition: included
@@ -544,7 +548,6 @@ nodes:
       - audience: maintainer
         text: Enforced mechanically via golangci-lint modernize.
     non_included_citations: []
-    omitted_by_renderer: true
     rejected_alternatives: []
     traces_to:
       - modern-stdlib-helpers
@@ -576,7 +579,7 @@ nodes:
     rejected_alternatives: []
   - agent_reasons:
       - audience: agent
-        text: Follow idiomatic Go naming, receiver consistency, and control-flow hygiene.
+        text: '**Follow idiomatic naming and control flow:** Keep receiver types consistent, avoid stutter, and simplify control flow.'
     citation_reasons: []
     declared_disposition: included
     disposition: included
@@ -586,7 +589,6 @@ nodes:
       - audience: maintainer
         text: Enforced mechanically via golangci-lint revive.
     non_included_citations: []
-    omitted_by_renderer: true
     rejected_alternatives: []
   - agent_reasons: []
     citation_reasons: []
@@ -632,16 +634,6 @@ nodes:
     kind: combine
     maintainer_reasons: []
     non_included_citations: []
-    rejected_alternatives: []
-  - agent_reasons: []
-    citation_reasons: []
-    declared_disposition: included
-    disposition: included
-    id: model-tiers-links
-    kind: prose
-    maintainer_reasons: []
-    non_included_citations: []
-    origin: original
     rejected_alternatives: []
   - agent_reasons: []
     citation_reasons: []
@@ -858,7 +850,6 @@ nodes:
     origin: derived
     rejected_alternatives: []
 schema_version: 1
-synthesis: []
 traces_to:
   - from: lint-errorlint
     to: wrap-and-inspect-errors
