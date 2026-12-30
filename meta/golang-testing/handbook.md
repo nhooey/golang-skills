@@ -23,11 +23,11 @@ Deterministic Go tests using table-driven subtests, modern `testing` lifecycle h
 ## Linter-enforced invariants
 
 - **`golang.thelper`** (`golangci-lint`)
-  - Call `t.Helper()` at the start of every test helper function taking `*testing.T`, `*testing.B`, or `*testing.F`.
+  - **Mark every test helper:** Call `t.Helper()` at the start of helper functions taking `*testing.T`, `*testing.B`, or `*testing.F`.
 - **`golang.tparallel`** (`golangci-lint`)
   - **Match `t.Parallel()` consistently across parent and subtests:** Calling `t.Parallel()` on only one level causes subtle setup/teardown ordering bugs.
 - **`golang.usetesting`** (`golangci-lint`)
-  - Use `t.Context()`, `t.TempDir()`, `t.Setenv()`, and `t.Chdir()` instead of process-global `os.*` or `context.Background()` calls in tests.
+  - **Prefer `testing.T` scoped helpers:** Use `t.Context()`, `t.TempDir()`, `t.Setenv()`, and `t.Chdir()` instead of process-global `os.*` or `context.Background()` calls in tests.
 
 ## Related skills
 
@@ -35,4 +35,3 @@ Deterministic Go tests using table-driven subtests, modern `testing` lifecycle h
 - `golang-concurrency`: goroutine lifecycles, `errgroup`, and cancellation causes tested under `-race` and `synctest`.
 - `golang-performance`: analyzing benchmark runs with `benchstat` and profiling allocations with `pprof`.
 - `golang-tooling`: configuring `golangci-lint` v2 and running checks in Nix derivations.
-- Smaller-model tiers: [model-tiers/standard.md](model-tiers/standard.md) and [model-tiers/compact.md](model-tiers/compact.md).

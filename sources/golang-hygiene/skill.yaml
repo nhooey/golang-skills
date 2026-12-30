@@ -258,10 +258,9 @@ nodes:
                 tags:
                   - errors
                   - correctness
-                skill_projection: omit
                 reasons:
                   - audience: agent
-                    text: Check every returned error and type assertion instead of discarding failures silently.
+                    text: "**Check every returned error and type assertion:** Handle or explicitly document failures instead of discarding them silently."
                   - audience: maintainer
                     text: Enforced mechanically via golangci-lint errcheck with check-type-assertions and check-blank.
                 fragment:
@@ -281,12 +280,11 @@ nodes:
                 tags:
                   - errors
                   - correctness
-                skill_projection: omit
                 traces_to:
                   - wrap-and-inspect-errors
                 reasons:
                   - audience: agent
-                    text: Use `%w` in `fmt.Errorf` and inspect errors with `errors.Is`/`errors.As` rather than `==` or type assertions.
+                    text: "**Wrap and match errors consistently:** Use `%w` in `fmt.Errorf` and inspect chains with `errors.Is`/`errors.As` instead of `==` or type assertions."
                   - audience: maintainer
                     text: Enforced mechanically via golangci-lint errorlint.
                 fragment:
@@ -362,12 +360,11 @@ nodes:
                 tags:
                   - stdlib
                   - style
-                skill_projection: omit
                 traces_to:
                   - modern-stdlib-helpers
                 reasons:
                   - audience: agent
-                    text: Prefer modern standard library functions (`slices`, `maps`, `min`/`max`, `any`, `strings.Cut`) over hand-rolled loops.
+                    text: "**Use modern stdlib helpers:** Prefer `slices`, `maps`, `min`/`max`, `any`, and `strings.Cut` over hand-rolled loops."
                   - audience: maintainer
                     text: Enforced mechanically via golangci-lint modernize.
                 fragment:
@@ -382,10 +379,9 @@ nodes:
                 autofix: safe
                 tags:
                   - style
-                skill_projection: omit
                 reasons:
                   - audience: agent
-                    text: Omit redundant `v := v` loop-variable copies on Go 1.22+.
+                    text: "**Drop redundant loop copies:** Omit `v := v` loop-variable shadows on Go 1.22+."
                   - audience: maintainer
                     text: Enforced mechanically via golangci-lint copyloopvar.
                 fragment:
@@ -400,10 +396,9 @@ nodes:
                 autofix: safe
                 tags:
                   - style
-                skill_projection: omit
                 reasons:
                   - audience: agent
-                    text: Prefer `for i := range n` over three-clause integer loops on Go 1.22+.
+                    text: "**Use integer range loops:** Prefer `for i := range n` over three-clause integer loops on Go 1.22+."
                   - audience: maintainer
                     text: Enforced mechanically via golangci-lint intrange.
                 fragment:
@@ -418,10 +413,9 @@ nodes:
                 autofix: none
                 tags:
                   - style
-                skill_projection: omit
                 reasons:
                   - audience: agent
-                    text: Follow idiomatic Go naming, receiver consistency, and control-flow hygiene.
+                    text: "**Follow idiomatic naming and control flow:** Keep receiver types consistent, avoid stutter, and simplify control flow."
                   - audience: maintainer
                     text: Enforced mechanically via golangci-lint revive.
                 fragment:
@@ -437,10 +431,9 @@ nodes:
                 tags:
                   - correctness
                   - style
-                skill_projection: omit
                 reasons:
                   - audience: agent
-                    text: Avoid common Go footguns such as append-to-different-slice aliasing and suspicious boolean logic.
+                    text: "**Avoid common Go footguns:** Guard against append-to-different-slice aliasing and suspicious boolean logic."
                   - audience: maintainer
                     text: Enforced mechanically via golangci-lint gocritic.
                 fragment:
@@ -463,11 +456,3 @@ nodes:
                   - `golang-http-services`: `net/http` servers/clients, `log/slog`, `database/sql`, and `os.Root`.
                   - `golang-performance`: `pprof`, `benchstat`, escape analysis, and allocation tuning.
                   - `golang-tooling`: `go.mod`, `golangci-lint` v2, `govulncheck`, and Nix `buildGoModule`.
-              - kind: prose
-                id: model-tiers-links
-                origin: original
-                body: "- Smaller-model tiers: [model-tiers/standard.md](model-tiers/standard.md) and [model-tiers/compact.md](model-tiers/compact.md)."
-                profile_modes:
-                  compact: omit
-                  standard: omit
-                  frontier: full

@@ -2,8 +2,6 @@
 
 ## Included maintainer rationale
 
-- **`absorbed-race-detector`**:
-  - **maintainer:** Basic race-detector invocation is absorbed by frontier models.
 - **`lint-containedctx`**:
   - **maintainer:** Enforced mechanically via golangci-lint containedctx.
 - **`lint-contextcheck`**:
@@ -14,6 +12,12 @@
   - **maintainer:** Enforced via golangci-lint govet with enable-all minus fieldalignment.
 - **`lint-noctx`**:
   - **maintainer:** Enforced mechanically via golangci-lint noctx.
+
+## Omitted items
+
+- **`absorbed-race-detector`** (declared `included`):
+  - **classifier:** Omitted from profile "frontier" because concept is marked model_absorbed.
+  - **maintainer:** Basic race-detector invocation is absorbed by frontier models.
 
 ## Rejected items
 
@@ -48,11 +52,10 @@
 | `sec-linters` | full | full | full | full | — |
 | `list-linters` | full | full | full | full | — |
 | `lint-contextcheck` | full | full | full | full | linter (golangci-lint) |
-| `lint-containedctx` | full | linter | linter | linter | linter (golangci-lint) |
+| `lint-containedctx` | full | full | full | full | linter (golangci-lint) |
 | `lint-fatcontext` | full | full | full | full | linter (golangci-lint) |
-| `lint-noctx` | full | linter | linter | linter | linter (golangci-lint) |
-| `lint-govet-copylocks` | full | linter | linter | linter | linter (golangci-lint) |
+| `lint-noctx` | full | full | full | full | linter (golangci-lint) |
+| `lint-govet-copylocks` | full | full | full | full | linter (golangci-lint) |
 | `sec-related` | full | full | full | full | — |
 | `list-related` | full | full | full | full | — |
 | `related-skills-list` | full | full | full | full | — |
-| `model-tiers-links` | full | omit | omit | full | — |

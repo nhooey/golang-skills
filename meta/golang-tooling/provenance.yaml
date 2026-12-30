@@ -212,7 +212,7 @@ author_clusters:
 first_party_frontier:
   counts:
     derived: 7
-    original: 5
+    original: 4
     untraced: 11
   derived:
     - go-mod-tool-directive
@@ -224,7 +224,6 @@ first_party_frontier:
     - nix-build-go-module
   original:
     - absorbed-go-mod-tidy
-    - model-tiers-links
     - rejected-blanket-nolint
     - rejected-golangci-v1-syntax
     - related-skills-list
@@ -244,13 +243,18 @@ ledgers: []
 nodes:
   - agent_reasons: []
     citation_reasons: []
+    classifier_reason:
+      audience: maintainer
+      text: Omitted from profile "frontier" because concept is marked model_absorbed.
     declared_disposition: included
-    disposition: included
+    disposition: omitted
     id: absorbed-go-mod-tidy
     kind: prose
     maintainer_reasons:
       - audience: maintainer
         text: Basic go.mod and go.sum hygiene is absorbed by frontier models.
+      - audience: maintainer
+        text: Omitted from profile "frontier" because concept is marked model_absorbed.
     non_included_citations: []
     origin: original
     rejected_alternatives: []
@@ -367,7 +371,7 @@ nodes:
       - golangci-lint-v2-schema
   - agent_reasons:
       - audience: agent
-        text: Run `staticcheck` on top of the `standard` linter baseline and standard `gofmt`/`goimports` formatters.
+        text: '**Keep `staticcheck` and standard formatters green:** Run `staticcheck` on top of the `standard` linter baseline with `gofmt` and `goimports`.'
     citation_reasons: []
     declared_disposition: included
     disposition: included
@@ -377,7 +381,6 @@ nodes:
       - audience: maintainer
         text: Establishes golangci-lint v2 baseline (default standard, exclusions presets, gofmt/goimports formatters, and staticcheck).
     non_included_citations: []
-    omitted_by_renderer: true
     rejected_alternatives: []
     traces_to:
       - golangci-lint-v2-schema
@@ -425,16 +428,6 @@ nodes:
     kind: combine
     maintainer_reasons: []
     non_included_citations: []
-    rejected_alternatives: []
-  - agent_reasons: []
-    citation_reasons: []
-    declared_disposition: included
-    disposition: included
-    id: model-tiers-links
-    kind: prose
-    maintainer_reasons: []
-    non_included_citations: []
-    origin: original
     rejected_alternatives: []
   - agent_reasons: []
     citation_reasons: []
@@ -546,7 +539,6 @@ nodes:
     non_included_citations: []
     rejected_alternatives: []
 schema_version: 1
-synthesis: []
 traces_to:
   - from: lint-nolintlint
     to: golangci-lint-v2-schema

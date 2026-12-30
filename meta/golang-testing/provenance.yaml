@@ -301,7 +301,7 @@ author_clusters:
 first_party_frontier:
   counts:
     derived: 8
-    original: 4
+    original: 3
     untraced: 10
   derived:
     - benchmark-b-loop
@@ -314,7 +314,6 @@ first_party_frontier:
     - test-core-and-fakes
   original:
     - absorbed-table-driven-basics
-    - model-tiers-links
     - rejected-sleep-sync
     - related-skills-list
   untraced:
@@ -332,13 +331,18 @@ ledgers: []
 nodes:
   - agent_reasons: []
     citation_reasons: []
+    classifier_reason:
+      audience: maintainer
+      text: Omitted from profile "frontier" because concept is marked model_absorbed.
     declared_disposition: included
-    disposition: included
+    disposition: omitted
     id: absorbed-table-driven-basics
     kind: prose
     maintainer_reasons:
       - audience: maintainer
         text: Basic table-driven test syntax is absorbed by frontier models.
+      - audience: maintainer
+        text: Omitted from profile "frontier" because concept is marked model_absorbed.
     non_included_citations: []
     origin: original
     rejected_alternatives: []
@@ -386,7 +390,7 @@ nodes:
     rejected_alternatives: []
   - agent_reasons:
       - audience: agent
-        text: Call `t.Helper()` at the start of every test helper function taking `*testing.T`, `*testing.B`, or `*testing.F`.
+        text: '**Mark every test helper:** Call `t.Helper()` at the start of helper functions taking `*testing.T`, `*testing.B`, or `*testing.F`.'
     citation_reasons: []
     declared_disposition: included
     disposition: included
@@ -396,7 +400,6 @@ nodes:
       - audience: maintainer
         text: Enforced mechanically via golangci-lint thelper.
     non_included_citations: []
-    omitted_by_renderer: true
     rejected_alternatives: []
     traces_to:
       - modern-testing-helpers
@@ -415,7 +418,7 @@ nodes:
     rejected_alternatives: []
   - agent_reasons:
       - audience: agent
-        text: Use `t.Context()`, `t.TempDir()`, `t.Setenv()`, and `t.Chdir()` instead of process-global `os.*` or `context.Background()` calls in tests.
+        text: '**Prefer `testing.T` scoped helpers:** Use `t.Context()`, `t.TempDir()`, `t.Setenv()`, and `t.Chdir()` instead of process-global `os.*` or `context.Background()` calls in tests.'
     citation_reasons: []
     declared_disposition: included
     disposition: included
@@ -425,7 +428,6 @@ nodes:
       - audience: maintainer
         text: Enforced mechanically via golangci-lint usetesting.
     non_included_citations: []
-    omitted_by_renderer: true
     rejected_alternatives: []
     traces_to:
       - modern-testing-helpers
@@ -464,16 +466,6 @@ nodes:
     kind: combine
     maintainer_reasons: []
     non_included_citations: []
-    rejected_alternatives: []
-  - agent_reasons: []
-    citation_reasons: []
-    declared_disposition: included
-    disposition: included
-    id: model-tiers-links
-    kind: prose
-    maintainer_reasons: []
-    non_included_citations: []
-    origin: original
     rejected_alternatives: []
   - agent_reasons: []
     citation_reasons: []
@@ -669,7 +661,6 @@ nodes:
     origin: derived
     rejected_alternatives: []
 schema_version: 1
-synthesis: []
 traces_to:
   - from: lint-thelper
     to: modern-testing-helpers

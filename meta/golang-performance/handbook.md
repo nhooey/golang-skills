@@ -20,9 +20,9 @@ Measurement-driven Go optimization using `benchstat`, `pprof`, escape analysis, 
 ## Linter-enforced invariants
 
 - **`golang.prealloc`** (`golangci-lint`)
-  - Preallocate slices with `make([]T, 0, len(src))` when the final capacity is known before appending in a loop.
+  - **Preallocate known-capacity slices:** Use `make([]T, 0, len(src))` when the final length is known before appending in a loop.
 - **`golang.perfsprint`** (`golangci-lint`)
-  - Replace trivial `fmt.Sprintf` calls with faster `strconv` or `errors.New` equivalents.
+  - **Avoid trivial `fmt.Sprintf` allocations:** Replace simple string formatting with `strconv` or `errors.New`.
 - **`golang.makezero`** (`golangci-lint`)
   - **Preallocate with zero length (`make([]T, 0, n)`), not `make([]T, n)` before `append`:** Appending to a non-zero-length slice prepends `n` zero elements and forces an immediate reallocation.
 
@@ -32,4 +32,3 @@ Measurement-driven Go optimization using `benchstat`, `pprof`, escape analysis, 
 - `golang-concurrency`: diagnosing lock contention and goroutine fan-out overhead.
 - `golang-hygiene`: value semantics, boundary copies, and zero-value data design.
 - `golang-tooling`: `golangci-lint` v2 performance linters and build flags.
-- Smaller-model tiers: [model-tiers/standard.md](model-tiers/standard.md) and [model-tiers/compact.md](model-tiers/compact.md).

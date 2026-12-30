@@ -2,10 +2,6 @@
 
 ## Included maintainer rationale
 
-- **`absorbed-basic-err-check`**:
-  - **maintainer:** Standard Go guard-clause idiom absorbed by frontier models.
-- **`absorbed-gofmt-and-loopvar`**:
-  - **maintainer:** Absorbed baseline formatting and Go 1.22 loop semantics.
 - **`lint-copyloopvar`**:
   - **maintainer:** Enforced mechanically via golangci-lint copyloopvar.
 - **`lint-errcheck`**:
@@ -28,6 +24,15 @@
   - **maintainer:** Enforced mechanically via golangci-lint revive.
 - **`pure-core-thin-shell`**:
   - **maintainer:** Keeps unit tests fast and deterministic without mocks or global overrides.
+
+## Omitted items
+
+- **`absorbed-basic-err-check`** (declared `included`):
+  - **classifier:** Omitted from profile "frontier" because concept is marked model_absorbed.
+  - **maintainer:** Standard Go guard-clause idiom absorbed by frontier models.
+- **`absorbed-gofmt-and-loopvar`** (declared `included`):
+  - **classifier:** Omitted from profile "frontier" because concept is marked model_absorbed.
+  - **maintainer:** Absorbed baseline formatting and Go 1.22 loop semantics.
 
 ## Rejected items
 
@@ -68,17 +73,16 @@
 | `absorbed-gofmt-and-loopvar` | full | omit (absorbed) | omit (absorbed) | omit (absorbed) | — |
 | `sec-linters` | full | full | full | full | — |
 | `list-linters` | full | full | full | full | — |
-| `lint-errcheck` | full | linter | linter | linter | linter (golangci-lint) |
-| `lint-errorlint` | full | linter | linter | linter | linter (golangci-lint) |
+| `lint-errcheck` | full | full | full | full | linter (golangci-lint) |
+| `lint-errorlint` | full | full | full | full | linter (golangci-lint) |
 | `lint-nilerr` | full | full | full | full | linter (golangci-lint) |
 | `lint-nilnil` | full | full | full | full | linter (golangci-lint) |
 | `lint-exhaustive` | full | full | full | full | linter (golangci-lint) |
-| `lint-modernize` | full | linter | linter | linter | linter (golangci-lint) |
-| `lint-copyloopvar` | full | linter | linter | linter | linter (golangci-lint) |
-| `lint-intrange` | full | linter | linter | linter | linter (golangci-lint) |
-| `lint-revive` | full | linter | linter | linter | linter (golangci-lint) |
-| `lint-gocritic` | full | linter | linter | linter | linter (golangci-lint) |
+| `lint-modernize` | full | full | full | full | linter (golangci-lint) |
+| `lint-copyloopvar` | full | full | full | full | linter (golangci-lint) |
+| `lint-intrange` | full | full | full | full | linter (golangci-lint) |
+| `lint-revive` | full | full | full | full | linter (golangci-lint) |
+| `lint-gocritic` | full | full | full | full | linter (golangci-lint) |
 | `sec-related` | full | full | full | full | — |
 | `list-related` | full | full | full | full | — |
 | `related-skills-list` | full | full | full | full | — |
-| `model-tiers-links` | full | omit | omit | full | — |

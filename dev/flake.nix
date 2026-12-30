@@ -18,7 +18,6 @@
     agent-skills-citena = {
       url = "github:nhooey/agent-skills-citena";
       inputs = {
-        nixpkgs.follows = "dev-nixpkgs";
         flake-parts.follows = "dev-flake-parts";
         systems.follows = "dev-systems";
       };
@@ -46,7 +45,6 @@
     norma = {
       url = "github:nhooey/norma";
       inputs = {
-        nixpkgs.follows = "dev-nixpkgs";
         flake-parts.follows = "dev-flake-parts";
         systems.follows = "dev-systems";
       };

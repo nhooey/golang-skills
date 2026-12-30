@@ -215,12 +215,11 @@ nodes:
                 tags:
                   - concurrency
                   - context
-                skill_projection: omit
                 traces_to:
                   - context-first-arg-no-values
                 reasons:
                   - audience: agent
-                    text: Pass `context.Context` explicitly to methods instead of storing it in struct fields.
+                    text: "**Keep `context.Context` out of structs:** Pass `ctx` explicitly to methods instead of storing it in struct fields."
                   - audience: maintainer
                     text: Enforced mechanically via golangci-lint containedctx.
                 fragment:
@@ -255,10 +254,9 @@ nodes:
                 tags:
                   - concurrency
                   - context
-                skill_projection: omit
                 reasons:
                   - audience: agent
-                    text: Use context-aware constructors (`http.NewRequestWithContext`, `exec.CommandContext`, `net.Dialer.DialContext`) so I/O honors cancellation.
+                    text: "**Use context-aware I/O constructors:** Prefer `http.NewRequestWithContext`, `exec.CommandContext`, and `net.Dialer.DialContext` so I/O honors cancellation."
                   - audience: maintainer
                     text: Enforced mechanically via golangci-lint noctx.
                 fragment:
@@ -274,12 +272,11 @@ nodes:
                 tags:
                   - concurrency
                   - correctness
-                skill_projection: omit
                 traces_to:
                   - channels-vs-mutexes
                 reasons:
                   - audience: agent
-                    text: Enable full `go vet` analyzers (including `copylocks`, `lostcancel`, and `waitgroup`) to catch synchronization bugs statically.
+                    text: "**Keep `go vet` concurrency analyzers clean:** Never copy locks, leak cancel functions, or misuse `sync.WaitGroup`."
                   - audience: maintainer
                     text: Enforced via golangci-lint govet with enable-all minus fieldalignment.
                 fragment:
@@ -306,11 +303,3 @@ nodes:
                   - `golang-testing`: deterministic concurrency testing with `testing/synctest` and `-race`.
                   - `golang-http-services`: graceful HTTP shutdown, request context propagation, and client timeouts.
                   - `golang-performance`: mutex/block profiling with `pprof` and contention analysis.
-              - kind: prose
-                id: model-tiers-links
-                origin: original
-                body: "- Smaller-model tiers: [model-tiers/standard.md](model-tiers/standard.md) and [model-tiers/compact.md](model-tiers/compact.md)."
-                profile_modes:
-                  compact: omit
-                  standard: omit
-                  frontier: full

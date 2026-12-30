@@ -2,14 +2,18 @@
 
 ## Included maintainer rationale
 
-- **`absorbed-table-driven-basics`**:
-  - **maintainer:** Basic table-driven test syntax is absorbed by frontier models.
 - **`lint-thelper`**:
   - **maintainer:** Enforced mechanically via golangci-lint thelper.
 - **`lint-tparallel`**:
   - **maintainer:** Enforced mechanically via golangci-lint tparallel.
 - **`lint-usetesting`**:
   - **maintainer:** Enforced mechanically via golangci-lint usetesting.
+
+## Omitted items
+
+- **`absorbed-table-driven-basics`** (declared `included`):
+  - **classifier:** Omitted from profile "frontier" because concept is marked model_absorbed.
+  - **maintainer:** Basic table-driven test syntax is absorbed by frontier models.
 
 ## Rejected items
 
@@ -41,10 +45,9 @@
 | `rejected-sleep-sync` | rejected | rejected | rejected | rejected | — |
 | `sec-linters` | full | full | full | full | — |
 | `list-linters` | full | full | full | full | — |
-| `lint-thelper` | full | linter | linter | linter | linter (golangci-lint) |
+| `lint-thelper` | full | full | full | full | linter (golangci-lint) |
 | `lint-tparallel` | full | full | full | full | linter (golangci-lint) |
-| `lint-usetesting` | full | linter | linter | linter | linter (golangci-lint) |
+| `lint-usetesting` | full | full | full | full | linter (golangci-lint) |
 | `sec-related` | full | full | full | full | — |
 | `list-related` | full | full | full | full | — |
 | `related-skills-list` | full | full | full | full | — |
-| `model-tiers-links` | full | omit | omit | full | — |

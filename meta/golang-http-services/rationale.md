@@ -2,8 +2,6 @@
 
 ## Included maintainer rationale
 
-- **`absorbed-http-headers-before-write`**:
-  - **maintainer:** Basic net/http header ordering is absorbed by frontier models.
 - **`lint-bodyclose`**:
   - **maintainer:** Enforced mechanically via golangci-lint bodyclose.
 - **`lint-gosec`**:
@@ -12,6 +10,12 @@
   - **maintainer:** Enforced mechanically via golangci-lint rowserrcheck.
 - **`lint-sqlclosecheck`**:
   - **maintainer:** Enforced mechanically via golangci-lint sqlclosecheck.
+
+## Omitted items
+
+- **`absorbed-http-headers-before-write`** (declared `included`):
+  - **classifier:** Omitted from profile "frontier" because concept is marked model_absorbed.
+  - **maintainer:** Basic net/http header ordering is absorbed by frontier models.
 
 ## Rejected items
 
@@ -48,11 +52,10 @@
 | `rejected-sql-sprintf` | rejected | rejected | rejected | rejected | — |
 | `sec-linters` | full | full | full | full | — |
 | `list-linters` | full | full | full | full | — |
-| `lint-bodyclose` | full | linter | linter | linter | linter (golangci-lint) |
-| `lint-sqlclosecheck` | full | linter | linter | linter | linter (golangci-lint) |
-| `lint-rowserrcheck` | full | linter | linter | linter | linter (golangci-lint) |
+| `lint-bodyclose` | full | full | full | full | linter (golangci-lint) |
+| `lint-sqlclosecheck` | full | full | full | full | linter (golangci-lint) |
+| `lint-rowserrcheck` | full | full | full | full | linter (golangci-lint) |
 | `lint-gosec` | full | full | full | full | linter (golangci-lint) |
 | `sec-related` | full | full | full | full | — |
 | `list-related` | full | full | full | full | — |
 | `related-skills-list` | full | full | full | full | — |
-| `model-tiers-links` | full | omit | omit | full | — |
