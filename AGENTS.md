@@ -10,7 +10,7 @@ Project skills are declared in `.agents/skills.yaml` and reconciled into `.agent
 - **`sources/golang-*/`**: declarative skill manifests (`skill.yaml`) and public citation catalogs (`sources.yaml`).
 - **`skills/golang-*/`**: compiled frontier-only skill (`SKILL.md`) packaged by `flake.nix`.
 - **`meta/golang-*/`**: compiled complete handbooks (`handbook.md`), rationale and profile coverage matrices (`rationale.md`), and citation provenance (`provenance.yaml`).
-- **`linters/`**: per-skill `norma` check-fragment catalogs (`linters/golang-*/check-fragments.yaml`), `linters/norma.yaml`, and the `norma`-composed `golangci-lint` v2 configuration (`linters/.golangci.yaml`).
+- **`linters/`**: per-skill `norma` check-fragment catalogs (`linters/golang-*/check-fragments.yaml`) and `linters/norma.yaml`.
 - **`tools/compile-skills.sh`**: standalone build and `--check` parity script driving `agent-skills-citena`, `norma`, `check-jsonschema`, and `golangci-lint config verify`.
 - **`flake.nix` and `dev/`**: root consumer flake using `agent-skills-nix.lib.mkAllSkillsFlake` with `discoverCheckFragments ./linters` and `flake-parts` `partitions.dev` for dev shell, formatting, and checks.
 
@@ -19,6 +19,6 @@ Project skills are declared in `.agents/skills.yaml` and reconciled into `.agent
 Enter the dev shell with `nix develop` and run `menu` to list commands:
 
 - **`check`**: runs `nix flake check` across all skill packages, `agent-skills-nix` checks (`skill-layout`, `skill-description`, `skill-lint`, `skill-shipped-links`, `skill-budget`, `skill-public-leak`, `skill-lock`, `skills-manifest-schema`), `compiled-skills-parity`, `passthru-check-fragments`, and `treefmt`.
-- **`compile-skills`**: recompiles all skills, metadata, check-fragment catalogs, and `linters/.golangci.yaml` from `sources/`.
+- **`compile-skills`**: recompiles all skills, metadata, and check-fragment catalogs from `sources/`, and verifies the `norma`-composed `golangci-lint` v2 config in a temporary directory.
 - **`fmt`**: runs `nix fmt` (`nixfmt`, `shfmt`, `yamlfmt`, and `markdown-sentence-per-line`).
 - **`update-flake`**: refreshes `flake.lock` and `dev/flake.lock`.

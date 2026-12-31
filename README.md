@@ -3,7 +3,7 @@
 Agent skills for writing Go, packaged as a Nix flake with [`agent-skills-nix`](https://github.com/nhooey/agent-skills-nix).
 
 Each skill lives under [`skills/`](skills/) with a `golang-` slug and a single-line trigger `description` so skills show up cleanly in autocomplete lists.
-Declarative skill manifests and citations live under [`sources/`](sources/) and compile via [`agent-skills-citena`](https://github.com/nhooey/agent-skills-citena) into frontier-only skills (`SKILL.md`) under [`skills/`](skills/), handbooks, rationale, and provenance under [`meta/`](meta/), and per-skill `norma` check-fragment catalogs plus a [`norma`](https://github.com/nhooey/norma)-composed `golangci-lint` v2 config under [`linters/`](linters/).
+Declarative skill manifests and citations live under [`sources/`](sources/) and compile via [`agent-skills-citena`](https://github.com/nhooey/agent-skills-citena) into frontier-only skills (`SKILL.md`) under [`skills/`](skills/), handbooks, rationale, and provenance under [`meta/`](meta/), and per-skill `norma` check-fragment catalogs under [`linters/`](linters/).
 
 ## Skills
 
@@ -19,7 +19,7 @@ Declarative skill manifests and citations live under [`sources/`](sources/) and 
 ## Linter configuration
 
 Per-skill check-fragment catalogs live at `linters/golang-*/check-fragments.yaml`.
-[`norma`](https://github.com/nhooey/norma) resolves [`linters/norma.yaml`](linters/norma.yaml) directly against the six per-skill catalogs to compose [`linters/.golangci.yaml`](linters/.golangci.yaml).
+[`norma`](https://github.com/nhooey/norma) resolves [`linters/norma.yaml`](linters/norma.yaml) directly against the six per-skill catalogs in a temporary directory during `compile-skills` and `nix flake check` to verify the composed `golangci-lint` v2 configuration with `golangci-lint config verify`.
 Each per-skill package exposes its `check-fragments.yaml` path via `passthru.checkFragments`, and the aggregate package exposes the lossless per-skill map via `passthru.checkFragmentsBySkill` for downstream `norma` consumption.
 
 ## Usage with Nix
@@ -51,7 +51,7 @@ Each skill derivation installs `$out/share/agent-skills/<skill>/SKILL.md` and ex
 Enter the development shell with `nix develop` and run `menu` to list commands:
 
 - **`check`**: runs `nix flake check` (builds every skill package, validates skill layout, single-line trigger descriptions, lint rules, shipped links, startup token budget, public-leak guard, flake lock deduplication, `.agents/skills.yaml` schema, compiled skill and `norma` parity, `passthru.checkFragments` / `passthru.checkFragmentsBySkill` schema validation, and `treefmt`).
-- **`compile-skills`**: verifies all manifests with `agent-skills-citena`, recompiles frontier-only `skills/`, `meta/`, and `linters/golang-*/check-fragments.yaml`, composes `linters/.golangci.yaml` directly from the per-skill catalogs via `norma`, and validates all outputs.
+- **`compile-skills`**: verifies all manifests with `agent-skills-citena`, recompiles frontier-only `skills/`, `meta/`, and `linters/golang-*/check-fragments.yaml`, composes the `golangci-lint` v2 configuration via `norma` in a temporary directory, and validates all outputs with `check-jsonschema` and `golangci-lint config verify`.
 - **`fmt`**: formats `.nix`, `.sh`, `.yaml`/`.yml`, and `.md` (one sentence per line) via `nix fmt`.
 - **`update-flake`**: updates root and `dev/` flake inputs.
 

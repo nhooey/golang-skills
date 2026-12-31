@@ -6,9 +6,9 @@ usage() {
 Usage: compile-skills.sh [--repo <dir>] [--check]
 
 Recompile all Go skills from sources/golang-*/ via agent-skills-citena
-(frontier profile), compose linters/.golangci.yaml via norma from the
-per-skill check-fragments.yaml catalogs, and validate all check-fragments.yaml
-and .golangci.yaml outputs.
+(frontier profile), compose the golangci-lint v2 config via norma in a
+temporary directory from the per-skill check-fragments.yaml catalogs,
+and validate all check-fragments.yaml and composed .golangci.yaml outputs.
 
 Options:
   --repo <dir>  Repository root (default: parent of tools/)
@@ -128,10 +128,6 @@ if [ ! -f "$composed_golangci" ]; then
 	printf 'Expected norma to compose %s\n' "$composed_golangci" >&2
 	exit 1
 fi
-cp -- "$composed_golangci" "$out_root/linters/.golangci.yaml"
-if command -v yamlfmt >/dev/null 2>&1; then
-	yamlfmt "$out_root/linters/.golangci.yaml"
-fi
 
 if [ -n "${NORMA_SCHEMAS:-}" ]; then
 	schema_file="$NORMA_SCHEMAS/check-fragments.schema.json"
@@ -143,7 +139,7 @@ if [ -n "${NORMA_SCHEMAS:-}" ]; then
 fi
 
 if command -v golangci-lint >/dev/null 2>&1; then
-	golangci-lint config verify --config "$out_root/linters/.golangci.yaml"
+	golangci-lint config verify --config "$composed_golangci"
 fi
 
 if [ "$check_mode" = "true" ]; then
@@ -163,5 +159,3 @@ for skill in "${skills[@]}"; do
 	cp -R -- "$out_root/meta/$skill" "$repo_root/meta/$skill"
 	cp -R -- "$out_root/linters/$skill" "$repo_root/linters/$skill"
 done
-
-cp -- "$out_root/linters/.golangci.yaml" "$repo_root/linters/.golangci.yaml"

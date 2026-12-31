@@ -43,7 +43,6 @@
                 pkgs.check-jsonschema
                 pkgs.diffutils
                 pkgs.golangci-lint
-                pkgs.yamlfmt
               ];
               NORMA_HARNESS_SPECS = "${normaHarnessSpecs}";
               NORMA_SCHEMAS = "${normaSchemas}";
@@ -174,7 +173,7 @@
           {
             name = "compile-skills";
             category = "dev";
-            help = "Recompile skills, metadata, check fragments, and golangci-lint config";
+            help = "Recompile skills, metadata, and check fragments, and verify golangci-lint config";
             command = ''exec "$PRJ_ROOT/tools/compile-skills.sh" "$@"'';
           }
           {
