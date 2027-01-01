@@ -39,7 +39,7 @@ nodes:
                 id: benchstat-workflow
                 work_id: go-benchstat
                 witness_id: w-go-benchstat
-                origin: derived
+                origin: cited
                 body: |-
                   - **Validate every change with `benchstat`:** Run `go test -bench=^BenchmarkTarget$ -benchmem -count=10 ./...` before and after an optimization and compare with `benchstat old.txt new.txt`.
                     Keep an optimization only when `ns/op`, `B/op`, or `allocs/op` shows a statistically significant win rather than noise (`~`).
@@ -63,7 +63,7 @@ nodes:
                 id: pprof-and-trace
                 work_id: go-diagnostics
                 witness_id: w-go-diagnostics
-                origin: derived
+                origin: cited
                 body: |-
                   - **Pick the profile that matches the symptom:** Capture CPU time (`-cpuprofile`), allocation volume (`-memprofile`, inspecting `alloc_objects` and `alloc_space` rather than only live `inuse_space`), lock contention (`-mutexprofile`), blocking (`-blockprofile`), or execution traces (`go test -trace` / `go tool trace`) for scheduler stalls.
                     Never expose `net/http/pprof` on a public listener; bind debug endpoints to loopback only.
@@ -96,7 +96,7 @@ nodes:
                 id: escape-analysis-and-buffers
                 work_id: uber-go-style
                 witness_id: w-uber-go-style
-                origin: derived
+                origin: cited
                 body: |-
                   - **Inspect escapes and eliminate hot-path heap churn:** Check `go build -gcflags="-m"` to see why hot-path values escape (interface boxing, returning pointers to locals, capturing mutable locals in closures).
                     Prefer `strconv` over `fmt.Sprintf`, reuse buffers via `strings.Builder` or `bytes.Buffer`, and reach for `sync.Pool` only for measured high-churn allocations—always resetting pooled values before `Put` and dropping oversized buffers.
@@ -113,7 +113,7 @@ nodes:
                 id: gc-pressure-and-runtime
                 work_id: go-gc-guide
                 witness_id: w-go-gc-guide
-                origin: derived
+                origin: cited
                 body: |-
                   - **Reduce pointer density and tune `GOMEMLIMIT` deliberately:** Store flat value slices (`[]Item`) instead of pointer slices (`[]*Item`) when values are small so the GC skips scanning pointer-free spans.
                     Set `GOMEMLIMIT` in memory-constrained containers (leaving headroom for non-heap memory) and adjust `GOGC` only with live heap/CPU telemetry; rely on Go 1.24+ Swiss Table maps and Go 1.25-1.26 small-object allocator improvements instead of hand-rolling custom hash tables.

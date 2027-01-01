@@ -3,7 +3,7 @@
 Agent skills for writing Go, packaged as a Nix flake with [`agent-skills-nix`](https://github.com/nhooey/agent-skills-nix).
 
 Each skill lives under [`skills/`](skills/) with a `golang-` slug and a single-line trigger `description` so skills show up cleanly in autocomplete lists.
-Declarative skill manifests and citations live under [`sources/`](sources/) and compile via [`agent-skills-citena`](https://github.com/nhooey/agent-skills-citena) into frontier-only skills (`SKILL.md`) under [`skills/`](skills/), handbooks, rationale, and provenance under [`meta/`](meta/), and per-skill `norma` check-fragment catalogs under [`linters/`](linters/).
+Declarative skill manifests and citations live under [`sources/`](sources/) and compile via [`agent-skills-citena`](https://github.com/nhooey/agent-skills-citena) into frontier-only skills (`SKILL.md`) under [`skills/`](skills/), companion handbooks, citation reports (`CITATIONS.md`), rationale, and provenance under [`meta/`](meta/), and per-skill `norma` check-fragment catalogs under [`linters/`](linters/).
 
 ## Skills
 

@@ -210,11 +210,7 @@ author_clusters:
         work_id: nixpkgs-go-manual
       work_id: nixpkgs-go-manual
 first_party_frontier:
-  counts:
-    derived: 7
-    original: 4
-    untraced: 11
-  derived:
+  cited:
     - go-mod-tool-directive
     - go-work-policy
     - golangci-lint-v2-schema
@@ -222,12 +218,16 @@ first_party_frontier:
     - lint-nolintlint
     - lint-staticcheck-baseline
     - nix-build-go-module
+  counts:
+    cited: 7
+    original: 4
+    uncited: 11
   original:
     - absorbed-go-mod-tidy
     - rejected-blanket-nolint
     - rejected-golangci-v1-syntax
     - related-skills-list
-  untraced:
+  uncited:
     - list-lint-and-vuln
     - list-linters
     - list-modules-and-tools
@@ -277,7 +277,7 @@ nodes:
     kind: bibliographic
     maintainer_reasons: []
     non_included_citations: []
-    origin: derived
+    origin: cited
     rejected_alternatives:
       - agent_reasons: []
         index: 0
@@ -310,7 +310,7 @@ nodes:
     kind: bibliographic
     maintainer_reasons: []
     non_included_citations: []
-    origin: derived
+    origin: cited
     rejected_alternatives: []
   - agent_reasons: []
     citation_reasons: []
@@ -331,7 +331,7 @@ nodes:
     kind: bibliographic
     maintainer_reasons: []
     non_included_citations: []
-    origin: derived
+    origin: cited
     rejected_alternatives: []
   - agent_reasons: []
     citation_reasons: []
@@ -352,7 +352,7 @@ nodes:
     kind: bibliographic
     maintainer_reasons: []
     non_included_citations: []
-    origin: derived
+    origin: cited
     rejected_alternatives: []
   - agent_reasons:
       - audience: agent
@@ -448,7 +448,7 @@ nodes:
     kind: bibliographic
     maintainer_reasons: []
     non_included_citations: []
-    origin: derived
+    origin: cited
     rejected_alternatives: []
   - agent_reasons: []
     citation_reasons: []

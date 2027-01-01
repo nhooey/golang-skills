@@ -173,11 +173,7 @@ author_clusters:
         work_id: go-sql-pkg
       work_id: go-sql-pkg
 first_party_frontier:
-  counts:
-    derived: 9
-    original: 4
-    untraced: 12
-  derived:
+  cited:
     - http-client-hygiene
     - http-server-timeouts
     - lint-bodyclose
@@ -187,12 +183,16 @@ first_party_frontier:
     - os-root-filesystem-jail
     - parameterized-sql-and-rows
     - structured-slog
+  counts:
+    cited: 9
+    original: 4
+    uncited: 12
   original:
     - absorbed-http-headers-before-write
     - rejected-default-http-listen
     - rejected-sql-sprintf
     - related-skills-list
-  untraced:
+  uncited:
     - lint-gosec
     - list-http-client-and-slog
     - list-http-server
@@ -243,7 +243,7 @@ nodes:
     kind: bibliographic
     maintainer_reasons: []
     non_included_citations: []
-    origin: derived
+    origin: cited
     rejected_alternatives: []
   - agent_reasons: []
     citation_reasons: []
@@ -264,7 +264,7 @@ nodes:
     kind: bibliographic
     maintainer_reasons: []
     non_included_citations: []
-    origin: derived
+    origin: cited
     rejected_alternatives:
       - agent_reasons: []
         index: 0
@@ -400,7 +400,7 @@ nodes:
     kind: bibliographic
     maintainer_reasons: []
     non_included_citations: []
-    origin: derived
+    origin: cited
     rejected_alternatives: []
   - agent_reasons: []
     citation_reasons: []
@@ -421,7 +421,7 @@ nodes:
     kind: bibliographic
     maintainer_reasons: []
     non_included_citations: []
-    origin: derived
+    origin: cited
     rejected_alternatives: []
   - agent_reasons: []
     citation_reasons: []
@@ -442,7 +442,7 @@ nodes:
     kind: bibliographic
     maintainer_reasons: []
     non_included_citations: []
-    origin: derived
+    origin: cited
     rejected_alternatives: []
   - agent_reasons: []
     citation_reasons: []
@@ -551,7 +551,7 @@ nodes:
     kind: bibliographic
     maintainer_reasons: []
     non_included_citations: []
-    origin: derived
+    origin: cited
     rejected_alternatives: []
 schema_version: 1
 traces_to:

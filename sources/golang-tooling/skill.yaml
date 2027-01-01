@@ -43,7 +43,7 @@ nodes:
                 id: go-mod-tool-directive
                 work_id: go-124-release-notes
                 witness_id: w-go-124-notes
-                origin: derived
+                origin: cited
                 body: |-
                   - **Pin Go CLI tools with `go.mod` `tool` directives (Go 1.24+):** Register generators and checkers via `go get -tool <pkg>` and invoke them with `go tool <name>` (including `//go:generate go tool ...`) instead of legacy `tools.go` blank-import workarounds or unpinned global `go install`.
                     Keep non-Go tools in your Nix dev shell rather than `go.mod`.
@@ -67,7 +67,7 @@ nodes:
                 id: go-work-policy
                 work_id: go-modules-ref
                 witness_id: w-go-modules-ref
-                origin: derived
+                origin: cited
                 body: "- **Scope `go.work` intentionally:** Commit `go.work` only in tightly coupled multi-module monorepos where every contributor shares the same module layout; keep ad-hoc cross-repo `go.work` files untracked and gitignored."
                 cue: "- **`go.work` discipline:** Commit `go.work` only for coupled monorepos; gitignore ad-hoc local workspaces."
                 profile_modes:
@@ -98,7 +98,7 @@ nodes:
                 id: golangci-lint-v2-schema
                 work_id: golangci-lint-v2-docs
                 witness_id: w-golangci-lint-v2
-                origin: derived
+                origin: cited
                 body: |-
                   - **Write strict `golangci-lint` v2 configs (`version: "2"`):** Declare `version: "2"`, select `linters.default: standard` (never legacy v1 `enable-all` / `disable-all`), opt into `linters.exclusions.presets`, place `gofmt` / `goimports` under top-level `formatters`, and anchor config-relative paths with `run.relative-path-mode: cfg` or `${base-path}`.
                     Run `golangci-lint migrate` when upgrading existing v1 configs.
@@ -115,7 +115,7 @@ nodes:
                 id: govulncheck-and-vet
                 work_id: govulncheck-docs
                 witness_id: w-govulncheck-docs
-                origin: derived
+                origin: cited
                 body: |-
                   - **Gate with `go vet` and `govulncheck ./...`:** Run `go vet ./...` on every change and `govulncheck ./...` in CI or release checks to report only vulnerabilities reachable along your call graph rather than noisy dependency-list CVE alerts.
                     Use `go fix` / `modernize` analyzers to adopt newer Go standard library APIs mechanically.
@@ -156,7 +156,7 @@ nodes:
                 id: nix-build-go-module
                 work_id: nixpkgs-go-manual
                 witness_id: w-nixpkgs-go-manual
-                origin: derived
+                origin: cited
                 body: |-
                   - **Package Go cleanly with Nix `buildGoModule`:** Always specify `subPackages` (so helper/example binaries are not built inadvertently), use `proxyVendor = true` with a pinned `vendorHash` (refreshing via `lib.fakeHash`), set `env.CGO_ENABLED = 0;` for pure-Go static binaries, strip symbols with `ldflags = [ "-s" "-w" ]`, and pass `-trimpath` for reproducible builds.
                     Keep compiled repo packages out of `devShells.default` so `nix develop` stays instant across edits.

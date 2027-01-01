@@ -39,7 +39,7 @@ nodes:
                 id: http-server-timeouts
                 work_id: go-http-pkg
                 witness_id: w-go-http-pkg
-                origin: derived
+                origin: cited
                 body: |-
                   - **Always configure explicit `http.Server` timeouts:** Construct an `&http.Server{}` with `ReadHeaderTimeout`, `ReadTimeout`, `WriteTimeout`, and `IdleTimeout` instead of calling package-level `http.ListenAndServe` (which leaves connections unbounded against Slowloris attacks).
                     Use `http.NewServeMux()` with Go 1.22+ method and wildcard patterns (`"GET /items/{id}"`, `r.PathValue("id")`) before adding a third-party router.
@@ -63,7 +63,7 @@ nodes:
                 id: max-bytes-and-shutdown
                 work_id: go-http-pkg
                 witness_id: w-go-http-pkg
-                origin: derived
+                origin: cited
                 body: |-
                   - **Bound request bodies and drain on shutdown:** Wrap `r.Body` with `http.MaxBytesReader(w, r.Body, limit)` before decoding untrusted payloads to prevent memory exhaustion.
                     Trap `SIGINT` and `SIGTERM` via `signal.NotifyContext`, treat `errors.Is(err, http.ErrServerClosed)` as clean stop, and drain in-flight requests with `srv.Shutdown(shutdownCtx)` under a bounded deadline.
@@ -104,7 +104,7 @@ nodes:
                 id: http-client-hygiene
                 work_id: go-http-pkg
                 witness_id: w-go-http-pkg
-                origin: derived
+                origin: cited
                 body: |-
                   - **Configure dedicated `http.Client` instances and drain bodies:** Never use `http.DefaultClient` (zero timeout) in services; reuse a configured `*http.Client` with explicit `Timeout` or transport timeouts, build requests with `http.NewRequestWithContext`, and `defer resp.Body.Close()` after draining unread bytes (`io.Copy(io.Discard, io.LimitReader(resp.Body, ...))`) so HTTP/1.1 keep-alive connections return to the pool.
                 cue: "- **Dedicated `http.Client` and body draining:** Reuse a configured `*http.Client` with timeouts, use `http.NewRequestWithContext`, and drain + close `resp.Body`."
@@ -120,7 +120,7 @@ nodes:
                 id: structured-slog
                 work_id: go-slog-pkg
                 witness_id: w-go-slog-pkg
-                origin: derived
+                origin: cited
                 body: |-
                   - **Emit structured `log/slog` attributes:** Use `log/slog` with explicit handlers (`slog.NewJSONHandler` in services), pass request context via `InfoContext`/`ErrorContext`, prefer typed attributes (`slog.String`, `slog.Int`, `slog.Any`) on hot paths, and never log credentials, tokens, or raw secrets.
                     Inject `*slog.Logger` rather than mutating global logger state inside libraries.
@@ -145,7 +145,7 @@ nodes:
                 id: os-root-filesystem-jail
                 work_id: go-124-release-notes
                 witness_id: w-go-124-notes
-                origin: derived
+                origin: cited
                 body: "- **Jail untrusted file paths with `os.OpenRoot` / `os.Root` (Go 1.24+):** Scope user-supplied relative paths through an `*os.Root` instead of manual `filepath.Clean` + `strings.HasPrefix` checks so `..` segments and symlinks cannot escape the directory tree."
                 cue: "- **Prevent path traversal with `os.Root` (Go 1.24+):** Open untrusted paths via `os.OpenRoot` rather than manual `filepath.Clean` prefix checks."
                 profile_modes:
@@ -160,7 +160,7 @@ nodes:
                 id: parameterized-sql-and-rows
                 work_id: go-sql-pkg
                 witness_id: w-go-sql-pkg
-                origin: derived
+                origin: cited
                 body: |-
                   - **Parameterize every SQL query and check `rows.Err()`:** Always pass dynamic values via driver placeholders (`$1`, `?`) using `*Context` methods (`QueryContext`, `ExecContext`), never string formatting.
                     Always `defer rows.Close()` immediately after checking the query error and check `rows.Err()` after the `rows.Next()` loop finishes.

@@ -299,11 +299,7 @@ author_clusters:
         work_id: go-testing-pkg
       work_id: go-testing-pkg
 first_party_frontier:
-  counts:
-    derived: 8
-    original: 3
-    untraced: 10
-  derived:
+  cited:
     - benchmark-b-loop
     - failure-messages-and-race
     - lint-thelper
@@ -312,11 +308,15 @@ first_party_frontier:
     - native-fuzz-invariants
     - synctest-bubbles
     - test-core-and-fakes
+  counts:
+    cited: 8
+    original: 3
+    uncited: 10
   original:
     - absorbed-table-driven-basics
     - rejected-sleep-sync
     - related-skills-list
-  untraced:
+  uncited:
     - lint-tparallel
     - list-concurrency-fuzz-bench
     - list-linters
@@ -365,7 +365,7 @@ nodes:
     kind: bibliographic
     maintainer_reasons: []
     non_included_citations: []
-    origin: derived
+    origin: cited
     rejected_alternatives: []
   - agent_reasons: []
     citation_reasons: []
@@ -386,7 +386,7 @@ nodes:
     kind: bibliographic
     maintainer_reasons: []
     non_included_citations: []
-    origin: derived
+    origin: cited
     rejected_alternatives: []
   - agent_reasons:
       - audience: agent
@@ -506,7 +506,7 @@ nodes:
     kind: bibliographic
     maintainer_reasons: []
     non_included_citations: []
-    origin: derived
+    origin: cited
     rejected_alternatives: []
   - agent_reasons: []
     citation_reasons: []
@@ -527,7 +527,7 @@ nodes:
     kind: bibliographic
     maintainer_reasons: []
     non_included_citations: []
-    origin: derived
+    origin: cited
     rejected_alternatives: []
   - agent_reasons: []
     citation_reasons: []
@@ -625,7 +625,7 @@ nodes:
     kind: bibliographic
     maintainer_reasons: []
     non_included_citations: []
-    origin: derived
+    origin: cited
     rejected_alternatives:
       - agent_reasons: []
         index: 0
@@ -658,7 +658,7 @@ nodes:
     kind: bibliographic
     maintainer_reasons: []
     non_included_citations: []
-    origin: derived
+    origin: cited
     rejected_alternatives: []
 schema_version: 1
 traces_to:
