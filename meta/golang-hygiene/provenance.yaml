@@ -283,11 +283,7 @@ author_clusters:
         year: 2026
       work_id: go-126-release-notes
 first_party_frontier:
-  counts:
-    derived: 9
-    original: 7
-    untraced: 19
-  derived:
+  cited:
     - avoid-init-and-globals
     - consumer-side-interfaces
     - handle-errors-once-no-panic
@@ -297,6 +293,10 @@ first_party_frontier:
     - package-naming-and-stutter
     - wrap-and-inspect-errors
     - zero-value-and-boundary-copies
+  counts:
+    cited: 9
+    original: 7
+    uncited: 19
   original:
     - absorbed-basic-err-check
     - absorbed-gofmt-and-loopvar
@@ -305,7 +305,7 @@ first_party_frontier:
     - rejected-string-error-matching
     - related-skills-list
     - table-driven-dispatch
-  untraced:
+  uncited:
     - lint-copyloopvar
     - lint-errcheck
     - lint-exhaustive
@@ -380,7 +380,7 @@ nodes:
     kind: bibliographic
     maintainer_reasons: []
     non_included_citations: []
-    origin: derived
+    origin: cited
     rejected_alternatives:
       - agent_reasons: []
         index: 0
@@ -423,7 +423,7 @@ nodes:
     kind: bibliographic
     maintainer_reasons: []
     non_included_citations: []
-    origin: derived
+    origin: cited
     rejected_alternatives: []
   - agent_reasons: []
     citation_reasons: []
@@ -454,7 +454,7 @@ nodes:
     kind: bibliographic
     maintainer_reasons: []
     non_included_citations: []
-    origin: derived
+    origin: cited
     rejected_alternatives: []
   - agent_reasons:
       - audience: agent
@@ -654,7 +654,7 @@ nodes:
     kind: bibliographic
     maintainer_reasons: []
     non_included_citations: []
-    origin: derived
+    origin: cited
     rejected_alternatives: []
   - agent_reasons: []
     citation_reasons: []
@@ -675,7 +675,7 @@ nodes:
     kind: bibliographic
     maintainer_reasons: []
     non_included_citations: []
-    origin: derived
+    origin: cited
     rejected_alternatives: []
   - agent_reasons: []
     citation_reasons: []
@@ -816,7 +816,7 @@ nodes:
     kind: bibliographic
     maintainer_reasons: []
     non_included_citations: []
-    origin: derived
+    origin: cited
     rejected_alternatives: []
   - agent_reasons: []
     citation_reasons: []
@@ -847,7 +847,7 @@ nodes:
     kind: bibliographic
     maintainer_reasons: []
     non_included_citations: []
-    origin: derived
+    origin: cited
     rejected_alternatives: []
 schema_version: 1
 traces_to:

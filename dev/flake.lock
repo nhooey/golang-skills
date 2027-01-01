@@ -32,21 +32,21 @@
     "agent-skills-citena": {
       "inputs": {
         "citena": "citena",
-        "clj-nix": "clj-nix",
+        "clj-nix": "clj-nix_2",
         "flake-parts": [
           "dev-flake-parts"
         ],
-        "nixpkgs": "nixpkgs",
+        "nixpkgs": "nixpkgs_2",
         "systems": [
           "dev-systems"
         ]
       },
       "locked": {
-        "lastModified": 1798650406,
-        "narHash": "sha256-FAIB/wdkHu93UMUBqlqv905BXnxGYTrj2j2/iMEBfPk=",
+        "lastModified": 1798834877,
+        "narHash": "sha256-Pk8zCbHUc5L2lY+IGKyXKvtR+d6NN4SPWqpn/5nvCu8=",
         "owner": "nhooey",
         "repo": "agent-skills-citena",
-        "rev": "ffe5e861ba446d4ecf96b3ec7350e60c70bd7b21",
+        "rev": "d2b9cfeb559620540195389cea1d063537eb2402",
         "type": "github"
       },
       "original": {
@@ -83,29 +83,23 @@
     },
     "citena": {
       "inputs": {
-        "clj-nix": [
-          "agent-skills-citena",
-          "clj-nix"
-        ],
+        "clj-nix": "clj-nix",
         "flake-parts": [
           "agent-skills-citena",
           "flake-parts"
         ],
-        "nixpkgs": [
-          "agent-skills-citena",
-          "nixpkgs"
-        ],
+        "nixpkgs": "nixpkgs",
         "systems": [
           "agent-skills-citena",
           "systems"
         ]
       },
       "locked": {
-        "lastModified": 1798648773,
-        "narHash": "sha256-GSiqToB3qc/8oOjOYnuywLWUWphbsqJbPPH4rK6znMo=",
+        "lastModified": 1798831659,
+        "narHash": "sha256-x8cHHlBUuCNGlOmRd6ONjfXeuRCV5MJG2vqf2w2yPLo=",
         "owner": "nhooey",
         "repo": "citena",
-        "rev": "a4054af5c871000d6442b4ba79d43883e843494b",
+        "rev": "931c95d94f97b52699b7d28691d49bbeebf4da25",
         "type": "github"
       },
       "original": {
@@ -117,11 +111,13 @@
     "clj-nix": {
       "inputs": {
         "devshell": [
-          "agent-skills-citena"
+          "agent-skills-citena",
+          "citena"
         ],
         "nix-fetcher-data": "nix-fetcher-data",
         "nixpkgs": [
           "agent-skills-citena",
+          "citena",
           "nixpkgs"
         ]
       },
@@ -142,9 +138,34 @@
     "clj-nix_2": {
       "inputs": {
         "devshell": [
-          "norma"
+          "agent-skills-citena"
         ],
         "nix-fetcher-data": "nix-fetcher-data_2",
+        "nixpkgs": [
+          "agent-skills-citena",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1794654330,
+        "narHash": "sha256-Z9Z2a9/bGlwM8n1WhA8pp4pBXeybYswiJbgrpMN3n8U=",
+        "owner": "jlesquembre",
+        "repo": "clj-nix",
+        "rev": "eeae5dabead4008fad393e02f7b9f5bcd9a763a2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "jlesquembre",
+        "repo": "clj-nix",
+        "type": "github"
+      }
+    },
+    "clj-nix_3": {
+      "inputs": {
+        "devshell": [
+          "norma"
+        ],
+        "nix-fetcher-data": "nix-fetcher-data_3",
         "nixpkgs": [
           "norma",
           "nixpkgs"
@@ -267,6 +288,7 @@
       "inputs": {
         "nixpkgs": [
           "agent-skills-citena",
+          "citena",
           "clj-nix",
           "nixpkgs"
         ]
@@ -286,6 +308,28 @@
       }
     },
     "nix-fetcher-data_2": {
+      "inputs": {
+        "nixpkgs": [
+          "agent-skills-citena",
+          "clj-nix",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1792178580,
+        "narHash": "sha256-mgYSCONYCvRxseh3nssE2aLV3xeCXY6UVXkntgCUe+s=",
+        "owner": "jlesquembre",
+        "repo": "nix-fetcher-data",
+        "rev": "5df8c50525f4ea9f40b6ffe4183386d92e4874f5",
+        "type": "github"
+      },
+      "original": {
+        "owner": "jlesquembre",
+        "repo": "nix-fetcher-data",
+        "type": "github"
+      }
+    },
+    "nix-fetcher-data_3": {
       "inputs": {
         "nixpkgs": [
           "norma",
@@ -339,14 +383,30 @@
         "type": "github"
       }
     },
+    "nixpkgs_3": {
+      "locked": {
+        "lastModified": 1798271609,
+        "narHash": "sha256-RyqXT19cGiIB62mtaHsO+FqelbvC+LbF0q211xQyCxY=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "08188e72276848880a783b2a36619fe3766f3173",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "norma": {
       "inputs": {
         "agent-harness-specs": "agent-harness-specs",
-        "clj-nix": "clj-nix_2",
+        "clj-nix": "clj-nix_3",
         "flake-parts": [
           "dev-flake-parts"
         ],
-        "nixpkgs": "nixpkgs_2",
+        "nixpkgs": "nixpkgs_3",
         "systems": [
           "dev-systems"
         ]

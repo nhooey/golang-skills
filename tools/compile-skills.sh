@@ -92,6 +92,13 @@ for skill in "${skills[@]}"; do
 	cp -- "$raw_dir/SKILL.md" "$out_root/skills/$skill/SKILL.md"
 
 	mkdir -p "$out_root/meta/$skill"
+	for required_build_artifact in CITATIONS.md view-model.json; do
+		if [ ! -f "$raw_dir/$required_build_artifact" ]; then
+			printf 'Expected %s/%s\n' "$raw_dir" "$required_build_artifact" >&2
+			exit 1
+		fi
+	done
+	cp -- "$raw_dir/CITATIONS.md" "$out_root/meta/$skill/CITATIONS.md"
 	for meta_file in handbook.md provenance.yaml rationale.md; do
 		if [ -f "$raw_dir/$meta_file" ]; then
 			cp -- "$raw_dir/$meta_file" "$out_root/meta/$skill/$meta_file"

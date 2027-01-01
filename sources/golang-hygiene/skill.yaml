@@ -53,7 +53,7 @@ nodes:
                 id: consumer-side-interfaces
                 work_id: go-code-review-comments
                 witness_id: w-go-code-review-comments
-                origin: derived
+                origin: cited
                 body: |-
                   - **Define interfaces at the consumer:** Declare small 1-3 method interfaces in the package that consumes them and return concrete struct types from constructors.
                     Verify concrete compliance with `var _ Interface = (*Impl)(nil)` when a type must satisfy an external contract.
@@ -73,7 +73,7 @@ nodes:
                 id: avoid-init-and-globals
                 work_id: uber-go-style
                 witness_id: w-uber-go-style
-                origin: derived
+                origin: cited
                 body: |-
                   - **Avoid `init()` and mutable package globals:** Prefer explicit constructors and dependency wiring in `main` so startup order, error handling, and parallel tests stay deterministic.
                     Reserve `init()` strictly for side-effect-free registration required by standard APIs such as SQL drivers.
@@ -106,7 +106,7 @@ nodes:
                 id: zero-value-and-boundary-copies
                 work_id: uber-go-style
                 witness_id: w-uber-go-style
-                origin: derived
+                origin: cited
                 body: |-
                   - **Zero values and boundary copies:** Make structs usable at their zero value when practical, declare empty slices with `var s []T` instead of `[]T{}`, and clone incoming or outgoing slices and maps (`slices.Clone`, `maps.Clone`) at ownership boundaries so callers cannot mutate internal state.
                     Avoid pointers to interfaces and avoid embedding types in public structs when doing so leaks unintended methods.
@@ -126,7 +126,7 @@ nodes:
                 id: package-naming-and-stutter
                 work_id: google-go-style
                 witness_id: w-google-go-decisions
-                origin: derived
+                origin: cited
                 body: "- **Avoid package-name stutter and grab-bag packages:** Name packages with short singular nouns (never `util`, `common`, or `helpers`), keep initialisms uniform (`userID`, `HTTPClient`), and omit the package name from exported symbols (`config.Load`, not `config.LoadConfig`)."
                 cue: "- **No stutter or grab-bag packages:** Use singular package nouns (no `util`/`common`), uniform initialisms (`userID`), and non-stuttering names (`config.Load`)."
                 profile_modes:
@@ -157,7 +157,7 @@ nodes:
                 id: wrap-and-inspect-errors
                 work_id: go-126-release-notes
                 witness_id: w-go-126-notes
-                origin: derived
+                origin: cited
                 body: |-
                   - **Wrap with `%w` and inspect via `errors.Is` / `errors.AsType`:** Add concise lowercase context without trailing punctuation (`fmt.Errorf("load config %s: %w", path, err)`), and use `%v` instead of `%w` when deliberately hiding an internal dependency error at an API boundary.
                     Inspect error chains with `errors.Is` and `errors.AsType[*MyError](err)` (Go 1.26+; fall back to `errors.As` on older `go.mod` toolchains) instead of `==` or type assertions.
@@ -177,7 +177,7 @@ nodes:
                 id: handle-errors-once-no-panic
                 work_id: uber-go-style
                 witness_id: w-uber-go-style
-                origin: derived
+                origin: cited
                 body: "- **Handle errors once and never panic on runtime input:** Either return an error to the caller or log and handle it at the boundary—never log and return the same error; reserve `panic` for truly unreachable programmer invariants and use `errors.Join` when combining cleanup failures."
                 cue: "- **Handle once, no runtime panic:** Return or handle an error once (never both), combine deferred close errors with `errors.Join`, and never `panic` on runtime input."
                 profile_modes:
@@ -219,7 +219,7 @@ nodes:
                 id: modern-stdlib-helpers
                 work_id: go-124-release-notes
                 witness_id: w-go-124-notes
-                origin: derived
+                origin: cited
                 body: |-
                   - **Prefer Go 1.21-1.26 stdlib idioms:** Use `slices`, `maps`, `cmp.Or`, `min`/`max`, `clear`, `strings.Cut`/`CutPrefix`/`CutSuffix`, `iter.Seq` / `iter.Seq2` (`strings.SplitSeq`, `strings.Lines`), `omitzero` JSON struct tags for zero-value structs such as `time.Time`, and `any` instead of `interface{}`.
                     Drop legacy Go <1.22 loop-variable shadow copies (`v := v`).

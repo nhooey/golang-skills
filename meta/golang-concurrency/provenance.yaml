@@ -255,11 +255,7 @@ author_clusters:
         work_id: go-context-pkg
       work_id: go-context-pkg
 first_party_frontier:
-  counts:
-    derived: 8
-    original: 3
-    untraced: 14
-  derived:
+  cited:
     - channels-vs-mutexes
     - context-cause-and-afterfunc
     - context-first-arg-no-values
@@ -268,11 +264,15 @@ first_party_frontier:
     - lint-govet-copylocks
     - own-goroutine-exit
     - waitgroup-go
+  counts:
+    cited: 8
+    original: 3
+    uncited: 14
   original:
     - absorbed-race-detector
     - rejected-unbounded-goroutines
     - related-skills-list
-  untraced:
+  uncited:
     - lint-contextcheck
     - lint-fatcontext
     - lint-noctx
@@ -335,7 +335,7 @@ nodes:
     kind: bibliographic
     maintainer_reasons: []
     non_included_citations: []
-    origin: derived
+    origin: cited
     rejected_alternatives: []
   - agent_reasons: []
     citation_reasons: []
@@ -356,7 +356,7 @@ nodes:
     kind: bibliographic
     maintainer_reasons: []
     non_included_citations: []
-    origin: derived
+    origin: cited
     rejected_alternatives: []
   - agent_reasons: []
     citation_reasons: []
@@ -377,7 +377,7 @@ nodes:
     kind: bibliographic
     maintainer_reasons: []
     non_included_citations: []
-    origin: derived
+    origin: cited
     rejected_alternatives: []
   - agent_reasons: []
     citation_reasons: []
@@ -398,7 +398,7 @@ nodes:
     kind: bibliographic
     maintainer_reasons: []
     non_included_citations: []
-    origin: derived
+    origin: cited
     rejected_alternatives:
       - agent_reasons: []
         index: 0
@@ -555,7 +555,7 @@ nodes:
     kind: bibliographic
     maintainer_reasons: []
     non_included_citations: []
-    origin: derived
+    origin: cited
     rejected_alternatives: []
   - agent_reasons: []
     citation_reasons: []
@@ -652,7 +652,7 @@ nodes:
     kind: bibliographic
     maintainer_reasons: []
     non_included_citations: []
-    origin: derived
+    origin: cited
     rejected_alternatives: []
 schema_version: 1
 traces_to:

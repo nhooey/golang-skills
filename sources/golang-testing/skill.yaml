@@ -39,7 +39,7 @@ nodes:
                 id: test-core-and-fakes
                 work_id: google-go-style
                 witness_id: w-google-go-decisions
-                origin: derived
+                origin: cited
                 body: |-
                   - **Test pure core directly and fake narrow edges:** Pass values directly into core functions without temp files or mocks, and test I/O shells against small in-memory fakes of consumer-defined interfaces rather than code-generated call-order mocks.
                     Prefer external test packages (`package foo_test`) when verifying public API contracts.
@@ -56,7 +56,7 @@ nodes:
                 id: modern-testing-helpers
                 work_id: go-126-release-notes
                 witness_id: w-go-126-notes
-                origin: derived
+                origin: cited
                 body: |-
                   - **Use modern `testing.T` lifecycle primitives:** Call `t.Context()` (Go 1.24+) instead of `context.WithCancel(context.Background())`, `t.TempDir()` for scratch files, `t.Setenv()` / `t.Chdir()` for scoped overrides (incompatible with `t.Parallel()`), `t.Cleanup()` for teardown, and `t.ArtifactDir()` (Go 1.26+, persisted via `go test -artifacts`) for diagnostic dumps.
                     Mark every helper with `t.Helper()` so failure line numbers point to the caller.
@@ -79,7 +79,7 @@ nodes:
                 id: failure-messages-and-race
                 work_id: google-go-style
                 witness_id: w-google-go-decisions
-                origin: derived
+                origin: cited
                 body: |-
                   - **Write diagnostic `got`/`want` messages and verify isolation:** Format assertions as `got %v, want %v` (naming the inputs) and reserve `t.Fatal` for preconditions that make continuing nonsensical, using `t.Error` to report independent assertions.
                     Verify suites with `go test -race -shuffle=on -count=1 ./...` to catch data races, hidden test-order coupling, and cached false greens.
@@ -112,7 +112,7 @@ nodes:
                 id: synctest-bubbles
                 work_id: go-synctest-pkg
                 witness_id: w-go-synctest-pkg
-                origin: derived
+                origin: cited
                 body: |-
                   - **Test concurrent timers and channels inside `synctest.Test` (Go 1.25+):** Run time-dependent concurrent code inside `synctest.Test(t, func(t *testing.T) { ... })` so virtual time advances instantaneously when all bubble goroutines are durably blocked, and call `synctest.Wait()` to synchronize assertions with zero wall-clock `time.Sleep`.
                     Avoid real network sockets or external files inside a bubble because OS I/O is not durably blocked.
@@ -139,7 +139,7 @@ nodes:
                 id: native-fuzz-invariants
                 work_id: go-fuzzing-doc
                 witness_id: w-go-fuzzing-doc
-                origin: derived
+                origin: cited
                 body: |-
                   - **Assert invariants in `testing.F` fuzz targets:** Seed realistic edge cases with `f.Add(...)` and check general invariants (round-trip equality, no panics, bounded output, error consistency) rather than hardcoded examples.
                     Keep fuzz callbacks stateless and fast so `go test -fuzz=FuzzName -fuzztime=30s` explores deep inputs cleanly.
@@ -156,7 +156,7 @@ nodes:
                 id: benchmark-b-loop
                 work_id: go-124-release-notes
                 witness_id: w-go-124-notes
-                origin: derived
+                origin: cited
                 body: "- **Use `for b.Loop()` in benchmarks (Go 1.24+):** Prefer `for b.Loop()` over `for range b.N` because setup and teardown outside the loop are excluded automatically and the compiler preserves loop calls without manual package-level sink variables."
                 cue: "- **Modern benchmarks:** Use `for b.Loop()` (Go 1.24+) instead of `for range b.N` and manual sink variables."
                 profile_modes:

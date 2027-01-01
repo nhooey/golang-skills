@@ -252,22 +252,22 @@ author_clusters:
         work_id: uber-go-style
       work_id: uber-go-style
 first_party_frontier:
-  counts:
-    derived: 6
-    original: 3
-    untraced: 10
-  derived:
+  cited:
     - benchstat-workflow
     - escape-analysis-and-buffers
     - gc-pressure-and-runtime
     - lint-perfsprint
     - lint-prealloc
     - pprof-and-trace
+  counts:
+    cited: 6
+    original: 3
+    uncited: 10
   original:
     - absorbed-string-concat-loop
     - rejected-unmeasured-unsafe
     - related-skills-list
-  untraced:
+  uncited:
     - lint-makezero
     - list-allocations-gc
     - list-linters
@@ -316,7 +316,7 @@ nodes:
     kind: bibliographic
     maintainer_reasons: []
     non_included_citations: []
-    origin: derived
+    origin: cited
     rejected_alternatives:
       - agent_reasons: []
         index: 0
@@ -349,7 +349,7 @@ nodes:
     kind: bibliographic
     maintainer_reasons: []
     non_included_citations: []
-    origin: derived
+    origin: cited
     rejected_alternatives: []
   - agent_reasons: []
     citation_reasons: []
@@ -390,7 +390,7 @@ nodes:
     kind: bibliographic
     maintainer_reasons: []
     non_included_citations: []
-    origin: derived
+    origin: cited
     rejected_alternatives: []
   - agent_reasons:
       - audience: agent
@@ -490,7 +490,7 @@ nodes:
     kind: bibliographic
     maintainer_reasons: []
     non_included_citations: []
-    origin: derived
+    origin: cited
     rejected_alternatives: []
   - agent_reasons: []
     citation_reasons: []
