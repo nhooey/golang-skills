@@ -18,6 +18,9 @@
     let
       allSkills = self.packages.${system}.agent-skills-nhooey-golang-all;
       citenaPkg = inputs.agent-skills-citena.packages.${system}.default;
+      citenaCli = inputs.agent-skills-citena.inputs.citena.packages.${system}.default;
+      citenaCaptureAdapters =
+        inputs.agent-skills-citena.inputs.citena.packages.${system}.citena-capture-adapters;
       normaPkg = inputs.norma.packages.${system}.default;
       normaSchemas = inputs.norma.packages.${system}.schemas;
       normaHarnessSpecs = inputs.norma.inputs.agent-harness-specs.packages.${system}.registry;
@@ -124,6 +127,7 @@
       # unformatted file.
       treefmt = {
         projectRootFile = "flake.nix";
+        settings.global.excludes = [ "sources/*/snapshots/*" ];
         programs = {
           nixfmt.enable = true;
           shfmt.enable = true;
@@ -145,6 +149,7 @@
         };
         packages = [
           citenaPkg
+          citenaCli
           normaPkg
           pkgs.check-jsonschema
           pkgs.golangci-lint
@@ -184,6 +189,18 @@
           }
 
           # maintenance
+          {
+            name = "snapshot-fetch";
+            category = "maintenance";
+            help = "Fetch an out-of-band source snapshot via citena capture adapters";
+            command = ''PATH="${citenaCaptureAdapters}/bin:$PATH" exec ${citenaCli}/bin/citena snapshot fetch "$@"'';
+          }
+          {
+            name = "snapshot-refresh";
+            category = "maintenance";
+            help = "Refresh out-of-band source snapshots via citena capture adapters";
+            command = ''PATH="${citenaCaptureAdapters}/bin:$PATH" exec ${citenaCli}/bin/citena snapshot refresh "$@"'';
+          }
           {
             name = "update-flake";
             category = "maintenance";

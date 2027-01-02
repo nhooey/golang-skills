@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en">
+<body>
+<article id="excerpt">
+<p>The new <a href="/pkg/testing#T.Context"><code>T.Context</code></a> and <a href="/pkg/testing#B.Context"><code>B.Context</code></a> methods return a context that&rsquo;s canceled
+after the test completes and before test cleanup functions run.</p>
+<p>The new <a href="/pkg/testing#T.Chdir"><code>T.Chdir</code></a> and <a href="/pkg/testing#B.Chdir"><code>B.Chdir</code></a> methods can be used to change the working
+directory for the duration of a test or benchmark.</p>
+<p>Benchmarks may now use the faster and less error-prone <a href="/pkg/testing#B.Loop"><code>testing.B.Loop</code></a> method to perform benchmark iterations like <code>for b.Loop() { ... }</code> in place of the typical loop structures involving <code>b.N</code> like <code>for range b.N</code>. This offers two significant advantages:</p>
+</article>
+</body>
+</html>

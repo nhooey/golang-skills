@@ -9,11 +9,11 @@ Load when configuring Go modules, workspaces, golangci-lint v2, govulncheck, or 
 | Origin | [Cited engineering advice](#cited-engineering-advice) (`cited`) | 7 |
 | Origin | [Personal preferences](#personal-preferences) (`original`) | 4 |
 | Origin | [Uncited rules](#uncited-rules) (`uncited`) | 1 |
-| Drift | Fresh (`fresh`) | 0 |
+| Drift | Fresh (`fresh`) | 7 |
 | Drift | Ambient update (`ambient_update`) | 0 |
 | Drift | Context drift (`context_drift`) | 0 |
 | Drift | Quote drift (`quote_drift`) | 0 |
-| Drift | Unanchored (`unanchored`) | 12 |
+| Drift | Unanchored (`unanchored`) | 5 |
 | Enforcement (`norma`) | Blocking (`blocking`) | 0 |
 | Enforcement (`norma`) | Advisory (`advisory`) | 3 |
 | Enforcement (`norma`) | Prompt-only (`prompt_only`) | 9 |
@@ -25,11 +25,13 @@ Load when configuring Go modules, workspaces, golangci-lint v2, govulncheck, or 
 
 | Origin | Drift | Enforcement | Section | Verification |
 | --- | --- | --- | --- | --- |
-| `cited` | `unanchored` | `prompt_only` | Go tooling, linting, and Nix packaging / Modules, tool directives, and workspaces / `list-modules-and-tools` | — |
+| `cited` | `fresh` | `prompt_only` | Go tooling, linting, and Nix packaging / Modules, tool directives, and workspaces / `list-modules-and-tools` | — |
 
 - **Pin Go CLI tools with `go.mod` `tool` directives (Go 1.24+):** Register generators and checkers via `go get -tool <pkg>` and invoke them with `go tool <name>` (including `//go:generate go tool ...`) instead of legacy `tools.go` blank-import workarounds or unpinned global `go install`.
 
-- [Go 1.24 Release Notes](https://go.dev/doc/go1.24) — The Go Authors, 2025 (`go-124-notes`)
+- [Go 1.24 Release Notes](https://go.dev/doc/go1.24) — The Go Authors, 2025 (`go-124-notes`, `go-124-notes.html`, CSS `#excerpt`)
+
+  > Go modules can now track executable dependencies using tool directives in
 
 <details>
 <summary><b>Rationale and alternatives</b> (<code>1</code> rejected alternative)</summary>
@@ -42,51 +44,61 @@ Load when configuring Go modules, workspaces, golangci-lint v2, govulncheck, or 
 
 | Origin | Drift | Enforcement | Section | Verification |
 | --- | --- | --- | --- | --- |
-| `cited` | `unanchored` | `prompt_only` | Go tooling, linting, and Nix packaging / Modules, tool directives, and workspaces / `list-modules-and-tools` | — |
+| `cited` | `fresh` | `prompt_only` | Go tooling, linting, and Nix packaging / Modules, tool directives, and workspaces / `list-modules-and-tools` | — |
 
 - **Scope `go.work` intentionally:** Commit `go.work` only in tightly coupled multi-module monorepos where every contributor shares the same module layout; keep ad-hoc cross-repo `go.work` files untracked and gitignored.
 
-- [Go Modules Reference](https://go.dev/ref/mod) — The Go Authors (`go-modules-ref`)
+- [Go Modules Reference](https://go.dev/ref/mod) — The Go Authors (`go-modules-ref`, `go-modules-ref.html`, CSS `#excerpt`)
+
+  > A workspace can be declared in a go.work file
 
 ### `golangci-lint-v2-schema`
 
 | Origin | Drift | Enforcement | Section | Verification |
 | --- | --- | --- | --- | --- |
-| `cited` | `unanchored` | `advisory` (`golang.nolintlint`, `golang.staticcheck`; `deterministic`; `golangci-lint`; `check_fragments`) | Go tooling, linting, and Nix packaging / Static analysis and vulnerability scanning / `list-lint-and-vuln` | — |
+| `cited` | `fresh` | `advisory` (`golang.nolintlint`, `golang.staticcheck`; `deterministic`; `golangci-lint`; `check_fragments`) | Go tooling, linting, and Nix packaging / Static analysis and vulnerability scanning / `list-lint-and-vuln` | — |
 
 - **Write strict `golangci-lint` v2 configs (`version: "2"`):** Declare `version: "2"`, select `linters.default: standard` (never legacy v1 `enable-all` / `disable-all`), opt into `linters.exclusions.presets`, place `gofmt` / `goimports` under top-level `formatters`, and anchor config-relative paths with `run.relative-path-mode: cfg` or `${base-path}`.
 
-- [golangci-lint v2 Configuration Documentation](https://golangci-lint.run/docs/configuration/file/) — golangci-lint contributors (`golangci-lint-v2`)
+- [golangci-lint v2 Configuration Documentation](https://golangci-lint.run/docs/configuration/file/) — golangci-lint contributors (`golangci-lint-v2`, `golangci-lint-v2.html`, CSS `#excerpt`)
+
+  > Defines the configuration version.
 
 ### `govulncheck-and-vet`
 
 | Origin | Drift | Enforcement | Section | Verification |
 | --- | --- | --- | --- | --- |
-| `cited` | `unanchored` | `prompt_only` | Go tooling, linting, and Nix packaging / Static analysis and vulnerability scanning / `list-lint-and-vuln` | — |
+| `cited` | `fresh` | `prompt_only` | Go tooling, linting, and Nix packaging / Static analysis and vulnerability scanning / `list-lint-and-vuln` | — |
 
 - **Gate with `go vet` and `govulncheck ./...`:** Run `go vet ./...` on every change and `govulncheck ./...` in CI or release checks to report only vulnerabilities reachable along your call graph rather than noisy dependency-list CVE alerts.
 
-- [Go Vulnerability Management (govulncheck)](https://go.dev/doc/security/vuln/) — The Go Authors (`govulncheck-docs`)
+- [Go Vulnerability Management (govulncheck)](https://go.dev/doc/security/vuln/) — The Go Authors (`govulncheck-docs`, `govulncheck-docs.html`, CSS `#excerpt`)
+
+  > To start using govulncheck, run the following from your project:
 
 ### `nix-build-go-module`
 
 | Origin | Drift | Enforcement | Section | Verification |
 | --- | --- | --- | --- | --- |
-| `cited` | `unanchored` | `prompt_only` | Go tooling, linting, and Nix packaging / Reproducible builds and Nix packaging / `list-nix-packaging` | — |
+| `cited` | `fresh` | `prompt_only` | Go tooling, linting, and Nix packaging / Reproducible builds and Nix packaging / `list-nix-packaging` | — |
 
 - **Package Go cleanly with Nix `buildGoModule`:** Always specify `subPackages` (so helper/example binaries are not built inadvertently), use `proxyVendor = true` with a pinned `vendorHash` (refreshing via `lib.fakeHash`), set `env.CGO_ENABLED = 0;` for pure-Go static binaries, strip symbols with `ldflags = [ "-s" "-w" ]`, and pass `-trimpath` for reproducible builds.
 
-- [Nixpkgs Manual - Go Packaging (buildGoModule)](https://nixos.org/manual/nixpkgs/stable/#sec-language-go) — NixOS contributors (`nixpkgs-go-manual`)
+- [Nixpkgs Manual - Go Packaging (buildGoModule)](https://nixos.org/manual/nixpkgs/stable/#sec-language-go) — NixOS contributors (`nixpkgs-go-manual`, `nixpkgs-go-manual.html`, CSS `#excerpt`)
+
+  > buildGoModule builds Go programs that use Go modules.
 
 ### `lint-staticcheck-baseline`
 
 | Origin | Drift | Enforcement | Section | Verification |
 | --- | --- | --- | --- | --- |
-| `cited` | `unanchored` | `advisory` (`golang.nolintlint`, `golang.staticcheck`; `deterministic`; `golangci-lint`; `check_fragments`) | Go tooling, linting, and Nix packaging / Linter-enforced invariants / `list-linters` | — |
+| `cited` | `fresh` | `advisory` (`golang.nolintlint`, `golang.staticcheck`; `deterministic`; `golangci-lint`; `check_fragments`) | Go tooling, linting, and Nix packaging / Linter-enforced invariants / `list-linters` | — |
 
 - **`golang.staticcheck`** (`golangci-lint`)
 
-- [golangci-lint v2 Configuration Documentation](https://golangci-lint.run/docs/configuration/file/) — golangci-lint contributors (`golangci-lint-v2`)
+- [golangci-lint v2 Configuration Documentation](https://golangci-lint.run/docs/configuration/file/) — golangci-lint contributors (`golangci-lint-v2`, `golangci-lint-v2.html`, CSS `#excerpt`)
+
+  > Defines the configuration version.
 
 <details>
 <summary><b>Derivation chain</b> (<code>1</code> step)</summary>
@@ -106,11 +118,13 @@ Load when configuring Go modules, workspaces, golangci-lint v2, govulncheck, or 
 
 | Origin | Drift | Enforcement | Section | Verification |
 | --- | --- | --- | --- | --- |
-| `cited` | `unanchored` | `advisory` (`golang.nolintlint`, `golang.staticcheck`; `deterministic`; `golangci-lint`; `check_fragments`) | Go tooling, linting, and Nix packaging / Linter-enforced invariants / `list-linters` | — |
+| `cited` | `fresh` | `advisory` (`golang.nolintlint`, `golang.staticcheck`; `deterministic`; `golangci-lint`; `check_fragments`) | Go tooling, linting, and Nix packaging / Linter-enforced invariants / `list-linters` | — |
 
 - **`golang.nolintlint`** (`golangci-lint`)
 
-- [golangci-lint v2 Configuration Documentation](https://golangci-lint.run/docs/configuration/file/) — golangci-lint contributors (`golangci-lint-v2`)
+- [golangci-lint v2 Configuration Documentation](https://golangci-lint.run/docs/configuration/file/) — golangci-lint contributors (`golangci-lint-v2`, `golangci-lint-v2.html`, CSS `#excerpt`)
+
+  > Defines the configuration version.
 
 <details>
 <summary><b>Derivation chain</b> (<code>1</code> step)</summary>

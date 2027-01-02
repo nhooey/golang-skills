@@ -46,6 +46,7 @@ sources:
       url: https://go.dev/doc/effective_go
       title: Effective Go
       visibility: public
+    profile: volatile-web
   google-go-decisions:
     witness:
       witness_id: w-google-go-decisions
@@ -54,6 +55,7 @@ sources:
       url: https://google.github.io/styleguide/go/decisions
       title: Go Style Decisions
       visibility: public
+    profile: volatile-web
   uber-go-style:
     witness:
       witness_id: w-uber-go-style
@@ -62,6 +64,7 @@ sources:
       url: https://github.com/uber-go/guide/blob/master/style.md
       title: Uber Go Style Guide
       visibility: public
+    profile: volatile-web
   go-context-pkg:
     witness:
       witness_id: w-go-context-pkg
@@ -70,6 +73,32 @@ sources:
       url: https://pkg.go.dev/context
       title: context package documentation
       visibility: public
+    path: go-context-pkg.html
+    profile: volatile-web
+    snapshot:
+      path: go-context-pkg.html
+      sha256: sha256:9ebbd2b7b6e4b0b44e0349b133bdbb43eeb574926d97bd1c1f563acca2dee048
+      mode: excerpt
+      excerpt:
+        container:
+          kind: css
+          type: CssSelector
+          value: '#excerpt'
+      upstream_sha256: sha256:f9c99ba6ba1fd68810d53bddc38dce61c4481770738e400aef76772333909905
+    container:
+      kind: css
+      type: CssSelector
+      value: '#excerpt'
+    span:
+      exact: The WithCancelCause function returns a CancelCauseFunc
+      match_mode: rendered_text
+      type: TextQuoteSelector
+    hashes:
+      container_exact_sha256: sha256:6e4fb612c03b4d81ff6b9d13663292663efa8ed82941b11da0bd7b64eb195e3e
+      container_norm_sha256: sha256:81cf0fd82eaf396fe6057969adad8ecc54ca6a930251fcf1069e5c8f5c5dfc44
+      file_sha256: sha256:9ebbd2b7b6e4b0b44e0349b133bdbb43eeb574926d97bd1c1f563acca2dee048
+      normalizer: builtin:jsoup
+      quote_sha256: sha256:51f3a5757b85b571e8c4ec93b6e1ed47a62f71bf7df80cd0bb788d11213bf34f
   go-errgroup-pkg:
     witness:
       witness_id: w-go-errgroup-pkg
@@ -78,6 +107,32 @@ sources:
       url: https://pkg.go.dev/golang.org/x/sync/errgroup
       title: errgroup package documentation
       visibility: public
+    path: go-errgroup-pkg.html
+    profile: volatile-web
+    snapshot:
+      path: go-errgroup-pkg.html
+      sha256: sha256:3291292c80ec83413c5e53eaa26be171fa61aee20696badc6e30beaa47b4beda
+      mode: excerpt
+      excerpt:
+        container:
+          kind: css
+          type: CssSelector
+          value: '#excerpt'
+      upstream_sha256: sha256:db23ddb0c8d8bf40683c712668cc3ec46b997790d12a8e93e56cb43f818c2e55
+    container:
+      kind: css
+      type: CssSelector
+      value: '#excerpt'
+    span:
+      exact: SetLimit limits the number of active goroutines in this group to at most n.
+      match_mode: rendered_text
+      type: TextQuoteSelector
+    hashes:
+      container_exact_sha256: sha256:7cc68352aa41b7e30065eb4f70823668504cbfff34ce74600676f39f7e07f6e4
+      container_norm_sha256: sha256:0d07f2ce31d4e309e0dda929b7efd68d5ad3ace2e120d25eff01e7b81cf7f794
+      file_sha256: sha256:3291292c80ec83413c5e53eaa26be171fa61aee20696badc6e30beaa47b4beda
+      normalizer: builtin:jsoup
+      quote_sha256: sha256:49490abd056a9fd35ea3021f84f52804983317c4396138b8f7a5533c27eafc6e
   go-125-notes:
     witness:
       witness_id: w-go-125-notes
@@ -86,3 +141,29 @@ sources:
       url: https://go.dev/doc/go1.25
       title: Go 1.25 Release Notes
       visibility: public
+    path: go-125-notes.html
+    profile: volatile-web
+    snapshot:
+      path: go-125-notes.html
+      sha256: sha256:7bf32c53f595f693b23a5b70f3b6546d42b73d4b8ab9d4fdff03541b9fe40fcd
+      mode: excerpt
+      excerpt:
+        container:
+          kind: css
+          type: CssSelector
+          value: '#excerpt'
+      upstream_sha256: sha256:c9d872d374a3d52bbd5e1fad7d99b9eb44a7dac45d7032314d8cacd0702d38fd
+    container:
+      kind: css
+      type: CssSelector
+      value: '#excerpt'
+    span:
+      exact: The new WaitGroup.Go method
+      match_mode: rendered_text
+      type: TextQuoteSelector
+    hashes:
+      container_exact_sha256: sha256:8dce9f322f269b153ec1175fc52427c5316423bfac351e9155d8b2fab295e602
+      container_norm_sha256: sha256:7d617c7a17393b17cfead6dbfdb3627ea54c3f076f8a2cf1fc3efb6aa29383ec
+      file_sha256: sha256:7bf32c53f595f693b23a5b70f3b6546d42b73d4b8ab9d4fdff03541b9fe40fcd
+      normalizer: builtin:jsoup
+      quote_sha256: sha256:b95608803129afe1fa75b7f988ec2d25bb80707055b07bdbdde66c0792654157

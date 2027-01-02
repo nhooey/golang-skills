@@ -55,6 +55,32 @@ sources:
       url: https://pkg.go.dev/testing
       title: testing package documentation
       visibility: public
+    path: go-testing-pkg.html
+    profile: volatile-web
+    snapshot:
+      path: go-testing-pkg.html
+      sha256: sha256:8c3c8ab1e1035ff6529c828a238100b6aa6384459f7e4cde86f543370647dbeb
+      mode: excerpt
+      excerpt:
+        container:
+          kind: css
+          type: CssSelector
+          value: '#excerpt'
+      upstream_sha256: sha256:0f95a6d2da6cb4e29445745ffeb9ee2487bd2b89dd598e368618f4e78b23ce96
+    container:
+      kind: css
+      type: CssSelector
+      value: '#excerpt'
+    span:
+      exact: Cleanup registers a function to be called when the test (or subtest)
+      match_mode: rendered_text
+      type: TextQuoteSelector
+    hashes:
+      container_exact_sha256: sha256:be950dda9c26c0866ec811237b236f2601577e738bd33e7e02bc040a8b9a06bd
+      container_norm_sha256: sha256:b7db201dda29337918fe2ac919239ec4dcd708c9ac6c79fd357523c75a52cf36
+      file_sha256: sha256:8c3c8ab1e1035ff6529c828a238100b6aa6384459f7e4cde86f543370647dbeb
+      normalizer: builtin:jsoup
+      quote_sha256: sha256:8f16afae753f01660d6d8b38520db486913a01054d7717a783b26cb723d86f29
   go-synctest-pkg:
     witness:
       witness_id: w-go-synctest-pkg
@@ -63,6 +89,32 @@ sources:
       url: https://pkg.go.dev/testing/synctest
       title: testing/synctest package documentation
       visibility: public
+    path: go-synctest-pkg.html
+    profile: volatile-web
+    snapshot:
+      path: go-synctest-pkg.html
+      sha256: sha256:b6422307f038fd7af8bdd5343e3bb37bfc2bcc2e3bf2e1412ffd3247eabe3f61
+      mode: excerpt
+      excerpt:
+        container:
+          kind: css
+          type: CssSelector
+          value: '#excerpt'
+      upstream_sha256: sha256:77936279c078b01df9b22163e4feaf97efc6afac70d5bd0aa35ee0567f29c404
+    container:
+      kind: css
+      type: CssSelector
+      value: '#excerpt'
+    span:
+      exact: The Test function runs a function in an isolated "bubble".
+      match_mode: rendered_text
+      type: TextQuoteSelector
+    hashes:
+      container_exact_sha256: sha256:6c3cdf0109fa66b86e4a637bc35ed1ceae435786c781a09420cce6b2b0f77307
+      container_norm_sha256: sha256:8b26f258255dda7bf710a125da66ccb8b5768bbe2edafa693eec4dd5b79bafab
+      file_sha256: sha256:b6422307f038fd7af8bdd5343e3bb37bfc2bcc2e3bf2e1412ffd3247eabe3f61
+      normalizer: builtin:jsoup
+      quote_sha256: sha256:e61ff6b93b0d4144df738c2ab41997b4cb1722d42f8662ef00d0e82cd6fde44f
   go-fuzzing-doc:
     witness:
       witness_id: w-go-fuzzing-doc
@@ -71,6 +123,32 @@ sources:
       url: https://go.dev/security/fuzz/
       title: Go Fuzzing
       visibility: public
+    path: go-fuzzing-doc.html
+    profile: volatile-web
+    snapshot:
+      path: go-fuzzing-doc.html
+      sha256: sha256:7151da64f9a20cd124c699d0ecf6c6563cda2fc11ab3c22e91b83d3202d9067a
+      mode: excerpt
+      excerpt:
+        container:
+          kind: css
+          type: CssSelector
+          value: '#excerpt'
+      upstream_sha256: sha256:f4ada4d8b1a009fb5ad0e48daa16c2b6edf90403a6729804778c75b591edb8fa
+    container:
+      kind: css
+      type: CssSelector
+      value: '#excerpt'
+    span:
+      exact: with fuzzing (go test -fuzz=FuzzTestName).
+      match_mode: rendered_text
+      type: TextQuoteSelector
+    hashes:
+      container_exact_sha256: sha256:8d275dc12032da1c85089d00640384fc8c942e0278feb3a35e243067eac560ac
+      container_norm_sha256: sha256:887d6c9da7970f45c7b836c68f1edd0c3812ed859118245e73da8e3db362e2ad
+      file_sha256: sha256:7151da64f9a20cd124c699d0ecf6c6563cda2fc11ab3c22e91b83d3202d9067a
+      normalizer: builtin:jsoup
+      quote_sha256: sha256:b8ed201f8ecb2423fbf03c3adca7d4a9eab9c1a25f83e13b0e7018ca61d41e01
   google-go-decisions:
     witness:
       witness_id: w-google-go-decisions
@@ -79,6 +157,7 @@ sources:
       url: https://google.github.io/styleguide/go/decisions
       title: Go Style Decisions
       visibility: public
+    profile: volatile-web
   go-124-notes:
     witness:
       witness_id: w-go-124-notes
@@ -87,6 +166,32 @@ sources:
       url: https://go.dev/doc/go1.24
       title: Go 1.24 Release Notes
       visibility: public
+    path: go-124-notes.html
+    profile: volatile-web
+    snapshot:
+      path: go-124-notes.html
+      sha256: sha256:317e531a8a0d1519f3272ab283c71f746e7328287cb95bd4d96dde8e4a9dec94
+      mode: excerpt
+      excerpt:
+        container:
+          kind: css
+          type: CssSelector
+          value: '#excerpt'
+      upstream_sha256: sha256:d35c2d52a864b3474451e28fb89bae013edba4adcc1fa7164796267c0e4ec4e7
+    container:
+      kind: css
+      type: CssSelector
+      value: '#excerpt'
+    span:
+      exact: testing.B.Loop method
+      match_mode: rendered_text
+      type: TextQuoteSelector
+    hashes:
+      container_exact_sha256: sha256:8887cce4600a8475e2651f6b36bff0ee2b3a730de3c19273c803ba43cf502238
+      container_norm_sha256: sha256:2402b283ff88639c3a5e8dc5e6733b0d448cec7336b6b1f89883b44b8d5a4f00
+      file_sha256: sha256:317e531a8a0d1519f3272ab283c71f746e7328287cb95bd4d96dde8e4a9dec94
+      normalizer: builtin:jsoup
+      quote_sha256: sha256:fb262b9203e843a54fda15aaa91864ab846e3ad416d8aee39db291c465d7ce43
   go-125-notes:
     witness:
       witness_id: w-go-125-notes
@@ -95,6 +200,32 @@ sources:
       url: https://go.dev/doc/go1.25
       title: Go 1.25 Release Notes
       visibility: public
+    path: go-125-notes.html
+    profile: volatile-web
+    snapshot:
+      path: go-125-notes.html
+      sha256: sha256:6db206f6abaafb1e2cd158dfe165e7b5ae59a004f385259d9596bc5ed3d8063a
+      mode: excerpt
+      excerpt:
+        container:
+          kind: css
+          type: CssSelector
+          value: '#excerpt'
+      upstream_sha256: sha256:c9d872d374a3d52bbd5e1fad7d99b9eb44a7dac45d7032314d8cacd0702d38fd
+    container:
+      kind: css
+      type: CssSelector
+      value: '#excerpt'
+    span:
+      exact: The new testing/synctest package
+      match_mode: rendered_text
+      type: TextQuoteSelector
+    hashes:
+      container_exact_sha256: sha256:c54d33c110010015f1264bf0fb5ddd8e80de6872f295b875c9782c3b90f0c7da
+      container_norm_sha256: sha256:642a553df46d3f9aec587c2f47d01502f52e2477587b7dcef91a1611c7086940
+      file_sha256: sha256:6db206f6abaafb1e2cd158dfe165e7b5ae59a004f385259d9596bc5ed3d8063a
+      normalizer: builtin:jsoup
+      quote_sha256: sha256:cb037816d3a7c497e8ed90e334521d9ec37621e84c5dc8bcd3553d878a2bf07a
   go-126-notes:
     witness:
       witness_id: w-go-126-notes
@@ -103,3 +234,29 @@ sources:
       url: https://go.dev/doc/go1.26
       title: Go 1.26 Release Notes
       visibility: public
+    path: go-126-notes.html
+    profile: volatile-web
+    snapshot:
+      path: go-126-notes.html
+      sha256: sha256:a0e8294b6764f3eba383a0288a34007f043c9ab7d7fd45f7bbaf9e8ad187221c
+      mode: excerpt
+      excerpt:
+        container:
+          kind: css
+          type: CssSelector
+          value: '#excerpt'
+      upstream_sha256: sha256:38617801f91842dc51bb50c895de2bcb59394c7cb6594e11490be5e2eb2621e1
+    container:
+      kind: css
+      type: CssSelector
+      value: '#excerpt'
+    span:
+      exact: T.ArtifactDir
+      match_mode: rendered_text
+      type: TextQuoteSelector
+    hashes:
+      container_exact_sha256: sha256:dba742acb5e90b506ebc1be2548d77c5dfaed9b93788cee9798f31514c4bb5c1
+      container_norm_sha256: sha256:cc2c4b22ef58ed2673d29f1969ebd34e2484c79503edfccb3622ddbc90d34eed
+      file_sha256: sha256:a0e8294b6764f3eba383a0288a34007f043c9ab7d7fd45f7bbaf9e8ad187221c
+      normalizer: builtin:jsoup
+      quote_sha256: sha256:ed930db6fef9b682793b16f80ad03723eb8926b0a3b0b931b1e63ba4633a6ff9

@@ -34,6 +34,32 @@ sources:
       url: https://pkg.go.dev/net/http
       title: net/http package documentation
       visibility: public
+    path: go-http-pkg.html
+    profile: volatile-web
+    snapshot:
+      path: go-http-pkg.html
+      sha256: sha256:11ec63fed33ba5dc7ecc5d4432042c0c33163930b17f97a9308f73bfe2dfdaed
+      mode: excerpt
+      excerpt:
+        container:
+          kind: css
+          type: CssSelector
+          value: '#excerpt'
+      upstream_sha256: sha256:3f07dbaf55d35b6786ec612bf48e2c2785dc12ee7d361bf7135c45b6dc3fe167
+    container:
+      kind: css
+      type: CssSelector
+      value: '#excerpt'
+    span:
+      exact: MaxBytesReader prevents clients from accidentally or maliciously
+      match_mode: rendered_text
+      type: TextQuoteSelector
+    hashes:
+      container_exact_sha256: sha256:fe62b0145229b51d610cb78b818dafda864f2f9d21132f52a5ccef341caee823
+      container_norm_sha256: sha256:7730f131ea12ccf4eb06ec2eb774a4f453210ef7478ee1a6e524ef1f04daf3ae
+      file_sha256: sha256:11ec63fed33ba5dc7ecc5d4432042c0c33163930b17f97a9308f73bfe2dfdaed
+      normalizer: builtin:jsoup
+      quote_sha256: sha256:15f7b84b883283c5d828d92cd9e582a827907c35a2be262994d02253a4a97c52
   go-slog-pkg:
     witness:
       witness_id: w-go-slog-pkg
@@ -42,6 +68,32 @@ sources:
       url: https://pkg.go.dev/log/slog
       title: log/slog package documentation
       visibility: public
+    path: go-slog-pkg.html
+    profile: volatile-web
+    snapshot:
+      path: go-slog-pkg.html
+      sha256: sha256:9d1b752670ff7f1d78156a5173c7ac5cbb281a16aeadceaf5787d9c8fbec6f87
+      mode: excerpt
+      excerpt:
+        container:
+          kind: css
+          type: CssSelector
+          value: '#excerpt'
+      upstream_sha256: sha256:3245607e9d7bd3ad52e47b8e02e361add2c341708730f3d074f7bbee2efcd478
+    container:
+      kind: css
+      type: CssSelector
+      value: '#excerpt'
+    span:
+      exact: Package slog provides structured logging
+      match_mode: rendered_text
+      type: TextQuoteSelector
+    hashes:
+      container_exact_sha256: sha256:981a0340cfd9f386ad5a953b849d2c1a479088304f187da6ed911e6d2eca6fa9
+      container_norm_sha256: sha256:c3f6bd60b3621ff8ff5030dcbd0f6facec5c6c3f64ae54976f52a7e60d7f6642
+      file_sha256: sha256:9d1b752670ff7f1d78156a5173c7ac5cbb281a16aeadceaf5787d9c8fbec6f87
+      normalizer: builtin:jsoup
+      quote_sha256: sha256:66832967861efae15ffc21df8105922cbd3ad286aff2b2748e147577261fdc78
   go-sql-pkg:
     witness:
       witness_id: w-go-sql-pkg
@@ -50,6 +102,32 @@ sources:
       url: https://pkg.go.dev/database/sql
       title: database/sql package documentation
       visibility: public
+    path: go-sql-pkg.html
+    profile: volatile-web
+    snapshot:
+      path: go-sql-pkg.html
+      sha256: sha256:e5fa0af430fd1332cccc4bd1d5ea27ef8e7727bab327aec7c5617adf6086e8ed
+      mode: excerpt
+      excerpt:
+        container:
+          kind: css
+          type: CssSelector
+          value: '#excerpt'
+      upstream_sha256: sha256:538f2d0ae5cfb1c489fb2b0efd0f0734b1139a9259e5bdc7a6c340bbd7ff880f
+    container:
+      kind: css
+      type: CssSelector
+      value: '#excerpt'
+    span:
+      exact: Err returns the error, if any, that was encountered while running the query.
+      match_mode: rendered_text
+      type: TextQuoteSelector
+    hashes:
+      container_exact_sha256: sha256:3834626548620355890adf521c7396868ddf3793d9a89a1f5cdc00746d1e1723
+      container_norm_sha256: sha256:1ac525e4419797573136462b74e4d28ee4ab4be0320ae46825bd9ba771ccfc7b
+      file_sha256: sha256:e5fa0af430fd1332cccc4bd1d5ea27ef8e7727bab327aec7c5617adf6086e8ed
+      normalizer: builtin:jsoup
+      quote_sha256: sha256:a346346f4f1abc1e891eb487390ce5968aaff25f7e30ee944d1985846b6b6162
   go-124-notes:
     witness:
       witness_id: w-go-124-notes
@@ -58,3 +136,29 @@ sources:
       url: https://go.dev/doc/go1.24
       title: Go 1.24 Release Notes
       visibility: public
+    path: go-124-notes.html
+    profile: volatile-web
+    snapshot:
+      path: go-124-notes.html
+      sha256: sha256:8f5de79987a7e51a509508a51f17cf459d362e3b0e56d5172266b199df81178a
+      mode: excerpt
+      excerpt:
+        container:
+          kind: css
+          type: CssSelector
+          value: '#excerpt'
+      upstream_sha256: sha256:d35c2d52a864b3474451e28fb89bae013edba4adcc1fa7164796267c0e4ec4e7
+    container:
+      kind: css
+      type: CssSelector
+      value: '#excerpt'
+    span:
+      exact: The new os.Root type provides the ability to perform filesystem
+      match_mode: rendered_text
+      type: TextQuoteSelector
+    hashes:
+      container_exact_sha256: sha256:ac3867ea11794226eb6aa366615be344b6805e23152216347186f960571d5f96
+      container_norm_sha256: sha256:dea237afcf5f46b505f64586f87494a6646e855696229fc8b2c1eafcfa11934e
+      file_sha256: sha256:8f5de79987a7e51a509508a51f17cf459d362e3b0e56d5172266b199df81178a
+      normalizer: builtin:jsoup
+      quote_sha256: sha256:14812dfa80b480cdada6ed4be0108c1f406f2e9673ff52f7439c5ff12bb131c3

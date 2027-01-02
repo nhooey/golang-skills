@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<body>
+<article id="excerpt">
+<p>MaxBytesReader prevents clients from accidentally or maliciously
+sending a large request and wasting server resources. If possible,
+it tells the <a href="#ResponseWriter">ResponseWriter</a> to close the connection after the limit
+has been reached.
+</p>
+<p>ErrServerClosed is returned by the <a href="#Server.Serve">Server.Serve</a>, <a href="#ServeTLS">ServeTLS</a>, <a href="#ListenAndServe">ListenAndServe</a>,
+and <a href="#ListenAndServeTLS">ListenAndServeTLS</a> methods after a call to <a href="#Server.Shutdown">Server.Shutdown</a> or <a href="#Server.Close">Server.Close</a>.
+</p>
+</article>
+</body>
+</html>
