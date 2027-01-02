@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<body>
+<article id="excerpt">
+<p>Go modules can now track executable dependencies using <code>tool</code> directives in
+go.mod. This removes the need for the previous workaround of adding tools as
+blank imports to a file conventionally named &ldquo;tools.go&rdquo;. The <code>go tool</code>
+command can now run these tools in addition to tools shipped with the Go
+distribution. For more information see <a href="/doc/modules/managing-dependencies#tools">the
+documentation</a>.</p>
+<p>The new <code>-tool</code> flag for <code>go get</code> causes a tool directive to be added to the
+current module for named packages in addition to adding require directives.</p>
+</article>
+</body>
+</html>

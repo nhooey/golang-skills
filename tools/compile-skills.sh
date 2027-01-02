@@ -80,7 +80,6 @@ for skill in "${skills[@]}"; do
 	agent-skills-citena verify \
 		--project "$skill_src" \
 		--strict \
-		--no-drift \
 		--public-only \
 		--ablation-policy off
 

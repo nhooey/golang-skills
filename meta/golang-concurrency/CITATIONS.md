@@ -9,11 +9,11 @@ Load when writing Go goroutines, channels, contexts, mutexes, or errgroup workfl
 | Origin | [Cited engineering advice](#cited-engineering-advice) (`cited`) | 8 |
 | Origin | [Personal preferences](#personal-preferences) (`original`) | 3 |
 | Origin | [Uncited rules](#uncited-rules) (`uncited`) | 4 |
-| Drift | Fresh (`fresh`) | 0 |
+| Drift | Fresh (`fresh`) | 3 |
 | Drift | Ambient update (`ambient_update`) | 0 |
 | Drift | Context drift (`context_drift`) | 0 |
 | Drift | Quote drift (`quote_drift`) | 0 |
-| Drift | Unanchored (`unanchored`) | 15 |
+| Drift | Unanchored (`unanchored`) | 12 |
 | Enforcement (`norma`) | Blocking (`blocking`) | 0 |
 | Enforcement (`norma`) | Advisory (`advisory`) | 7 |
 | Enforcement (`norma`) | Prompt-only (`prompt_only`) | 8 |
@@ -37,11 +37,13 @@ Load when writing Go goroutines, channels, contexts, mutexes, or errgroup workfl
 
 | Origin | Drift | Enforcement | Section | Verification |
 | --- | --- | --- | --- | --- |
-| `cited` | `unanchored` | `prompt_only` | Go concurrency / Goroutine lifecycles and structured fan-out / `list-lifecycles` | — |
+| `cited` | `fresh` | `prompt_only` | Go concurrency / Goroutine lifecycles and structured fan-out / `list-lifecycles` | — |
 
 - **Bound fan-out with `errgroup.WithContext` and `SetLimit`:** Use `g, gctx := errgroup.WithContext(ctx)` plus `g.SetLimit(n)` for fallible concurrent work so the first error cancels siblings and goroutine count stays bounded.
 
-- [golang.org/x/sync/errgroup package documentation](https://pkg.go.dev/golang.org/x/sync/errgroup) — The Go Authors (`go-errgroup-pkg`)
+- [golang.org/x/sync/errgroup package documentation](https://pkg.go.dev/golang.org/x/sync/errgroup) — The Go Authors (`go-errgroup-pkg`, `go-errgroup-pkg.html`, CSS `#excerpt`)
+
+  > SetLimit limits the number of active goroutines in this group to at most n.
 
 <details>
 <summary><b>Rationale and alternatives</b> (<code>1</code> rejected alternative)</summary>
@@ -54,21 +56,25 @@ Load when writing Go goroutines, channels, contexts, mutexes, or errgroup workfl
 
 | Origin | Drift | Enforcement | Section | Verification |
 | --- | --- | --- | --- | --- |
-| `cited` | `unanchored` | `prompt_only` | Go concurrency / Goroutine lifecycles and structured fan-out / `list-lifecycles` | — |
+| `cited` | `fresh` | `prompt_only` | Go concurrency / Goroutine lifecycles and structured fan-out / `list-lifecycles` | — |
 
 - **Prefer `wg.Go(fn)` for non-fallible waits (Go 1.25+):** Use `sync.WaitGroup.Go` instead of manual `wg.Add(1)` / `defer wg.Done()` pairs to eliminate counter-mismatch bugs.
 
-- [Go 1.25 Release Notes](https://go.dev/doc/go1.25) — The Go Authors, 2025 (`go-125-notes`)
+- [Go 1.25 Release Notes](https://go.dev/doc/go1.25) — The Go Authors, 2025 (`go-125-notes`, `go-125-notes.html`, CSS `#excerpt`)
+
+  > The new WaitGroup.Go method
 
 ### `context-cause-and-afterfunc`
 
 | Origin | Drift | Enforcement | Section | Verification |
 | --- | --- | --- | --- | --- |
-| `cited` | `unanchored` | `prompt_only` | Go concurrency / Context propagation and cancellation / `list-context` | — |
+| `cited` | `fresh` | `prompt_only` | Go concurrency / Context propagation and cancellation / `list-context` | — |
 
 - **Use `context.WithCancelCause` and `context.AfterFunc`:** Attach structured failure reasons via `context.WithCancelCause` / `WithTimeoutCause` so callers inspect `context.Cause(ctx)` instead of losing root causes.
 
-- [Go standard library context package documentation](https://pkg.go.dev/context) — The Go Authors (`go-context-pkg`)
+- [Go standard library context package documentation](https://pkg.go.dev/context) — The Go Authors (`go-context-pkg`, `go-context-pkg.html`, CSS `#excerpt`)
+
+  > The WithCancelCause function returns a CancelCauseFunc
 
 ### `context-first-arg-no-values`
 

@@ -47,6 +47,7 @@ sources:
       url: https://go.dev/doc/effective_go
       title: Effective Go
       visibility: public
+    profile: volatile-web
   google-go-decisions:
     witness:
       witness_id: w-google-go-decisions
@@ -55,6 +56,7 @@ sources:
       url: https://google.github.io/styleguide/go/decisions
       title: Go Style Decisions
       visibility: public
+    profile: volatile-web
   google-go-best-practices:
     witness:
       witness_id: w-google-go-best-practices
@@ -63,6 +65,7 @@ sources:
       url: https://google.github.io/styleguide/go/best-practices
       title: Go Style Best Practices
       visibility: public
+    profile: volatile-web
   uber-go-style:
     witness:
       witness_id: w-uber-go-style
@@ -71,6 +74,7 @@ sources:
       url: https://github.com/uber-go/guide/blob/master/style.md
       title: Uber Go Style Guide
       visibility: public
+    profile: volatile-web
   go-code-review-comments:
     witness:
       witness_id: w-go-code-review-comments
@@ -79,6 +83,7 @@ sources:
       url: https://go.dev/wiki/CodeReviewComments
       title: Go Code Review Comments
       visibility: public
+    profile: volatile-web
   go-124-notes:
     witness:
       witness_id: w-go-124-notes
@@ -87,6 +92,32 @@ sources:
       url: https://go.dev/doc/go1.24
       title: Go 1.24 Release Notes
       visibility: public
+    path: go-124-notes.html
+    profile: volatile-web
+    snapshot:
+      path: go-124-notes.html
+      sha256: sha256:d320b60d29b5c0805b1dc18bf031999c7b553053238a694dd91eb16bf3ac9ca1
+      mode: excerpt
+      excerpt:
+        container:
+          kind: css
+          type: CssSelector
+          value: '#excerpt'
+      upstream_sha256: sha256:d35c2d52a864b3474451e28fb89bae013edba4adcc1fa7164796267c0e4ec4e7
+    container:
+      kind: css
+      type: CssSelector
+      value: '#excerpt'
+    span:
+      exact: a struct field with the new omitzero option
+      match_mode: rendered_text
+      type: TextQuoteSelector
+    hashes:
+      container_exact_sha256: sha256:e96e2aa397422cb07c704238e6e1bfe5838729712a434397ccff19e1ea916f30
+      container_norm_sha256: sha256:4a52b61d0a50319cb9713cbc8b3401c432d9d162201febac460ba02c398f9fcf
+      file_sha256: sha256:d320b60d29b5c0805b1dc18bf031999c7b553053238a694dd91eb16bf3ac9ca1
+      normalizer: builtin:jsoup
+      quote_sha256: sha256:c43e7c9e186a03e23ed25fedf1f10e6c68415d76d25594f24d5697e3147a7d2b
   go-126-notes:
     witness:
       witness_id: w-go-126-notes
@@ -95,3 +126,29 @@ sources:
       url: https://go.dev/doc/go1.26
       title: Go 1.26 Release Notes
       visibility: public
+    path: go-126-notes.html
+    profile: volatile-web
+    snapshot:
+      path: go-126-notes.html
+      sha256: sha256:69da7231b8185248a1d36f1d8dc7c0612a95d4970e5e960ec7572836bc929b93
+      mode: excerpt
+      excerpt:
+        container:
+          kind: css
+          type: CssSelector
+          value: '#excerpt'
+      upstream_sha256: sha256:38617801f91842dc51bb50c895de2bcb59394c7cb6594e11490be5e2eb2621e1
+    container:
+      kind: css
+      type: CssSelector
+      value: '#excerpt'
+    span:
+      exact: AsType
+      match_mode: rendered_text
+      type: TextQuoteSelector
+    hashes:
+      container_exact_sha256: sha256:1ea9e8342139ae0b4c86055d62076ae09fd33a2c6cc6dbe3f8014acabf0e3939
+      container_norm_sha256: sha256:4bf3833de8e199795b8854df8aea3e0b7558f099c8242afec5c5ee1ff08bdac0
+      file_sha256: sha256:69da7231b8185248a1d36f1d8dc7c0612a95d4970e5e960ec7572836bc929b93
+      normalizer: builtin:jsoup
+      quote_sha256: sha256:2a8f027e14f84201081a51a2b052beb4837b30f0be69f19ebd35e34623ec8c6e

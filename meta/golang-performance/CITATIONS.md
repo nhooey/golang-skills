@@ -9,11 +9,11 @@ Load when profiling Go latency, allocations, escape analysis, GC pressure, or pp
 | Origin | [Cited engineering advice](#cited-engineering-advice) (`cited`) | 6 |
 | Origin | [Personal preferences](#personal-preferences) (`original`) | 3 |
 | Origin | [Uncited rules](#uncited-rules) (`uncited`) | 2 |
-| Drift | Fresh (`fresh`) | 0 |
+| Drift | Fresh (`fresh`) | 3 |
 | Drift | Ambient update (`ambient_update`) | 0 |
 | Drift | Context drift (`context_drift`) | 0 |
 | Drift | Quote drift (`quote_drift`) | 0 |
-| Drift | Unanchored (`unanchored`) | 11 |
+| Drift | Unanchored (`unanchored`) | 8 |
 | Enforcement (`norma`) | Blocking (`blocking`) | 0 |
 | Enforcement (`norma`) | Advisory (`advisory`) | 4 |
 | Enforcement (`norma`) | Prompt-only (`prompt_only`) | 7 |
@@ -25,11 +25,13 @@ Load when profiling Go latency, allocations, escape analysis, GC pressure, or pp
 
 | Origin | Drift | Enforcement | Section | Verification |
 | --- | --- | --- | --- | --- |
-| `cited` | `unanchored` | `prompt_only` | Go performance and profiling / Measure before optimizing / `list-measure` | — |
+| `cited` | `fresh` | `prompt_only` | Go performance and profiling / Measure before optimizing / `list-measure` | — |
 
 - **Validate every change with `benchstat`:** Run `go test -bench=^BenchmarkTarget$ -benchmem -count=10 ./...` before and after an optimization and compare with `benchstat old.txt new.txt`.
 
-- [benchstat documentation](https://pkg.go.dev/golang.org/x/perf/cmd/benchstat) — The Go Authors (`go-benchstat`)
+- [benchstat documentation](https://pkg.go.dev/golang.org/x/perf/cmd/benchstat) — The Go Authors (`go-benchstat`, `go-benchstat.html`, CSS `#excerpt`)
+
+  > Benchstat computes statistical summaries and A/B comparisons of Go
 
 <details>
 <summary><b>Rationale and alternatives</b> (<code>1</code> rejected alternative)</summary>
@@ -42,11 +44,13 @@ Load when profiling Go latency, allocations, escape analysis, GC pressure, or pp
 
 | Origin | Drift | Enforcement | Section | Verification |
 | --- | --- | --- | --- | --- |
-| `cited` | `unanchored` | `prompt_only` | Go performance and profiling / Measure before optimizing / `list-measure` | — |
+| `cited` | `fresh` | `prompt_only` | Go performance and profiling / Measure before optimizing / `list-measure` | — |
 
 - **Pick the profile that matches the symptom:** Capture CPU time (`-cpuprofile`), allocation volume (`-memprofile`, inspecting `alloc_objects` and `alloc_space` rather than only live `inuse_space`), lock contention (`-mutexprofile`), blocking (`-blockprofile`), or execution traces (`go test -trace` / `go tool trace`) for scheduler stalls.
 
-- [Go Diagnostics Documentation](https://go.dev/doc/diagnostics) — The Go Authors (`go-diagnostics`)
+- [Go Diagnostics Documentation](https://go.dev/doc/diagnostics) — The Go Authors (`go-diagnostics`, `go-diagnostics.html`, CSS `#excerpt`)
+
+  > pprof visualization tool
 
 ### `escape-analysis-and-buffers`
 
@@ -62,15 +66,21 @@ Load when profiling Go latency, allocations, escape analysis, GC pressure, or pp
 
 | Origin | Drift | Enforcement | Section | Verification |
 | --- | --- | --- | --- | --- |
-| `cited` | `unanchored` | `prompt_only` | Go performance and profiling / Escape analysis, allocations, and GC pressure / `list-allocations-gc` | — |
+| `cited` | `fresh` | `prompt_only` | Go performance and profiling / Escape analysis, allocations, and GC pressure / `list-allocations-gc` | — |
 
 - **Reduce pointer density and tune `GOMEMLIMIT` deliberately:** Store flat value slices (`[]Item`) instead of pointer slices (`[]*Item`) when values are small so the GC skips scanning pointer-free spans.
 
-- [A Guide to the Go Garbage Collector](https://go.dev/doc/gc-guide) — The Go Authors (`go-gc-guide`)
+- [A Guide to the Go Garbage Collector](https://go.dev/doc/gc-guide) — The Go Authors (`go-gc-guide`, `go-gc-guide.html`, CSS `#excerpt`)
 
-- [Go 1.24 Release Notes](https://go.dev/doc/go1.24) — The Go Authors, 2025 (`go-124-notes`)
+  > At a high level, GOGC determines the trade-off between GC CPU and memory.
 
-- [Go 1.26 Release Notes](https://go.dev/doc/go1.26) — The Go Authors, 2026 (`go-126-notes`)
+- [Go 1.24 Release Notes](https://go.dev/doc/go1.24) — The Go Authors, 2025 (`go-124-notes`, `go-124-notes.html`, CSS `#excerpt`)
+
+  > a new builtin map implementation based on
+
+- [Go 1.26 Release Notes](https://go.dev/doc/go1.26) — The Go Authors, 2026 (`go-126-notes`, `go-126-notes.html`, CSS `#excerpt`)
+
+  > ReadAll now allocates less intermediate memory
 
 ### `lint-prealloc`
 

@@ -47,6 +47,32 @@ sources:
       url: https://go.dev/doc/diagnostics
       title: Go Diagnostics
       visibility: public
+    path: go-diagnostics.html
+    profile: volatile-web
+    snapshot:
+      path: go-diagnostics.html
+      sha256: sha256:09117891cd28f653b9f03a191389cb877d2edab4106ae25d44b24321d55b666f
+      mode: excerpt
+      excerpt:
+        container:
+          kind: css
+          type: CssSelector
+          value: '#excerpt'
+      upstream_sha256: sha256:eadb233ef15b105d16806eb5f7281a775aea9bd615f11071b6b2f845133a08dd
+    container:
+      kind: css
+      type: CssSelector
+      value: '#excerpt'
+    span:
+      exact: pprof visualization tool
+      match_mode: rendered_text
+      type: TextQuoteSelector
+    hashes:
+      container_exact_sha256: sha256:b2064946ba31d05475d9c853f4660d55222b120cb6f2cade239b7900a168290e
+      container_norm_sha256: sha256:5a766f996fac5db7e366f72307b41032bdff462fee2267e046dea75a42460d19
+      file_sha256: sha256:09117891cd28f653b9f03a191389cb877d2edab4106ae25d44b24321d55b666f
+      normalizer: builtin:jsoup
+      quote_sha256: sha256:4fe31694ea922fabc66b1dfc93fdb512ac39e172797dd807ad47fb015fad0480
   go-gc-guide:
     witness:
       witness_id: w-go-gc-guide
@@ -55,6 +81,32 @@ sources:
       url: https://go.dev/doc/gc-guide
       title: A Guide to the Go Garbage Collector
       visibility: public
+    path: go-gc-guide.html
+    profile: volatile-web
+    snapshot:
+      path: go-gc-guide.html
+      sha256: sha256:412185ff590d2ea968022673a797fb8cf88b00d50d9e84d95f64b6b903fe653c
+      mode: excerpt
+      excerpt:
+        container:
+          kind: css
+          type: CssSelector
+          value: '#excerpt'
+      upstream_sha256: sha256:b69609c9e71a01980bdfbfcbd75245a16904623d50205a198669368f2d4614e8
+    container:
+      kind: css
+      type: CssSelector
+      value: '#excerpt'
+    span:
+      exact: At a high level, GOGC determines the trade-off between GC CPU and memory.
+      match_mode: rendered_text
+      type: TextQuoteSelector
+    hashes:
+      container_exact_sha256: sha256:8a69033940cde09e10e45d462be07feb087fa2ba50879ca9e914f811bc7817fc
+      container_norm_sha256: sha256:cc7cb7c261330a30d5561ea8c18d52eb2109921394d250d98d3a87da326b1299
+      file_sha256: sha256:412185ff590d2ea968022673a797fb8cf88b00d50d9e84d95f64b6b903fe653c
+      normalizer: builtin:jsoup
+      quote_sha256: sha256:d2fa12e15267c2ae42fe4e4972ae6dfcce0e8b560a255b883e0d5b62d9e0bc77
   go-benchstat:
     witness:
       witness_id: w-go-benchstat
@@ -63,6 +115,32 @@ sources:
       url: https://pkg.go.dev/golang.org/x/perf/cmd/benchstat
       title: benchstat documentation
       visibility: public
+    path: go-benchstat.html
+    profile: volatile-web
+    snapshot:
+      path: go-benchstat.html
+      sha256: sha256:bb7df18b5bda010847c6e74c1b19c8b7f26fb98356b6b14abf0ee72a6cd4a235
+      mode: excerpt
+      excerpt:
+        container:
+          kind: css
+          type: CssSelector
+          value: '#excerpt'
+      upstream_sha256: sha256:8edaf9e540374640e7cd7ff28add51ac302d76d276a3d79ba1b65e80abe1616f
+    container:
+      kind: css
+      type: CssSelector
+      value: '#excerpt'
+    span:
+      exact: Benchstat computes statistical summaries and A/B comparisons of Go
+      match_mode: rendered_text
+      type: TextQuoteSelector
+    hashes:
+      container_exact_sha256: sha256:9c58e710e9111bae61723e3bafaa287e9c91e7d2d152a94e3bc123098ab02450
+      container_norm_sha256: sha256:e0a137d47cf49cf99b7b037a67eeb62ebd2817cbb050f167b4cad8717613b966
+      file_sha256: sha256:bb7df18b5bda010847c6e74c1b19c8b7f26fb98356b6b14abf0ee72a6cd4a235
+      normalizer: builtin:jsoup
+      quote_sha256: sha256:44f9e04b868cf923d9fd041ac44daea24c54522bd428f1e081fae738df5bbc5a
   uber-go-style:
     witness:
       witness_id: w-uber-go-style
@@ -71,6 +149,7 @@ sources:
       url: https://github.com/uber-go/guide/blob/master/style.md
       title: Uber Go Style Guide
       visibility: public
+    profile: volatile-web
   go-124-notes:
     witness:
       witness_id: w-go-124-notes
@@ -79,6 +158,32 @@ sources:
       url: https://go.dev/doc/go1.24
       title: Go 1.24 Release Notes
       visibility: public
+    path: go-124-notes.html
+    profile: volatile-web
+    snapshot:
+      path: go-124-notes.html
+      sha256: sha256:1310f035b78263dce482ab1260a5b0d0b6ea84784bd7e87ddc6bd4f81c210b07
+      mode: excerpt
+      excerpt:
+        container:
+          kind: css
+          type: CssSelector
+          value: '#excerpt'
+      upstream_sha256: sha256:d35c2d52a864b3474451e28fb89bae013edba4adcc1fa7164796267c0e4ec4e7
+    container:
+      kind: css
+      type: CssSelector
+      value: '#excerpt'
+    span:
+      exact: a new builtin map implementation based on
+      match_mode: rendered_text
+      type: TextQuoteSelector
+    hashes:
+      container_exact_sha256: sha256:457acebae881177026484d866bfe46f8665dea9db32ccbcd25e9c108194c8b3c
+      container_norm_sha256: sha256:5da2895caa3b8eda1096e077a4ef65013a56adba68670c2329f4e388c43a88c9
+      file_sha256: sha256:1310f035b78263dce482ab1260a5b0d0b6ea84784bd7e87ddc6bd4f81c210b07
+      normalizer: builtin:jsoup
+      quote_sha256: sha256:147a1f2476b8bbeb4463d864790ab670971cb0c0c291f98e95e57078b0a099d1
   go-126-notes:
     witness:
       witness_id: w-go-126-notes
@@ -87,3 +192,29 @@ sources:
       url: https://go.dev/doc/go1.26
       title: Go 1.26 Release Notes
       visibility: public
+    path: go-126-notes.html
+    profile: volatile-web
+    snapshot:
+      path: go-126-notes.html
+      sha256: sha256:e0bfa54c90b56df7cb69144b60f087a5d2160104849a8ec8d72168289f182c8f
+      mode: excerpt
+      excerpt:
+        container:
+          kind: css
+          type: CssSelector
+          value: '#excerpt'
+      upstream_sha256: sha256:38617801f91842dc51bb50c895de2bcb59394c7cb6594e11490be5e2eb2621e1
+    container:
+      kind: css
+      type: CssSelector
+      value: '#excerpt'
+    span:
+      exact: ReadAll now allocates less intermediate memory
+      match_mode: rendered_text
+      type: TextQuoteSelector
+    hashes:
+      container_exact_sha256: sha256:49a0e0f607259872ff8498a8380dc345b5d04e20f8e74ed691735a6bab2d8033
+      container_norm_sha256: sha256:b6744299e242f2b80451acf21db2d6c7315e7db30a81cedbca065efd62c28369
+      file_sha256: sha256:e0bfa54c90b56df7cb69144b60f087a5d2160104849a8ec8d72168289f182c8f
+      normalizer: builtin:jsoup
+      quote_sha256: sha256:6e534b94565ce02917b2d8dfde735eaeb76a849e559609a2b289d03d0d152208

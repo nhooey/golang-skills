@@ -40,6 +40,32 @@ sources:
       url: https://go.dev/doc/go1.24
       title: Go 1.24 Release Notes
       visibility: public
+    path: go-124-notes.html
+    profile: volatile-web
+    snapshot:
+      path: go-124-notes.html
+      sha256: sha256:4989443003e74e2e6e4b49e99c53f1949973a373c8db4e473a2ac8aa6dbd8f1b
+      mode: excerpt
+      excerpt:
+        container:
+          kind: css
+          type: CssSelector
+          value: '#excerpt'
+      upstream_sha256: sha256:d35c2d52a864b3474451e28fb89bae013edba4adcc1fa7164796267c0e4ec4e7
+    container:
+      kind: css
+      type: CssSelector
+      value: '#excerpt'
+    span:
+      exact: Go modules can now track executable dependencies using tool directives in
+      match_mode: rendered_text
+      type: TextQuoteSelector
+    hashes:
+      container_exact_sha256: sha256:8bfd3720e8072f570cdce79ac19edbdc19f9aabc138b666a72c12f2f6206e917
+      container_norm_sha256: sha256:314875e0c3344269bfd5d468bed5c5092650bb9bcadffb206044c0889e459176
+      file_sha256: sha256:4989443003e74e2e6e4b49e99c53f1949973a373c8db4e473a2ac8aa6dbd8f1b
+      normalizer: builtin:jsoup
+      quote_sha256: sha256:22748090faf0f2efd02f393caee3a966e76849e13ee8e55c51a49cbb29f66c17
   go-modules-ref:
     witness:
       witness_id: w-go-modules-ref
@@ -48,6 +74,32 @@ sources:
       url: https://go.dev/ref/mod
       title: Go Modules Reference
       visibility: public
+    path: go-modules-ref.html
+    profile: volatile-web
+    snapshot:
+      path: go-modules-ref.html
+      sha256: sha256:8b47c862c3540aa94a7e01ecda6f99613b42ebfec4a72a1f162d191ba39b458f
+      mode: excerpt
+      excerpt:
+        container:
+          kind: css
+          type: CssSelector
+          value: '#excerpt'
+      upstream_sha256: sha256:76800e4390a4eee6fadd8778cacc668cf8cd2aaadb210ebf8c41fc9ed89d0a6e
+    container:
+      kind: css
+      type: CssSelector
+      value: '#excerpt'
+    span:
+      exact: A workspace can be declared in a go.work file
+      match_mode: rendered_text
+      type: TextQuoteSelector
+    hashes:
+      container_exact_sha256: sha256:13c9c924717f83da0cb58f7ee84e33011afd448b6c6cfa0cb132ceb96e84c92f
+      container_norm_sha256: sha256:53684b63bac06b08e298bf43c8ad170a59e447fb5b74e25ad76db7632a8a9837
+      file_sha256: sha256:8b47c862c3540aa94a7e01ecda6f99613b42ebfec4a72a1f162d191ba39b458f
+      normalizer: builtin:jsoup
+      quote_sha256: sha256:5821cd77721c7a91bcb06f3c551e922f45da377d1e4ba9e05deb84af15d80eed
   golangci-lint-v2:
     witness:
       witness_id: w-golangci-lint-v2
@@ -56,6 +108,32 @@ sources:
       url: https://golangci-lint.run/docs/configuration/file/
       title: golangci-lint v2 Configuration
       visibility: public
+    path: golangci-lint-v2.html
+    profile: volatile-web
+    snapshot:
+      path: golangci-lint-v2.html
+      sha256: sha256:bc815a04a213034c30c6086a195bf0fb5a81a517453ec499613b4c07bba945c1
+      mode: excerpt
+      excerpt:
+        container:
+          kind: css
+          type: CssSelector
+          value: '#excerpt'
+      upstream_sha256: sha256:bf55321f376e21065b09cb4256da6bb9dade7262fa2a5e4bebd6434fe754c9d0
+    container:
+      kind: css
+      type: CssSelector
+      value: '#excerpt'
+    span:
+      exact: Defines the configuration version.
+      match_mode: rendered_text
+      type: TextQuoteSelector
+    hashes:
+      container_exact_sha256: sha256:933112b96f9a4b784cd70b1d20df6535736559ccd590e6c3a7bea7079ea69cde
+      container_norm_sha256: sha256:1739a0baebe62f6aadd61a0d381509d5b04d41df281cd95772f325a47dc8bc36
+      file_sha256: sha256:bc815a04a213034c30c6086a195bf0fb5a81a517453ec499613b4c07bba945c1
+      normalizer: builtin:jsoup
+      quote_sha256: sha256:0583d35857e47e220a58e0650c94ba28999c6479c945017393189e9bea145abe
   govulncheck-docs:
     witness:
       witness_id: w-govulncheck-docs
@@ -64,6 +142,32 @@ sources:
       url: https://go.dev/doc/security/vuln/
       title: Go Vulnerability Management
       visibility: public
+    path: govulncheck-docs.html
+    profile: volatile-web
+    snapshot:
+      path: govulncheck-docs.html
+      sha256: sha256:740b1cc1dae3dade64dfa28874724505a6ca0603f63704d5ddc39598a24b7537
+      mode: excerpt
+      excerpt:
+        container:
+          kind: css
+          type: CssSelector
+          value: '#excerpt'
+      upstream_sha256: sha256:e201b6a018ed636c7c03328fef8258018edd878cca56a21828514251629b14ef
+    container:
+      kind: css
+      type: CssSelector
+      value: '#excerpt'
+    span:
+      exact: 'To start using govulncheck, run the following from your project:'
+      match_mode: rendered_text
+      type: TextQuoteSelector
+    hashes:
+      container_exact_sha256: sha256:0f8b5bea7807797ccc7672916ec83aea594d9687c90c3f5f97f834ed0474f28b
+      container_norm_sha256: sha256:0f8b5bea7807797ccc7672916ec83aea594d9687c90c3f5f97f834ed0474f28b
+      file_sha256: sha256:740b1cc1dae3dade64dfa28874724505a6ca0603f63704d5ddc39598a24b7537
+      normalizer: builtin:jsoup
+      quote_sha256: sha256:0f8b5bea7807797ccc7672916ec83aea594d9687c90c3f5f97f834ed0474f28b
   nixpkgs-go-manual:
     witness:
       witness_id: w-nixpkgs-go-manual
@@ -72,3 +176,29 @@ sources:
       url: https://nixos.org/manual/nixpkgs/stable/#sec-language-go
       title: Nixpkgs Go Manual
       visibility: public
+    path: nixpkgs-go-manual.html
+    profile: volatile-web
+    snapshot:
+      path: nixpkgs-go-manual.html
+      sha256: sha256:ca9bc89a65827b58aa607cb0779b7730b52be9b1070816398a2357fbeb0e596d
+      mode: excerpt
+      excerpt:
+        container:
+          kind: css
+          type: CssSelector
+          value: '#excerpt'
+      upstream_sha256: sha256:5772c01b65be69329f0309b42dd6b6b3c9f0fef3b1ade1317ae3ea8acbd39fbf
+    container:
+      kind: css
+      type: CssSelector
+      value: '#excerpt'
+    span:
+      exact: buildGoModule builds Go programs that use Go modules.
+      match_mode: rendered_text
+      type: TextQuoteSelector
+    hashes:
+      container_exact_sha256: sha256:39fd82fa375fbda18d3a088eaf46d9190525a81467db44ad4ad73cdb63a32369
+      container_norm_sha256: sha256:188723bde19bb23a7290ae378e819093e11eb3e99de5e5081b7998c838f0b406
+      file_sha256: sha256:ca9bc89a65827b58aa607cb0779b7730b52be9b1070816398a2357fbeb0e596d
+      normalizer: builtin:jsoup
+      quote_sha256: sha256:745a76e07fa78e539c3e69713e62bbdd9b4b3cf985a773d49cece2a5cc979a04

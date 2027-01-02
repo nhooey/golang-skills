@@ -9,11 +9,11 @@ Load when writing or reviewing Go packages, errors, interfaces, or types; not fo
 | Origin | [Cited engineering advice](#cited-engineering-advice) (`cited`) | 9 |
 | Origin | [Personal preferences](#personal-preferences) (`original`) | 7 |
 | Origin | [Uncited rules](#uncited-rules) (`uncited`) | 9 |
-| Drift | Fresh (`fresh`) | 0 |
+| Drift | Fresh (`fresh`) | 2 |
 | Drift | Ambient update (`ambient_update`) | 0 |
 | Drift | Context drift (`context_drift`) | 0 |
 | Drift | Quote drift (`quote_drift`) | 0 |
-| Drift | Unanchored (`unanchored`) | 25 |
+| Drift | Unanchored (`unanchored`) | 23 |
 | Enforcement (`norma`) | Blocking (`blocking`) | 0 |
 | Enforcement (`norma`) | Advisory (`advisory`) | 12 |
 | Enforcement (`norma`) | Prompt-only (`prompt_only`) | 13 |
@@ -82,7 +82,9 @@ Load when writing or reviewing Go packages, errors, interfaces, or types; not fo
 
 - [Google Go Style Guide](https://google.github.io/styleguide/go/best-practices) — Google (`google-go-best-practices`)
 
-- [Go 1.26 Release Notes](https://go.dev/doc/go1.26) — The Go Authors, 2026 (`go-126-notes`)
+- [Go 1.26 Release Notes](https://go.dev/doc/go1.26) — The Go Authors, 2026 (`go-126-notes`, `go-126-notes.html`, CSS `#excerpt`)
+
+  > AsType
 
 ### `handle-errors-once-no-panic`
 
@@ -100,11 +102,13 @@ Load when writing or reviewing Go packages, errors, interfaces, or types; not fo
 
 | Origin | Drift | Enforcement | Section | Verification |
 | --- | --- | --- | --- | --- |
-| `cited` | `unanchored` | `advisory` (`golang.modernize`; `deterministic`; `golangci-lint`; `check_fragments`) | Go hygiene / Modern standard library and data / `list-modern-stdlib` | — |
+| `cited` | `fresh` | `advisory` (`golang.modernize`; `deterministic`; `golangci-lint`; `check_fragments`) | Go hygiene / Modern standard library and data / `list-modern-stdlib` | — |
 
 - **Prefer Go 1.21-1.26 stdlib idioms:** Use `slices`, `maps`, `cmp.Or`, `min`/`max`, `clear`, `strings.Cut`/`CutPrefix`/`CutSuffix`, `iter.Seq` / `iter.Seq2` (`strings.SplitSeq`, `strings.Lines`), `omitzero` JSON struct tags for zero-value structs such as `time.Time`, and `any` instead of `interface{}`.
 
-- [Go 1.24 Release Notes](https://go.dev/doc/go1.24) — The Go Authors, 2025 (`go-124-notes`)
+- [Go 1.24 Release Notes](https://go.dev/doc/go1.24) — The Go Authors, 2025 (`go-124-notes`, `go-124-notes.html`, CSS `#excerpt`)
+
+  > a struct field with the new omitzero option
 
 ### `lint-errorlint`
 
@@ -116,7 +120,9 @@ Load when writing or reviewing Go packages, errors, interfaces, or types; not fo
 
 - [Google Go Style Guide](https://google.github.io/styleguide/go/best-practices) — Google (`google-go-best-practices`)
 
-- [Go 1.26 Release Notes](https://go.dev/doc/go1.26) — The Go Authors, 2026 (`go-126-notes`)
+- [Go 1.26 Release Notes](https://go.dev/doc/go1.26) — The Go Authors, 2026 (`go-126-notes`, `go-126-notes.html`, CSS `#excerpt`)
+
+  > AsType
 
 <details>
 <summary><b>Derivation chain</b> (<code>1</code> step)</summary>
@@ -136,11 +142,13 @@ Load when writing or reviewing Go packages, errors, interfaces, or types; not fo
 
 | Origin | Drift | Enforcement | Section | Verification |
 | --- | --- | --- | --- | --- |
-| `cited` | `unanchored` | `advisory` (`golang.modernize`; `deterministic`; `golangci-lint`; `check_fragments`) | Go hygiene / Linter-enforced invariants / `list-linters` | — |
+| `cited` | `fresh` | `advisory` (`golang.modernize`; `deterministic`; `golangci-lint`; `check_fragments`) | Go hygiene / Linter-enforced invariants / `list-linters` | — |
 
 - **`golang.modernize`** (`golangci-lint`)
 
-- [Go 1.24 Release Notes](https://go.dev/doc/go1.24) — The Go Authors, 2025 (`go-124-notes`)
+- [Go 1.24 Release Notes](https://go.dev/doc/go1.24) — The Go Authors, 2025 (`go-124-notes`, `go-124-notes.html`, CSS `#excerpt`)
+
+  > a struct field with the new omitzero option
 
 <details>
 <summary><b>Derivation chain</b> (<code>1</code> step)</summary>
